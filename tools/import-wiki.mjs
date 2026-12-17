@@ -1,0 +1,195 @@
+#!/usr/bin/env node
+// 用法：node tools/import-wiki.mjs <LoM-wiki 路徑>
+//
+// 讀原 wiki（Mr-Smilin/LoM-wiki）的 docs/event/simple/*.md，輸出：
+//   src/data/events/<id>.json   每個事件的完整資料（原文 HTML、流程圖）
+//   src/data/events.json        事件索引（標題、時間、所屬路線段落）
+//   src/data/source.json        來源 commit 與匯入時間
+//   tools/import-report.md      流程圖解析不到的事件（人工處理用）
+//
+// 事件屬於哪條路線：依原 wiki 的「主支線簡易表格」分欄（見 tools/lib/routes.mjs）。
+
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import {
+  parseFilename, parseFrontmatter, splitBody, parseTable, parseSections,
+  toRich, buildGraph, stageGraph, makeLinker,
+} from './lib/wiki.mjs';
+import { assignSegments, routeColumns } from './lib/routes.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const BASE = '/LOM-note/';
+const WIKI_BASE = 'https://smilin.net/LoM-wiki';
+
+const [wikiDir] = process.argv.slice(2);
+if (!wikiDir) {
+  console.error('用法：node tools/import-wiki.mjs <LoM-wiki 路徑>');
+  process.exit(1);
+}
+
+const simpleDir = join(wikiDir, 'docs/event/simple');
+const files = readdirSync(simpleDir).filter((f) => f.endsWith('.md') && !/old\.md$/.test(f)).sort();
+const metas = files.map(parseFilename).filter(Boolean);
+const ids = new Set(metas.map((m) => m.id));
+const link = makeLinker({
+  wikiBase: WIKI_BASE,
+  resolveEvent: (id) => (ids.has(id) ? `${BASE}events/${encodeURIComponent(id)}/` : null),
+});
+
+const COLS = {
+  階段名稱: 'name', 事件名稱: 'name', 設施名稱: 'name',
+  觸發條件: 'condition', 事件內容: 'content', 備註: 'notes',
+};
+
+// ---------- 路線分欄 ----------
+const routeCols = routeColumns(readFileSync(join(wikiDir, 'docs/event/story-simple-table.md'), 'utf8'));
+
+const routes = JSON.parse(readFileSync(join(ROOT, 'src/data/routes.json'), 'utf8'));
+
+// ---------- 轉換 ----------
+const outDir = join(ROOT, 'src/data/events');
+if (existsSync(outDir)) rmSync(outDir, { recursive: true });
+mkdirSync(outDir, { recursive: true });
+
+const index = [];
+const events = [];
+const report = { noGraph: [], noTable: [], unrouted: [] };
+
+for (const meta of metas) {
+  const src = readFileSync(join(simpleDir, `${meta.id}.md`), 'utf8');
+  const { data, body } = parseFrontmatter(src);
+  const sections = [];
+  const tables = [];
+  const allLinks = [];
+  for (const part of splitBody(body)) {
+    if (part.kind === 'md') {
+      for (const s of parseSections(part.src)) {
+        const rich = toRich(s.src, link);
+        allLinks.push(...rich.links);
+        if (rich.html || s.heading) sections.push({ heading: s.heading, html: rich.html });
+      }
+    } else {
+      const t = parseTable(part.src);
+      const keys = t.headers.map((h) => COLS[h] ?? null);
+      const rows = t.rows.map((r) => {
+        const row = { extra: [] };
+        let links = [];
+        r.cells.forEach((cell, i) => {
+          const key = keys[i];
+          const rich = toRich(cell, link);
+          if (key === 'name') {
+            row.name = rich.lines.map((l) => l.text).join(' ').trim();
+            row.anchor = r.id ?? row.name;
+          } else if (key === 'content') {
+            row.content = rich.html;
+            row.graph = buildGraph(rich.lines);
+            links = rich.links;
+            allLinks.push(...rich.links);
+          } else if (key) {
+            row[key] = rich.html;
+            if (key === 'condition') row._cond = rich.lines.map((l) => l.text).join('\n');
+          } else if (rich.html) {
+            row.extra.push({ label: t.headers[i] ?? '', html: rich.html });
+          }
+        });
+        if (!row.extra.length) delete row.extra;
+        row._links = links;
+        return row;
+      });
+      tables.push(rows);
+    }
+  }
+
+  const rows = tables.flat();
+  const named = rows.filter((r) => r.name);
+  const stageEdges = named.length > 1 ? stageGraph(named.map((r) => ({ name: r.name, anchor: r.anchor, links: r._links, condition: r._cond }))) : [];
+  rows.forEach((r) => { delete r._links; delete r._cond; });
+
+  const graphEdges = rows.reduce((n, r) => n + (r.graph?.edges.length ?? 0), 0);
+  if (!rows.length) report.noTable.push(meta.id);
+  else if (!graphEdges && !stageEdges.length) report.noGraph.push(meta.id);
+
+  const cols = routeCols.get(meta.id);
+  const segments = assignSegments(meta, cols, routes);
+  const prefix = `${BASE}events/`;
+  const children = allLinks
+    .filter((l) => l.href.startsWith(prefix))
+    .map((l) => decodeURIComponent(l.href.slice(prefix.length).replace(/\/.*$/, '')));
+
+  const event = {
+    id: meta.id,
+    title: data.title ?? meta.title,
+    time: meta.time,
+    segments,
+    sections,
+    rows,
+    stageEdges,
+    source: `docs/event/simple/${meta.id}.md`,
+  };
+  events.push({ event, meta, children, stages: named.length, hasGraph: graphEdges > 0 || stageEdges.length > 0 });
+}
+
+// 簡易表格沒列的事件（多半是系列事件的子事件）：繼承連到它的上層事件的路線
+const byId = new Map(events.map((e) => [e.event.id, e]));
+for (let pass = 0; pass < 3; pass++) {
+  const parents = new Map();
+  for (const e of events) {
+    if (!e.event.segments.length) continue;
+    for (const c of e.children) (parents.get(c) ?? parents.set(c, new Set()).get(c)).add(e.event.id);
+  }
+  let changed = false;
+  for (const e of events) {
+    if (e.event.segments.length || !e.meta.time || !parents.has(e.event.id)) continue;
+    const inherited = new Set([...parents.get(e.event.id)].flatMap((p) => byId.get(p).event.segments));
+    const segs = assignSegments(e.meta, { inter: inherited, union: inherited }, routes);
+    if (segs.length) {
+      e.event.segments = segs;
+      changed = true;
+    }
+  }
+  if (!changed) break;
+}
+
+for (const { event, meta, stages, hasGraph } of events) {
+  if (meta.time && !event.segments.length) {
+    const cols = routeCols.get(meta.id);
+    report.unrouted.push(`${meta.id}（${cols ? [...cols.union].join('、') : '簡易表格沒有'}）`);
+  }
+  writeFileSync(join(outDir, `${meta.id}.json`), JSON.stringify(event) + '\n');
+  index.push({ id: event.id, title: event.title, time: event.time, segments: event.segments, stages, hasGraph });
+}
+
+writeFileSync(join(ROOT, 'src/data/events.json'), JSON.stringify(index, null, 1) + '\n');
+
+let commit = null;
+try {
+  commit = execFileSync('git', ['-C', wikiDir, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+} catch {}
+writeFileSync(
+  join(ROOT, 'src/data/source.json'),
+  JSON.stringify({ repo: 'https://github.com/Mr-Smilin/LoM-wiki', commit, importedAt: new Date().toISOString().slice(0, 10) }, null, 2) + '\n',
+);
+
+const list = (xs) => (xs.length ? xs.map((x) => `- ${x}`).join('\n') : '（無）');
+writeFileSync(
+  join(ROOT, 'tools/import-report.md'),
+  `# 匯入報告
+
+來源 commit：${commit ?? '不明'}
+事件數：${index.length}（有流程圖 ${index.filter((e) => e.hasGraph).length}）
+
+## 沒有表格的事件（只顯示文字段落）
+${list(report.noTable)}
+
+## 有表格但解析不出流程圖（只顯示原文）
+${list(report.noGraph)}
+
+## 有時間但沒歸到任何路線段落
+${list(report.unrouted)}
+`,
+);
+
+console.log(`事件 ${index.length} 個，有流程圖 ${index.filter((e) => e.hasGraph).length} 個`);
+console.log(`無表格 ${report.noTable.length}、無流程圖 ${report.noGraph.length}、未歸路線 ${report.unrouted.length}`);
