@@ -1,0 +1,396 @@
+---
+import Base from '../../layouts/Base.astro';
+import db from '../../data/save-db.json';
+const src = db.source;
+---
+<Base title="存檔解析" description="讀取活俠傳存檔：列出至今觸發過的事件與大概時間，並顯示存檔當下的人物狀態。存檔只在瀏覽器裡讀取，不會上傳。">
+  <div class="wrap page">
+    <header class="head">
+      <h1>存檔解析</h1>
+      <p>把遊戲存檔（<code>Save_001.dat</code>、<code>Save_auto.dat</code> 這類檔案）拖進來，就會列出至今觸發過的事件和大概的時間，也會顯示存檔當下的人物狀態。同一個周目的存檔可以一次放好幾個，時間會推得更準。</p>
+      <p class="privacy">存檔只在你的瀏覽器裡讀取，不會上傳到任何地方。</p>
+    </header>
+
+    <label class="drop" id="drop">
+      <input id="file" type="file" accept=".dat" multiple />
+      <span class="drop-title">選擇或拖入存檔</span>
+      <span class="drop-sub">可以一次放多個 .dat</span>
+    </label>
+    <p class="error" id="error" role="alert" hidden></p>
+
+    <section id="result" hidden>
+      <div class="saves" id="saves" role="tablist" aria-label="存檔"></div>
+      <p class="saves-hint" id="saves-hint"></p>
+
+      <div class="views" role="tablist" aria-label="檢視">
+        <button type="button" role="tab" class="view" data-view="timeline" aria-selected="true">事件時間軸</button>
+        <button type="button" role="tab" class="view" data-view="status" aria-selected="false">人物狀態</button>
+        <button type="button" role="tab" class="view" data-view="recent" aria-selected="false">最近選擇</button>
+        <button type="button" role="tab" class="view" data-view="diff" aria-selected="false" hidden>存檔比較</button>
+      </div>
+
+      <div class="panel" data-panel="timeline"></div>
+      <div class="panel" data-panel="status" hidden></div>
+      <div class="panel" data-panel="recent" hidden></div>
+      <div class="panel" data-panel="diff" hidden></div>
+    </section>
+
+    <aside class="notes">
+      <h2>說明</h2>
+      <ul>
+        <li>遊戲存檔只記下看過的劇情順序，沒有記時間。事件時間是用各事件可觸發的時間範圍、前後順序與存檔當下的時間推出來的，標示為範圍的就是推不到確切的旬。</li>
+        <li>「最近選擇」來自遊戲的劇情回顧，只留最後約 300 行，所以只看得到最近幾個事件的選項與數值變化。</li>
+        <li>性格數值的稱呼（俠客、君子…）以每 20 點一級換算；心相的門檻尚未確認。</li>
+        <li>事件、劇本、數值與物品名稱取自<a href={src.url} rel="noopener">{src.name}</a>（遊戲版本 {src.gameVersion}），遊戲文字版權屬原始鳥熊 Obb Studio。</li>
+      </ul>
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .page { padding-block: 40px 64px; display: flex; flex-direction: column; gap: 24px; }
+  .head h1 { font-size: clamp(30px, 5vw, 40px); letter-spacing: 2px; }
+  .head p { margin: 8px 0 0; color: var(--paper-2); max-width: 820px; }
+  .head code { font-size: 14px; color: var(--paper); }
+  .privacy { font-size: 14px; color: var(--amber) !important; }
+  .drop {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    min-height: 140px; padding: 24px; border: 2px dashed var(--line-2); border-radius: 12px;
+    background: var(--ink-2); cursor: pointer; text-align: center;
+  }
+  .drop:hover, .drop.over { border-color: var(--gold); background: #211b14; }
+  .drop:focus-within { outline: 2px solid var(--amber); outline-offset: 2px; }
+  .drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .drop-title { font-family: var(--serif); font-size: 20px; }
+  .drop-sub { font-size: 14px; color: var(--muted); }
+  .error { margin: 0; padding: 12px 16px; border-radius: 8px; background: #3a1a14; color: #ffb4a3; }
+  #result { display: flex; flex-direction: column; gap: 18px; }
+  #result[hidden], .panel[hidden], .view[hidden] { display: none; }
+
+  .saves { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+  :global(.save-chip) {
+    flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 0; min-height: 52px; padding: 6px 14px;
+    border-radius: 10px; border: 1px solid var(--line-2); background: transparent; color: var(--paper-2); font: inherit; cursor: pointer; text-align: left;
+  }
+  :global(.save-chip[aria-selected='true']) { border-color: var(--gold); background: #2a2216; color: var(--paper); }
+  :global(.save-chip b) { font-weight: 500; font-size: 15px; }
+  :global(.save-chip small) { font-size: 12px; color: var(--muted); }
+  .saves-hint { margin: -8px 0 0; font-size: 13px; color: var(--muted); }
+  .saves-hint:empty { display: none; }
+
+  .views { display: flex; gap: 4px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+  .view {
+    flex: none; min-height: 44px; padding: 0 16px; border: 0; border-bottom: 2px solid transparent; background: none;
+    color: var(--paper-2); font: inherit; cursor: pointer;
+  }
+  .view[aria-selected='true'] { color: var(--paper); border-bottom-color: var(--amber); }
+
+  .panel { display: flex; flex-direction: column; gap: 16px; }
+  .panel :global(h3) { font-family: var(--sans); font-size: 15px; color: var(--muted); margin: 0; font-weight: 500; }
+  .panel :global(.muted) { color: var(--muted); font-size: 14px; }
+  .panel :global(a) { color: var(--amber); }
+
+  /* 時間軸 */
+  .panel :global(.tl) { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .panel :global(.month) { font-family: var(--serif); font-size: 18px; padding: 16px 0 8px; color: var(--gold); }
+  .panel :global(.ev) {
+    display: grid; grid-template-columns: 120px 1fr; gap: 4px 16px; padding: 12px 0; border-top: 1px solid var(--line);
+  }
+  .panel :global(.ev.later) { opacity: .4; }
+  .panel :global(.ev-time) { font-size: 14px; color: var(--paper-2); }
+  .panel :global(.ev-time .range) { display: block; font-size: 12px; color: var(--muted); }
+  .panel :global(.ev-name) { font-size: 17px; font-weight: 500; }
+  .panel :global(.ev-meta) { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .panel :global(.scenes) { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
+  .panel :global(.scene) { font-size: 13px; padding: 1px 10px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--paper-2); }
+  .panel :global(.tag) { font-size: 12px; padding: 0 8px; border-radius: 999px; background: var(--ink-4); color: var(--paper-2); }
+  .panel :global(.tag.new) { background: #4a3514; color: var(--amber); }
+
+  /* 狀態 */
+  .panel :global(.summary) {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;
+    padding: 16px 20px; background: var(--ink-3); border: 1px solid var(--line); border-radius: 10px;
+  }
+  .panel :global(.summary div) { display: flex; flex-direction: column; }
+  .panel :global(.summary span) { font-size: 13px; color: var(--muted); }
+  .panel :global(.summary b) { font-weight: 500; font-size: 17px; }
+  .panel :global(.cards) { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .panel :global(.card) { padding: 14px 18px; background: var(--ink-3); border: 1px solid var(--line); border-radius: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .panel :global(.rows) { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; }
+  .panel :global(.rows dt) { color: var(--paper-2); }
+  .panel :global(.rows dd) { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+  .panel :global(.lv) { font-size: 12px; color: var(--amber); margin-left: 6px; }
+  .panel :global(.people) { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px 20px; }
+  .panel :global(.person) { display: grid; grid-template-columns: 1fr 44px; align-items: center; gap: 2px 10px; }
+  .panel :global(.person small) { color: var(--muted); margin-left: 6px; font-size: 12px; }
+  .panel :global(.bar) { grid-column: 1 / -1; height: 6px; background: var(--ink-2); border-radius: 3px; overflow: hidden; }
+  .panel :global(.bar i) { display: block; height: 100%; background: var(--amber); }
+  .panel :global(.person .v) { text-align: right; font-variant-numeric: tabular-nums; }
+  .panel :global(.chips) { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .panel :global(.chip) { font-size: 14px; padding: 2px 12px; border: 1px solid var(--line-2); border-radius: 999px; }
+  .panel :global(.chip small) { color: var(--muted); margin-left: 4px; }
+  .panel :global(details summary) { cursor: pointer; color: var(--amber); font-size: 14px; min-height: 40px; display: flex; align-items: center; }
+
+  /* 最近選擇、比較 */
+  .panel :global(.log) { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .panel :global(.log li) { padding: 12px 16px; background: var(--ink-3); border: 1px solid var(--line); border-radius: 10px; }
+  .panel :global(.log .choice) { color: var(--paper); }
+  .panel :global(.up) { color: #9fd39a; }
+  .panel :global(.down) { color: #ffb4a3; }
+
+  .notes { padding: 18px 20px; background: var(--ink-3); border-radius: 10px; }
+  .notes h2 { font-family: var(--sans); font-size: 15px; color: var(--muted); font-weight: 500; }
+  .notes ul { margin: 8px 0 0; padding-left: 20px; color: var(--paper-2); font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
+  .notes a { color: var(--amber); }
+
+  @media (max-width: 720px) {
+    .panel :global(.ev) { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  import dbJson from '../../data/save-db.json';
+  import {
+    readSave, buildTimeline, storyKeys, gameTick, tickLabel, fromTick, statGroups, statMap, relationships, inventory, summary, recentLog,
+    type SaveDb, type SaveFile, type Timeline, type Tick,
+  } from '../../lib/save.ts';
+  import { url } from '../../lib/url';
+
+  const db = dbJson as unknown as SaveDb;
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const esc = (s: unknown) =>
+    String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const panel = (name: string) => document.querySelector<HTMLElement>(`[data-panel="${name}"]`)!;
+  const sign = (n: number) => (n > 0 ? `<span class="up">+${n}</span>` : `<span class="down">${n}</span>`);
+
+  let files: SaveFile[] = [];
+  let timeline: Timeline | null = null;
+  let selected = 0; // files 依進度排序後的索引
+
+  // ---------- 讀檔 ----------
+  async function load(list: FileList | File[]) {
+    const err = $('error');
+    err.hidden = true;
+    const problems: string[] = [];
+    for (const f of Array.from(list)) {
+      try {
+        const save = readSave(f.name, await f.arrayBuffer());
+        files = files.filter((x) => x.name !== f.name);
+        files.push(save);
+      } catch (e) {
+        problems.push(`${f.name}：${e instanceof Error ? e.message : e}`);
+      }
+    }
+    if (problems.length) {
+      err.textContent = `讀不了：${problems.join('；')}`;
+      err.hidden = false;
+    }
+    if (!files.length) return;
+    files.sort((a, b) => storyKeys(a.game).length - storyKeys(b.game).length || gameTick(a.game) - gameTick(b.game));
+    timeline = buildTimeline(files, db);
+    selected = files.length - 1;
+    $('result').hidden = false;
+    document.querySelector<HTMLElement>('[data-view="diff"]')!.hidden = files.length < 2;
+    render();
+  }
+
+  const input = $<HTMLInputElement>('file');
+  input.addEventListener('change', () => input.files && load(input.files));
+  const drop = $('drop');
+  drop.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    drop.classList.add('over');
+  });
+  drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+  drop.addEventListener('drop', (e) => {
+    e.preventDefault();
+    drop.classList.remove('over');
+    if (e.dataTransfer?.files.length) load(e.dataTransfer.files);
+  });
+
+  // ---------- 切換 ----------
+  document.querySelectorAll<HTMLButtonElement>('.view').forEach((b) =>
+    b.addEventListener('click', () => {
+      document.querySelectorAll<HTMLButtonElement>('.view').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+      document.querySelectorAll<HTMLElement>('.panel').forEach((p) => (p.hidden = p.dataset.panel !== b.dataset.view));
+    }),
+  );
+
+  function render() {
+    renderSaves();
+    renderTimeline();
+    renderStatus();
+    renderRecent();
+    renderDiff();
+  }
+
+  const fmtDate = (d: Date | null) =>
+    d ? `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` : '';
+
+  function renderSaves() {
+    const box = $('saves');
+    box.innerHTML = files
+      .map((f, i) => {
+        const s = summary(f.game, db);
+        return `<button type="button" role="tab" class="save-chip" data-i="${i}" aria-selected="${i === selected}">
+          <b>${esc(tickLabel(s.tick))}</b><small>${esc(f.name.replace(/^[0-9a-f]{8}-/, ''))}${s.saved ? `・${esc(fmtDate(s.saved))}` : ''}</small></button>`;
+      })
+      .join('');
+    box.querySelectorAll<HTMLButtonElement>('.save-chip').forEach((b) =>
+      b.addEventListener('click', () => {
+        selected = Number(b.dataset.i);
+        render();
+      }),
+    );
+    const hint = [];
+    if (files.length > 1) hint.push('選一個存檔，狀態會顯示那個時間點；時間軸上之後才發生的事件會變淡。');
+    if (timeline?.skipped.length) hint.push(`這些存檔和其他存檔不是同一路玩下來的，時間軸沒有合併：${timeline.skipped.join('、')}`);
+    $('saves-hint').textContent = hint.join(' ');
+  }
+
+  function timeText(from: Tick | null, to: Tick | null) {
+    if (from === null && to === null) return { main: '時間不明', range: '' };
+    if (from !== null && to !== null && from === to) return { main: tickLabel(from), range: '' };
+    if (from !== null && to !== null) {
+      const a = fromTick(from);
+      const b = fromTick(to);
+      const end = a.year === b.year ? (a.month === b.month ? `${'上中下'[b.xun - 1]}旬` : `${b.month}月${'上中下'[b.xun - 1]}旬`) : tickLabel(to);
+      return { main: tickLabel(from), range: `～${end}之間` };
+    }
+    return from !== null ? { main: tickLabel(from), range: '之後' } : { main: tickLabel(to!), range: '之前' };
+  }
+
+  function renderTimeline() {
+    const el = panel('timeline');
+    if (!timeline || !timeline.entries.length) {
+      el.innerHTML = '<p class="muted">存檔裡沒有劇情紀錄。</p>';
+      return;
+    }
+    const sel = files[selected];
+    const selCount = storyKeys(sel.game).length;
+    const total = Math.max(...files.map((f) => storyKeys(f.game).length));
+    let lastMonth = '';
+    const items = timeline.entries.map((e) => {
+      const t = timeText(e.from, e.to);
+      const anchor = e.from ?? e.to;
+      const m = anchor === null ? '時間不明' : `${fromTick(anchor).year}年${fromTick(anchor).month}月`;
+      const head = m !== lastMonth ? `<li class="month">${esc(m)}</li>` : '';
+      lastMonth = m;
+      const tr = e.trigger;
+      const name = tr ? tr.name : e.scenes[0].name;
+      const later = e.start >= selCount;
+      const meta: string[] = [];
+      if (tr?.missionName && tr.missionName !== tr.name) meta.push(`任務：${esc(tr.missionName)}`);
+      if (tr?.sheet && db.sheets[tr.sheet]) meta.push(esc(db.sheets[tr.sheet]));
+      if (tr) meta.push(`<a href="${esc(src(tr.id))}" rel="noopener">分岐資料庫</a>`);
+      meta.push(`<a href="${esc(url(`search/?q=${encodeURIComponent(name)}`))}">本站搜尋</a>`);
+      if (timeline!.saves.length > 1 && e.firstSeen) {
+        if (e.firstSeen === sel.name) meta.unshift('<span class="tag new">這個存檔新增</span>');
+      }
+      const scenes = e.scenes.length > 1 || (e.scenes[0] && e.scenes[0].name !== name)
+        ? `<ul class="scenes">${e.scenes.map((s) => `<li class="scene">${esc(s.name)}</li>`).join('')}</ul>`
+        : '';
+      return `${head}<li class="ev${later ? ' later' : ''}">
+        <div class="ev-time">${esc(t.main)}<span class="range">${esc(t.range)}</span></div>
+        <div><div class="ev-name">${esc(name)}</div><div class="ev-meta">${meta.map((m) => `<span>${m}</span>`).join('')}</div>${scenes}</div></li>`;
+    });
+    el.innerHTML = `<p class="muted">共 ${timeline.entries.length} 個事件、${total} 段劇情紀錄。</p><ol class="tl">${items.join('')}</ol>`;
+  }
+  const src = (id: string) => `${db.source.url}/zh-tw/trigger/${encodeURIComponent(id)}`;
+
+  function renderStatus() {
+    const g = files[selected].game;
+    const s = summary(g, db);
+    const groups = statGroups(g, db);
+    const people = relationships(g, db);
+    const inv = inventory(g, db);
+    const met = people.filter((p) => p.active).sort((a, b) => b.value - a.value);
+    const unmet = people.filter((p) => !p.active);
+    const person = (p: (typeof people)[number]) =>
+      `<li class="person"><span>${esc(p.name)}${p.title ? `<small>${esc(p.title)}</small>` : ''}</span><span class="v">${p.value}</span>
+       <span class="bar"><i style="width:${Math.max(0, Math.min(100, p.value))}%"></i></span></li>`;
+    const chips = (list: { name: string; count?: number; level?: number; sub?: string }[], fmt: (x: (typeof list)[number]) => string) =>
+      list.length ? `<ul class="chips">${list.map((x) => `<li class="chip">${esc(x.name)}${fmt(x)}</li>`).join('')}</ul>` : '<p class="muted">沒有</p>';
+    panel('status').innerHTML = `
+      <div class="summary">
+        <div><span>遊戲時間</span><b>${esc(tickLabel(s.tick))}</b></div>
+        <div><span>周目</span><b>${s.newGamePlus ? '二周目以上' : '一周目'}</b></div>
+        ${s.title ? `<div><span>稱號</span><b>${esc(s.title)}</b></div>` : ''}
+        <div><span>心上人</span><b>${esc(s.lover ?? '無')}</b></div>
+        ${s.mainMission ? `<div><span>主線</span><b>${esc(s.mainMission)}</b></div>` : ''}
+        ${s.saved ? `<div><span>存檔時間</span><b>${esc(fmtDate(s.saved))}</b></div>` : ''}
+      </div>
+      <div class="cards">${groups
+        .map((gr) => `<div class="card"><h3>${esc(gr.title)}</h3><dl class="rows">${gr.rows
+          .map((r) => `<dt>${esc(r.label)}</dt><dd>${r.value.toLocaleString()}${r.level ? `<span class="lv">${esc(r.level)}</span>` : ''}</dd>`)
+          .join('')}</dl></div>`)
+        .join('')}</div>
+      <h3>好感度</h3>
+      <ul class="people">${met.map(person).join('')}</ul>
+      ${unmet.length ? `<details><summary>尚未結識（${unmet.length}）</summary><ul class="people">${unmet.map(person).join('')}</ul></details>` : ''}
+      <h3>秘笈</h3>
+      ${chips(inv.books, (b) => `<small>${b.sub ? esc(b.sub) + '・' : ''}Lv ${b.level}</small>`)}
+      <h3>技能</h3>
+      ${chips(inv.talents, (t) => `<small>Lv ${t.level}</small>`)}
+      <h3>出戰</h3>
+      ${chips(inv.battleSkills, () => '')}
+      <h3>物品</h3>
+      ${chips([...inv.miscs, ...inv.specials], (m) => (m.count && m.count > 1 ? `<small>×${m.count}</small>` : ''))}
+    `;
+  }
+
+  function renderRecent() {
+    const steps = recentLog(files[selected].game, db);
+    const el = panel('recent');
+    if (!steps.length) {
+      el.innerHTML = '<p class="muted">劇情回顧裡沒有選項或數值變化。</p>';
+      return;
+    }
+    // 依劇本分組
+    const groups: { name: string; items: string[] }[] = [];
+    for (const s of steps) {
+      const name = s.scriptName ?? '（不明劇本）';
+      let gr = groups[groups.length - 1];
+      if (!gr || gr.name !== name) groups.push((gr = { name, items: [] }));
+      if (s.choice) gr.items.push(`<span class="choice">選擇「${esc(s.choice)}」</span>`);
+      if (s.stat) gr.items.push(`${esc(s.stat.label)} ${sign(s.stat.delta)}`);
+      if (s.rel) gr.items.push(`${esc(s.rel.name)}好感 ${sign(s.rel.delta)}`);
+    }
+    el.innerHTML = `<p class="muted">遊戲劇情回顧只留最後約 300 行，越下面越新。</p>
+      <ol class="log">${groups.map((g) => `<li><h3>${esc(g.name)}</h3><div>${g.items.join('、')}</div></li>`).join('')}</ol>`;
+  }
+
+  function renderDiff() {
+    const el = panel('diff');
+    if (files.length < 2) {
+      el.innerHTML = '';
+      return;
+    }
+    const cur = files[selected];
+    const prevIdx = selected > 0 ? selected - 1 : null;
+    if (prevIdx === null) {
+      el.innerHTML = '<p class="muted">這是最早的存檔。選一個較晚的存檔，會和前一個存檔比較。</p>';
+      return;
+    }
+    const prev = files[prevIdx];
+    const a = statMap(prev.game);
+    const b = statMap(cur.game);
+    const statDiff = [...b]
+      .filter(([k, v]) => (a.get(k) ?? 0) !== v && db.stats[k] && !/^total-|^add-action/.test(k))
+      .map(([k, v]) => `<li class="chip">${esc(db.stats[k])} ${sign(v - (a.get(k) ?? 0))}<small>${a.get(k) ?? 0} → ${v}</small></li>`);
+    const ra = new Map(relationships(prev.game, db).map((p) => [p.key, p.value]));
+    const relDiff = relationships(cur.game, db)
+      .filter((p) => (ra.get(p.key) ?? 0) !== p.value)
+      .map((p) => `<li class="chip">${esc(p.name)} ${sign(p.value - (ra.get(p.key) ?? 0))}<small>${ra.get(p.key) ?? 0} → ${p.value}</small></li>`);
+    const ia = inventory(prev.game, db);
+    const ib = inventory(cur.game, db);
+    const gained = (x: { id: string; name: string }[], y: { id: string; name: string }[]) =>
+      y.filter((i) => !x.some((j) => j.id === i.id)).map((i) => `<li class="chip">${esc(i.name)}</li>`);
+    const items = [...gained(ia.books, ib.books), ...gained(ia.talents, ib.talents), ...gained([...ia.miscs, ...ia.specials], [...ib.miscs, ...ib.specials])];
+    const list = (x: string[]) => (x.length ? `<ul class="chips">${x.join('')}</ul>` : '<p class="muted">沒有變化</p>');
+    el.innerHTML = `<p class="muted">比較「${esc(tickLabel(summary(prev.game, db).tick))}・${esc(prev.name.replace(/^[0-9a-f]{8}-/, ''))}」→「${esc(tickLabel(summary(cur.game, db).tick))}・${esc(cur.name.replace(/^[0-9a-f]{8}-/, ''))}」</p>
+      <h3>數值</h3>${list(statDiff)}
+      <h3>好感度</h3>${list(relDiff)}
+      <h3>新得到的秘笈、技能、物品</h3>${list(items)}`;
+  }
+</script>
