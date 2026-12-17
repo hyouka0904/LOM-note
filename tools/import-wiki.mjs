@@ -18,6 +18,7 @@ import {
   toRich, buildGraph, stageGraph, makeLinker,
 } from './lib/wiki.mjs';
 import { assignSegments, routeColumns } from './lib/routes.mjs';
+import { parsePursuit } from './lib/pursuit.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = '/LOM-note/';
@@ -164,6 +165,20 @@ for (const { event, meta, stages, hasGraph } of events) {
 
 writeFileSync(join(ROOT, 'src/data/events.json'), JSON.stringify(index, null, 1) + '\n');
 
+// ---------- 結緣攻略 → 好感觸發表 ----------
+const pursuitDir = join(wikiDir, 'docs/event/pursuit');
+const charDir = join(wikiDir, 'docs/people/characters');
+const names = readdirSync(charDir)
+  .filter((f) => f.endsWith('.md'))
+  .map((f) => parseFrontmatter(readFileSync(join(charDir, f), 'utf8')).data.title)
+  .filter((n) => n && n.length >= 2 && n !== '人物列表');
+const pursuits = readdirSync(pursuitDir)
+  .filter((f) => /^girl\d+\.md$/.test(f))
+  .sort((a, b) => parseInt(a.slice(4)) - parseInt(b.slice(4)))
+  .map((f) => parsePursuit(readFileSync(join(pursuitDir, f), 'utf8'), link, f.replace(/\.md$/, ''), names));
+writeFileSync(join(ROOT, 'src/data/affinity.json'), JSON.stringify(pursuits, null, 1) + '\n');
+const noWindow = pursuits.flatMap((p) => p.steps.filter((s) => !s.windows.length).map((s) => `${p.name} 第 ${s.order} 步：${s.timeText}`));
+
 let commit = null;
 try {
   commit = execFileSync('git', ['-C', wikiDir, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
@@ -189,8 +204,12 @@ ${list(report.noGraph)}
 
 ## 有時間但沒歸到任何路線段落
 ${list(report.unrouted)}
+
+## 結緣步驟的時間無法換算（頁面上只顯示原文）
+${list(noWindow)}
 `,
 );
 
+console.log(`結緣攻略 ${pursuits.length} 位，${pursuits.reduce((n, p) => n + p.steps.length, 0)} 個步驟`);
 console.log(`事件 ${index.length} 個，有流程圖 ${index.filter((e) => e.hasGraph).length} 個`);
 console.log(`無表格 ${report.noTable.length}、無流程圖 ${report.noGraph.length}、未歸路線 ${report.unrouted.length}`);
