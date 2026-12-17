@@ -1,0 +1,78 @@
+import routesJson from '../data/routes.json';
+import eventsJson from '../data/events.json';
+import { formatTime, parseTime, timeKey, type GameTime } from './time';
+import { url } from './url';
+
+export interface Segment {
+  id: string;
+  name: string;
+  from: string;
+  to: string;
+  summary: string;
+  keyEvents: string[];
+  track: string;
+}
+export interface BranchOption {
+  label: string;
+  to?: string;
+  note?: string;
+}
+export interface Branch {
+  id: string;
+  at: string;
+  event?: string;
+  from: string | string[];
+  options: BranchOption[];
+  condition?: string;
+  note?: string;
+}
+export interface Part {
+  id: string;
+  name: string;
+  segments: string[];
+}
+export interface EventMeta {
+  id: string;
+  title: string;
+  time: GameTime | null;
+  segments: string[];
+  stages: number;
+  hasGraph: boolean;
+}
+
+export const routes = routesJson as unknown as {
+  status: string;
+  note?: string;
+  sources: string[];
+  parts: Part[];
+  segments: Segment[];
+  branches: Branch[];
+  tracks: { id: string; name: string }[];
+};
+export const events = eventsJson as unknown as EventMeta[];
+
+export const segmentById = new Map(routes.segments.map((s) => [s.id, s]));
+export const eventById = new Map(events.map((e) => [e.id, e]));
+
+export const eventUrl = (id: string) => url(`events/${encodeURIComponent(id)}/`);
+
+export const eventTime = (e: EventMeta) => (e.time ? formatTime(e.time) : null);
+
+/** 依時間排序（不限時間的排最後），同時間依標題。 */
+export function byTime(a: EventMeta, b: EventMeta): number {
+  const ka = a.time ? timeKey(a.time) : Infinity;
+  const kb = b.time ? timeKey(b.time) : Infinity;
+  return ka - kb || a.title.localeCompare(b.title, 'zh-Hant');
+}
+
+export function eventsOfSegment(id: string): EventMeta[] {
+  return events.filter((e) => e.segments.includes(id)).sort(byTime);
+}
+
+export const t = (s: string) => parseTime(s) as GameTime;
+
+/** 短的時間標籤：`1年4月上`。 */
+export function shortTime(s: string | GameTime): string {
+  const g = typeof s === 'string' ? t(s) : s;
+  return `${g.year}年${g.month}月${'上中下'[g.xun - 1]}`;
+}
