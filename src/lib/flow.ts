@@ -34,6 +34,7 @@ function textWidth(s: string, size: number) {
 
 /** 依最大寬度換行。 */
 export function wrap(s: string, max: number, size = FONT): string[] {
+  if (s.includes('\n')) return s.split('\n').flatMap((part) => wrap(part, max, size));
   const out: string[] = [];
   let cur = '';
   for (const ch of s) {
@@ -54,25 +55,37 @@ export function stripKind(label: string): string {
 export const KIND_LABEL: Record<string, string> = {
   choice: '選擇', event: '事件', battle: '戰役', dice: '天運', chat: '閒聊',
   end: '結束', flag: '旗標', death: '死亡', ending: '結局', text: '', stage: '階段',
+  check: '檢定', goto: '接續', round: '回合', note: '說明', section: '',
 };
 
+/** 超過行數就截斷並加「…」（完整內容在文字版） */
+function clip(lines: string[], max: number): string[] {
+  if (lines.length <= max) return lines;
+  const out = lines.slice(0, max);
+  out[max - 1] = out[max - 1].slice(0, -1) + '…';
+  return out;
+}
+
 export function layout(nodes: FlowNode[], edges: FlowEdge[], opts: { rankdir?: 'TB' | 'LR' } = {}): Placed {
+  // 一個節點分出很多支（例如議題選單）時改成左到右，避免整排擠成超寬一列
+  const fanOut = Math.max(0, ...Object.values(edges.reduce<Record<string, number>>((m, e) => ((m[e.from] = (m[e.from] ?? 0) + 1), m), {})));
+  const rankdir = opts.rankdir ?? (fanOut > 8 ? 'LR' : 'TB');
   const g = new dagre.graphlib.Graph({ multigraph: true });
-  g.setGraph({ rankdir: opts.rankdir ?? 'TB', nodesep: 28, ranksep: 44, edgesep: 16, marginx: 8, marginy: 8 });
+  g.setGraph({ rankdir, nodesep: 28, ranksep: 44, edgesep: 16, marginx: 8, marginy: 8 });
   g.setDefaultEdgeLabel(() => ({}));
 
   const NODE_MAX = 168;
   for (const n of nodes) {
     const text = n.kind === 'end' ? n.label : stripKind(n.label);
-    const lines = wrap(text, NODE_MAX).slice(0, 4);
+    const lines = clip(wrap(text, NODE_MAX), 6);
     const kindLine = KIND_LABEL[n.kind ?? 'text'] ? 1 : 0;
     const w = Math.max(64, Math.max(...lines.map((l) => textWidth(l, FONT)), 28) + 28);
     const h = lines.length * LINE + kindLine * SMALL_LINE + 18;
     g.setNode(n.id, { width: w, height: h, lines });
   }
   edges.forEach((e, i) => {
-    const lines = e.label ? wrap(e.label, 140).slice(0, 3) : [];
-    const eff = (e.effects ?? []).flatMap((x) => wrap(x, 150, SMALL)).slice(0, 3);
+    const lines = e.label ? clip(wrap(e.label, 140), 3) : [];
+    const eff = clip((e.effects ?? []).flatMap((x) => wrap(x, 150, SMALL)), 4);
     const lw = Math.max(0, ...lines.map((l) => textWidth(l, FONT)), ...eff.map((l) => textWidth(l, SMALL)));
     const lh = lines.length * LINE + eff.length * SMALL_LINE;
     g.setEdge(e.from, e.to, lw ? { width: lw + 12, height: lh + 6, labelpos: 'c', lines, eff } : { lines, eff }, `e${i}`);

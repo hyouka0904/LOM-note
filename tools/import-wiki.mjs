@@ -19,6 +19,7 @@ import {
 } from './lib/wiki.mjs';
 import { assignSegments, routeColumns } from './lib/routes.mjs';
 import { parsePursuit } from './lib/pursuit.mjs';
+import { buildScriptGraph, hasScriptStyle } from './lib/script.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = '/LOM-note/';
@@ -56,7 +57,7 @@ mkdirSync(outDir, { recursive: true });
 
 const index = [];
 const events = [];
-const report = { noGraph: [], noTable: [], unrouted: [] };
+const report = { noGraph: [], noTable: [], unrouted: [], rowsNoGraph: [], rows: 0 };
 
 for (const meta of metas) {
   const src = readFileSync(join(simpleDir, `${meta.id}.md`), 'utf8');
@@ -86,7 +87,11 @@ for (const meta of metas) {
             row.anchor = r.id ?? row.name;
           } else if (key === 'content') {
             row.content = rich.html;
-            row.graph = buildGraph(rich.lines);
+            // 有腳本式寫法（標題 + 清單）的格子用 buildScriptGraph（裡面的「A → B」段落仍交給 buildGraph）；
+            // 只有「A → B」寫法的沿用 buildGraph。哪一個沒連線就改用另一個。
+            const arrow = buildGraph(rich.lines);
+            const script = hasScriptStyle(rich.lines) || !arrow.edges.length ? buildScriptGraph(rich.lines, rich.links) : null;
+            row.graph = script && script.edges.length ? script : arrow;
             links = rich.links;
             allLinks.push(...rich.links);
           } else if (key) {
@@ -112,6 +117,13 @@ for (const meta of metas) {
   const graphEdges = rows.reduce((n, r) => n + (r.graph?.edges.length ?? 0), 0);
   if (!rows.length) report.noTable.push(meta.id);
   else if (!graphEdges && !stageEdges.length) report.noGraph.push(meta.id);
+  for (const r of rows) {
+    report.rows++;
+    if (r.graph?.edges.length) continue;
+    const text = (r.content ?? '').replace(/<br>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    const why = !text ? '空白' : /^請見/.test(text) ? '指向其他條目' : '只有一個步驟或寫法認不出';
+    report.rowsNoGraph.push(`${meta.id}｜${r.name ?? '（無名稱）'}｜${why}｜${text.slice(0, 40)}`);
+  }
 
   const cols = routeCols.get(meta.id);
   const segments = assignSegments(meta, cols, routes);
@@ -202,6 +214,9 @@ ${list(report.noTable)}
 ## 有表格但解析不出流程圖（只顯示原文）
 ${list(report.noGraph)}
 
+## 沒有流程圖的階段（共 ${report.rowsNoGraph.length} / ${report.rows} 列；頁面只顯示原文）
+${list(report.rowsNoGraph)}
+
 ## 有時間但沒歸到任何路線段落
 ${list(report.unrouted)}
 
@@ -212,4 +227,4 @@ ${list(noWindow)}
 
 console.log(`結緣攻略 ${pursuits.length} 位，${pursuits.reduce((n, p) => n + p.steps.length, 0)} 個步驟`);
 console.log(`事件 ${index.length} 個，有流程圖 ${index.filter((e) => e.hasGraph).length} 個`);
-console.log(`無表格 ${report.noTable.length}、無流程圖 ${report.noGraph.length}、未歸路線 ${report.unrouted.length}`);
+console.log(`無表格 ${report.noTable.length}、無流程圖 ${report.noGraph.length}、未歸路線 ${report.unrouted.length}；階段 ${report.rows} 列，沒有流程圖 ${report.rowsNoGraph.length} 列`);
