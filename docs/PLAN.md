@@ -18,7 +18,7 @@
 | 項目 | 決定 |
 | --- | --- |
 | 技術 | Astro 靜態網站，資料放 JSON，GitHub Actions 部署到 Pages |
-| 資料來源 | 從原 wiki 的 Markdown 原始碼自動轉換，再人工校對 |
+| 資料來源 | 從原 wiki 的 Markdown 原始碼自動轉換，再人工校對；路線圖另外參考解包資料整理的試算表與 mortal.eraser.moe |
 | 階段劃分 | 兩種都要，各自一頁：依遊戲時間（年／月／旬）、依主線路線（路線圖，不照時間切章） |
 | 手機 | 必須能用；流程圖在窄螢幕上要有專門的呈現方式 |
 | 搜尋 | 保留，純前端（建置時產生索引） |
@@ -58,84 +58,75 @@ https://claude.ai/artifact/6zQoAgY3ZMHDUrFyWJTwfU
 ```
 lom-note/
 ├── src/
-│   ├── pages/            # 首頁、事件、好感表、人物、搜尋
-│   ├── components/       # 流程圖、時間軸、好感表格
-│   └── data/             # 轉換後的 JSON（由 tools/ 產生，會進版控）
+│   ├── pages/
+│   │   ├── index.astro            首頁
+│   │   ├── routes/                路線總覽（泳道圖／手機直向清單）
+│   │   ├── events/index.astro     事件依時間（可依路線段落篩選）
+│   │   ├── events/[id].astro      單一事件：條件、流程圖、原文、備註
+│   │   ├── affinity/              好感觸發表
+│   │   ├── characters/            人物（目前只有六位可結緣角色）
+│   │   └── search/                搜尋（Pagefind）
+│   ├── components/Flow.astro      SVG 流程圖（座標在建置時用 dagre 算好）
+│   ├── lib/                       資料存取、時間、流程圖排版
+│   ├── scripts/spoiler.ts         劇透保護
+│   └── data/                      JSON 資料（routes.json 手寫，其餘由 tools/ 產生，都進版控）
 ├── tools/
-│   └── import-wiki/      # 讀原 wiki 的 Markdown，輸出 src/data/*.json
-├── public/images/        # 只放用到的頭像
-└── .github/workflows/    # 建置並部署到 GitHub Pages
+│   ├── import-wiki.mjs            讀原 wiki → src/data/
+│   ├── lib/                       wiki.mjs（表格、原文、流程圖解析）、routes.mjs（路線歸屬）、pursuit.mjs（結緣攻略）
+│   ├── test/                      node:test 單元測試
+│   └── import-report.md           解析不到的項目，人工處理用
+└── .github/workflows/deploy.yml   推到 main 時建置並部署
 ```
 
-資料流程：`原 wiki repo（固定一個 commit）→ tools/import-wiki → src/data/*.json → 人工校對 → Astro 建置`。
-匯入腳本會記下來源 commit，方便日後比對 wiki 的更新。
+資料流程：`原 wiki repo（固定一個 commit）→ npm run import -- <路徑> → src/data/ → 人工檢查 import-report.md → npm run build（含 Pagefind 索引）`。
+匯入會把來源 commit 記在 `src/data/source.json`，頁尾會顯示。
 
-### 主要資料格式（草案）
+### 資料
 
-```jsonc
-// src/data/events/1-09-1-初識龍湘.json
-{
-  "id": "1-09-1-初識龍湘",
-  "title": "初識龍湘",
-  "time": { "year": 1, "month": 9, "xun": 1 },   // 旬：1 上、2 中、3 下
-  "segment": "k1",                               // 所屬路線段落（routes.json），人工標註
-  "nodes": [ { "id": "n1", "kind": "choice", "label": "是否烤雞" } ],
-  "edges": [ { "from": "n1", "to": "n2", "label": "烤雞", "effects": ["性情+1"] } ],
-  "source": "docs/event/simple/1-09-1-初識龍湘.md"
-}
+- `src/data/routes.json`（手寫）：主線路線圖。`segments` 是劇情段落（時間範圍、所在泳道、關鍵事件），`branches` 是分歧點（選項通往哪一段、條件），`parts` 把段落分成四部加番外。
+- `src/data/events.json`：事件索引（id、標題、時間、所屬段落、有沒有流程圖）。
+- `src/data/events/<id>.json`：單一事件。`sections` 是表格以外的段落，`rows` 是表格每一列（階段名稱、觸發條件、事件內容 HTML、備註、流程圖 `graph: {nodes, edges}`），`stageEdges` 是階段之間的關係。
+- `src/data/affinity.json`：六位角色的結緣步驟（時間原文、換算後的時間窗、相關事件、好感門檻、說明、建議）。
 
-// src/data/affinity/girl2.json（葉雲裳）
-{
-  "character": "葉雲裳",
-  "steps": [
-    {
-      "order": 1,
-      "event": "1-08-1-談論武穆王寶藏",
-      "window": { "from": "1-08-1", "to": "2-01-3" },
-      "conditions": [ { "type": "affinity", "who": "唐陞", "op": ">=", "value": 25 } ],
-      "missed": "…",
-      "verified": false
-    }
-  ]
-}
-```
+HTML 都是匯入腳本自己組的（只有 `<br>`、`<a>`、`<span class="eff">`），原 wiki 的 HTML 一律當純文字處理。
+
+### 自動判斷的部分與限制
+
+- **流程圖**：原 wiki 用「A → B」加「選項」的寫法，解析器依這個規則建圖。350 個事件裡 269 個有流程圖；解析不到的只顯示原文。頁面一律附上文字版。
+- **路線歸屬**：依原 wiki「主支線簡易表格」的路線分欄判斷；沒列在表格裡的子事件繼承上層事件的路線；`routes.json` 的關鍵事件優先。目前 8 個事件判斷不出來，列在 `tools/import-report.md`。
+- **好感門檻**：從結緣攻略的文字抓「某某好感≧N」，用原 wiki 人物頁的名字對齊。好感表只用角色本人的門檻判斷狀態，其他條件請看說明。
 
 ## 階段計畫
 
-### 第 0 階段：規劃（進行中）
-- [x] UI Demo
-- [x] 調查原 wiki 結構與授權
-- [x] 計畫與交接文件
-- [x] 決定要做劇透開關
+### 第 0 階段：規劃（完成）
+- [x] UI Demo、調查原 wiki 結構與授權、計畫與交接文件、劇透開關
 
-### 第 1 階段：網站骨架（完成，在分支 `claude/astro-skeleton`）
-- [x] Astro 專案、深色主題、共用版面（手機優先）
-- [x] GitHub Actions 部署到 Pages（合併到 `main` 後才會跑）
-- [x] 首頁（依 Demo）
-- [x] `LICENSE`（CC BY-NC-SA 4.0）與頁尾出處聲明
-- [x] 劇透保護：頂部按鈕開設定視窗，`data-spoiler-time="1-09-2"` 的內容晚於進度就遮住，`data-spoiler` 的內容只要開啟保護就遮住
-- [x] 其他頁面先放「製作中」佔位頁
+### 第 1 階段：網站骨架（完成）
+- [x] Astro 專案、深色主題、手機優先版面、GitHub Actions 部署、首頁、LICENSE、劇透保護
 
-### 第 2 階段：資料匯入
-- `tools/import-wiki`：事件時間（由檔名取得）、標題、分歧結構
-- 結緣攻略 → 好感觸發資料（用規則抽出門檻，標記 `verified: false`）
-- 轉換失敗的頁面列成報告，人工處理
+### 第 2 階段：資料匯入（完成）
+- [x] `tools/import-wiki.mjs`：事件、流程圖、路線歸屬、結緣攻略
+- [x] 匯入報告 `tools/import-report.md`
+- [x] 單元測試（`npm test`）
 
-### 第 3 階段：事件流程圖
-- 依遊戲時間的頁面（年 → 月）
-- 依主線路線的頁面：路線定義在 `src/data/routes.json`（草案）。段落（segment）有時間範圍、所在泳道、關鍵事件；分歧點（branch）連接段落並寫出選項與條件。
-  桌機用橫向泳道圖，可選一條路線把其他淡出；手機用直向時間軸，分歧處用分頁切換。
-  段落名稱和摘要本身就有劇透，每段要加 `data-spoiler-time`（用該段開始時間）
-- 桌機：橫向流程圖；手機：改成直向、可展開的步驟列表
-- 點擊節點顯示條件與結果
+### 第 3 階段：路線與事件（完成）
+- [x] 路線總覽：桌機泳道圖（路線篩選、分歧點、詳細面板），手機直向清單加分頁
+- [x] 事件依時間：年 → 月 → 旬，可依路線段落篩選
+- [x] 單一事件頁：條件、流程圖、文字版、備註；多階段事件有階段總覽
 
-### 第 4 階段：好感觸發表
-- 選角色、輸入目前好感與月份 → 可觸發／即將錯過／好感不足／已錯過
-- 時間軸加表格（手機上表格改成卡片）
+### 第 4 階段：好感觸發表（完成）
+- [x] 選角色、輸入好感與時間 → 可觸發／快錯過／好感不足／未到／時間已過
+- [x] 時間軸與步驟卡片（手機同樣適用）
 
-### 第 5 階段：搜尋與人物頁
-- 建置時產生搜尋索引（例如 Pagefind）
-- 人物頁連到相關事件與好感表
+### 第 5 階段：搜尋與人物頁（第一版完成）
+- [x] Pagefind 搜尋（建置時產生索引）
+- [x] 人物頁：六位可結緣角色
+- [ ] 其他角色、武學、物品頁
+
+### 之後
+- [ ] 校對路線圖（見 HANDOFF 的「還不確定」）
+- [ ] 處理 import-report.md 列出的事件
+- [ ] 原 wiki 更新後的同步方式
 
 ## 尚未決定
 

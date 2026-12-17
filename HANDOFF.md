@@ -10,55 +10,61 @@
 ## 已完成
 
 - UI Demo（私人 artifact）：https://claude.ai/artifact/6zQoAgY3ZMHDUrFyWJTwfU
-- 調查原 wiki：VitePress，原始碼在 GitHub `Mr-Smilin/LoM-wiki`，授權 CC BY-NC-SA 4.0。
-- 開發計畫 `docs/PLAN.md`。
-- 雲端環境 `lom-note`：使用者已開放完整網路，可查任何攻略。
-- 第 1 階段（分支 `claude/astro-skeleton`）：
-  - Astro 7 專案，`base: '/LOM-note'`，網址會是 https://hyouka0904.github.io/LOM-note/
-  - 共用版面 `src/layouts/Base.astro`、頂部選單（窄螢幕改成漢堡選單）、頁尾出處與授權聲明
-  - 首頁 `src/pages/index.astro`
-  - 劇透保護：`src/scripts/spoiler.ts`、`src/components/SpoilerSettings.astro`，時間工具 `src/lib/time.ts`
-  - 佔位頁：`events/`、`events/chapters/`、`affinity/`、`characters/`、`search/`
-  - 部署流程 `.github/workflows/deploy.yml`（推到 `main` 時建置並部署）
-  - `LICENSE`（CC BY-NC-SA 4.0，複製自原 wiki repo）
-- 主線路線圖草案（等使用者確認）：`src/data/routes.json`
-  - 第一版「依時間切章」被使用者否決：出走＋青城留學和崆峒留學＋圍城在時間上重疊，照月份切會混在一起。
-  - 改成路線圖：21 個劇情段落（共通 → 留學分歧 → 合流 → 終章四選一，另有番外夢境）、10 個分歧點，每段有時間範圍、摘要、關鍵事件。
-  - 來源：原 wiki 事件檔、Google 試算表「活俠傳事件及分歧整理」（解包資料，依路線分頁）、mortal.eraser.moe「活俠傳事件分歧資料庫」（含崆峒神威更新的襄陽行）、遊民星空與 bilibili 攻略。
-  - UI Demo 新增「路線總覽」桌機（泳道圖、路線篩選、劇透滑桿、詳情面板）與手機（直向時間軸、分歧分頁）兩個畫板。
+  - 使用者在 Demo 上留言刪掉首頁的「俠 江湖手札」標誌、大標「一冊在手 江湖不迷路」和介紹文字；網站已同步。
+- 分支 `claude/astro-skeleton`（已推上 GitHub，還沒合併）：
+  - 網站骨架：Astro 7、`base: '/LOM-note'`、手機優先版面、劇透保護、GitHub Actions 部署、`LICENSE`。
+  - 首頁：搜尋框、入口卡片、依年份瀏覽、可結緣角色（劇透遮住）。頂部選單第一項是「首頁」。
+  - 路線總覽 `routes/`：資料是手寫的 `src/data/routes.json`（21 個段落、10 個分歧點）。
+    桌機是泳道圖，可選一條路線把其他淡出，點段落或分歧點在下方顯示詳細；手機是直向清單，分岔處用分頁。
+    每個段落列出關鍵事件與歸到這段的全部事件。
+  - 事件 `events/`：依年 → 月 → 旬列出 350 個事件，可依路線段落篩選、篩標題。
+  - 單一事件 `events/<id>/`：觸發條件、流程圖（建置時用 dagre 排版成 SVG）、文字版（含所有效果）、備註；多階段事件有階段總覽圖。
+  - 好感觸發表 `affinity/`：六位角色。輸入好感與遊戲時間 → 每一步標出可觸發／快錯過／好感不足／未到／時間已過，有時間軸。輸入值存在 localStorage。
+  - 人物 `characters/`：六位可結緣角色、連到好感表與相關事件。
+  - 搜尋 `search/`：Pagefind，建置時產生索引，中文可用。
+  - 匯入工具 `tools/import-wiki.mjs`（見下方「重要決定」）。
 
 ## 未完成
 
-- 分支還沒合併到 `main`，所以網站還沒上線。
-- GitHub repo 的 Settings → Pages → Source 要設成「GitHub Actions」，部署才會成功。
-- 路線圖等使用者確認。還不確定的：響應武林盟（e4）之後的劇情、唐門大戰是否一定接青城、西武林線有無與泥教結盟的差異。
-- 還沒決定：開 PR 或使用者自己合併。
-- 第 2 階段起：資料匯入、流程圖、好感表、搜尋、人物頁。
+- 分支還沒合併到 `main`，網站還沒上線。使用者還沒回答要開 PR 還是自己合併。
+- GitHub repo 的 Settings → Pages → Source 要設成「GitHub Actions」。
+- 路線圖還不確定的地方：
+  - 響應武林盟（e4）之後的劇情。
+  - 唐門大戰後是否一定接青城。
+  - 西武林線有沒有與泥教結盟的差別。
+  - 番外「無可救藥」：分歧在 1-06-1，但 wiki 表格裡的事件在 3-11 以後，段落時間目前用 3-11-1～4-01-2。
+- `tools/import-report.md`：11 個事件沒有表格（只顯示文字）、70 個解析不出流程圖（只顯示原文）、8 個判斷不出路線、葉雲裳第 2 步是相對時間。
+- 其他角色、武學、物品頁還沒做。
 
 ## 重要決定
 
-- 技術：Astro 加 JSON 資料，GitHub Actions 部署。
-- 資料：讀原 wiki 的 Markdown 原始碼轉換，不爬網頁；轉換後人工校對。
-- 階段：依遊戲時間、依主線路線，各做一頁。主線用路線圖（泳道）呈現，不用時間切章，因為各路線時間重疊。
-- 手機必須能用；保留搜尋；不做留言。
-- 劇透保護預設開啟，進度預設為遊戲開始（第一年四月上旬）。
-  時間格式沿用原 wiki 檔名：`年-月-旬`，旬 1／2／3 = 上／中／下。
-- 版權：wiki 文字依 CC BY-NC-SA 4.0 使用，本站也用同一授權；遊戲圖片只放必要的頭像；不複製商用字型（華康行書）。
-- 第一個 commit 直接推到 `main`（使用者同意）。之後的改動走功能分支。
+- 技術：Astro 加 JSON 資料，GitHub Actions 部署；流程圖在建置時排版，瀏覽器不跑排版。
+- 主線用路線圖（泳道）呈現，不用時間切章：各路線時間重疊（使用者否決過時間切章）。
+- 資料：讀原 wiki 的 Markdown 原始碼轉換，不爬網頁。
+  - 流程圖依原 wiki「A → B」加「選項」的寫法解析；解析不到不會報錯，頁面一律附文字版。
+  - 路線歸屬依原 wiki「主支線簡易表格」的路線分欄；沒列的子事件繼承上層事件；`routes.json` 的關鍵事件優先。
+    原本試過用 Google 試算表比對任務名稱，命中率太低，已拿掉，試算表只用來整理路線圖。
+  - 好感門檻從結緣攻略文字抓「某某好感≧N」，用原 wiki 人物頁的名字對齊；狀態只看角色本人的門檻。
+  - 匯入腳本自己組 HTML（只有 `<br>`、`<a>`、`<span class="eff">`），原 wiki 的 HTML 當純文字。
+- 劇透保護預設開啟，進度預設為遊戲開始（第一年四月上旬）。時間格式 `年-月-旬`。搜尋結果摘要不受劇透保護（頁面上有寫）。
+- 好感表的「已錯過」改叫「時間已過」：已經完成那一步的玩家也會看到這個狀態。
+- 版權：wiki 文字依 CC BY-NC-SA 4.0 使用，本站同授權，每頁附出處；不放遊戲圖片；不用商用字型。
+- 第一個 commit 直接推到 `main`（使用者同意），之後都走功能分支。
 
 ## 測試指令與結果
 
-- `npm run build`（`astro check` + `astro build`）：0 錯誤，6 頁建置成功。
-- 用 Playwright 在 `npx astro preview` 上手動檢查（腳本沒有進版控）：
-  - 桌機 1440 寬、iPhone 13 寬度都沒有水平捲動，沒有 console 錯誤。
-  - 劇透保護：預設遮住 2 個區塊；點擊後該區塊顯示；設定儲存、重新整理後仍保留；關閉後全部顯示。
-  - 5 個佔位頁都回應 200。
-- `routes.json` 用一次性腳本檢查過：分歧點與段落互相引用都存在，所有關鍵事件都對得到原 wiki 的事件檔。
-- 還沒有自動化測試。
+- `npm test`：24 個單元測試全部通過（流程圖解析、表格、路線歸屬、結緣攻略時間與好感門檻）。
+- `npm run import -- <LoM-wiki 路徑>`（b314bea）：350 個事件、269 個有流程圖；6 位角色、36 個步驟。
+- `npm run build`：`astro check` 0 錯誤，356 頁，Pagefind 建立 zh-hant 索引。
+- 建置後檢查（腳本沒進版控）：
+  - 356 頁的站內連結全部存在。
+  - Playwright（1440 寬與 iPhone 13）：首頁、路線總覽、事件列表、事件頁、好感表、搜尋都沒有水平捲動、沒有 console 錯誤。
+  - 劇透保護：路線圖上進度之後的段落顯示「？？？」，事件與好感步驟會遮住，點擊顯示。
+  - 搜尋「小師妹」105 筆、「擲石問天」1 筆。
 
 ## 下一步
 
-1. 使用者確認或調整路線圖（`src/data/routes.json`，UI Demo 的「路線總覽」畫板）。
-2. 使用者把 Pages Source 設成 GitHub Actions，並把 `claude/astro-skeleton` 合併到 `main`。
-3. 第 2 階段：寫 `tools/import-wiki`，先轉換 `docs/event/simple/`（355 個事件）和 `docs/event/pursuit/`（6 位角色的結緣攻略）。
-4. 匯入時加上自動化測試（解析器的單元測試）。
+1. 使用者看過網站後決定：開 PR，或自己把 `claude/astro-skeleton` 合併到 `main`；並設定 Pages Source。
+2. 校對路線圖的不確定項目，處理 `tools/import-report.md`。
+3. 視需要加其他角色、武學、物品頁。
+4. 決定原 wiki 更新後怎麼同步（手動跑 `npm run import`，或排程開 PR）。
