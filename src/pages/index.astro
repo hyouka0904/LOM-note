@@ -4,7 +4,7 @@ import { url } from '../lib/url';
 
 const entries = [
   { href: 'events/', title: '事件流程圖', desc: '依遊戲時間拆開的主線與支線，分歧、條件、結果一目了然。', icon: 'M6.5 8v8M6.5 12h11v4', rects: true },
-  { href: 'events/chapters/', title: '主線章節', desc: '換個角度：照主線劇情的章節看事件怎麼串起來。', icon: 'M4 5h7v14H4zM13 5h7v14h-7z' },
+  { href: 'routes/', title: '路線總覽', desc: '留學、留守、出走各走各的線，看分歧點在哪、哪些段落同時進行。', icon: 'M4 5h7v14H4zM13 5h7v14h-7z' },
   { href: 'affinity/', title: '好感觸發表', desc: '輸入目前好感與月份，直接列出能觸發、快錯過、已錯過的事件。', icon: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10zM8 11h8' },
   { href: 'characters/', title: '人物', desc: '角色資料、相關事件與結緣路線。', icon: 'M9 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 11.5a2.5 2.5 0 1 0 0-5M16 14c2.8 0 5 2.2 5 5' },
 ];
@@ -23,8 +23,7 @@ const pursuits = ['唐默鈴', '葉雲裳', '虞小梅', '夏侯蘭', '郁竹', 
     <div aria-hidden="true" class="hero-glyph">俠</div>
     <div class="wrap hero-inner">
       <p class="eyebrow"><span></span>活俠傳 · 非官方攻略筆記</p>
-      <h1>一冊在手<br />江湖不迷路</h1>
-      <p class="lead">事件用流程圖看走向，好感用門檻表查時機。把散落在各頁的條件，整理成一眼看得懂的樣子。</p>
+      <h1 class="visually-hidden">活俠傳攻略筆記</h1>
       <form class="search" action={url('search/')} method="get" role="search">
         <label for="hero-q" class="visually-hidden">搜尋事件、人物、武學</label>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
@@ -97,8 +96,6 @@ const pursuits = ['唐默鈴', '葉雲裳', '虞小梅', '夏侯蘭', '郁竹', 
   .hero-inner { position: relative; padding-block: clamp(64px, 10vw, 112px) clamp(56px, 8vw, 96px); display: flex; flex-direction: column; gap: 24px; }
   .eyebrow { margin: 0; display: flex; align-items: center; gap: 12px; color: var(--gold); font-size: 14px; letter-spacing: 4px; }
   .eyebrow span { width: 32px; height: 1px; background: var(--gold); }
-  h1 { font-weight: 900; font-size: clamp(44px, 7vw, 88px); line-height: 1.15; letter-spacing: 6px; }
-  .lead { margin: 0; max-width: 560px; font-size: clamp(16px, 2vw, 18px); color: var(--paper-2); }
   .search {
     display: flex; align-items: center; gap: 10px; max-width: 640px;
     background: var(--paper); color: #5b5247; border-radius: 8px; padding: 6px 6px 6px 18px; margin-top: 8px;

@@ -7,10 +7,6 @@ const current = Astro.url.pathname;
 ---
 <header class="site-header">
   <div class="wrap bar">
-    <a href={url()} class="brand">
-      <span class="seal" aria-hidden="true">俠</span>
-      <span class="name">江湖手札</span>
-    </a>
     <nav aria-label="主選單" class="nav">
       {NAV.map((n) => (
         <a href={url(n.href)} aria-current={current === url(n.href) ? 'page' : undefined}>{n.label}</a>
@@ -33,13 +29,6 @@ const current = Astro.url.pathname;
 <style>
   .site-header { border-bottom: 1px solid var(--line); position: relative; z-index: 10; }
   .bar { display: flex; align-items: center; gap: 20px; min-height: 64px; }
-  .brand { display: flex; align-items: center; gap: 10px; flex: none; }
-  .seal {
-    width: 36px; height: 36px; border-radius: 4px; background: var(--seal); color: #f6efe2;
-    display: flex; align-items: center; justify-content: center;
-    font-family: var(--serif); font-weight: 900; font-size: 20px;
-  }
-  .name { font-family: var(--serif); font-weight: 700; font-size: 18px; letter-spacing: 2px; }
   .nav { display: flex; gap: 2px; flex: 1; }
   .nav a { padding: 10px 12px; font-size: 14px; color: var(--paper-2); border-radius: 6px; }
   .nav a:hover, .nav a[aria-current='page'] { color: var(--paper); background: var(--ink-3); }
@@ -60,8 +49,5 @@ const current = Astro.url.pathname;
   @media (max-width: 960px) {
     .nav { display: none; }
     .menu { display: block; }
-  }
-  @media (max-width: 480px) {
-    .name { display: none; }
   }
 </style>
