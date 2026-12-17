@@ -64,7 +64,8 @@ lom-note/
 │   │   ├── events/index.astro     事件依時間（可依路線段落篩選）
 │   │   ├── events/[id].astro      單一事件：條件、流程圖、原文、備註
 │   │   ├── affinity/              好感觸發表
-│   │   ├── characters/            人物（目前只有六位可結緣角色）
+│   │   ├── characters/            人物（原 wiki 全部 150 位）
+│   │   ├── wiki/                  資料庫：參考條目總覽與 263 個條目頁
 │   │   └── search/                搜尋（Pagefind）
 │   ├── components/Flow.astro      SVG 流程圖（座標在建置時用 dagre 算好）
 │   ├── lib/                       資料存取、時間、流程圖排版
@@ -72,7 +73,7 @@ lom-note/
 │   └── data/                      JSON 資料（routes.json 手寫，其餘由 tools/ 產生，都進版控）
 ├── tools/
 │   ├── import-wiki.mjs            讀原 wiki → src/data/
-│   ├── lib/                       wiki.mjs（表格、原文、「A → B」流程圖解析）、script.mjs（條列式流程圖解析）、people.mjs（人物頁）、routes.mjs（路線歸屬）、pursuit.mjs（結緣攻略）
+│   ├── lib/                       wiki.mjs（表格、原文、「A → B」流程圖解析）、script.mjs（條列式流程圖解析）、people.mjs（人物頁）、routes.mjs（路線歸屬）、pursuit.mjs（結緣攻略）、md.mjs（Markdown＋Vue 元件 → 安全 HTML）、wikipages.mjs（資料庫條目清單、秘笈表、開發路線圖）
 │   ├── test/                      node:test 單元測試
 │   └── import-report.md           解析不到的項目，人工處理用
 └── .github/workflows/deploy.yml   推到 main 時建置並部署
@@ -121,14 +122,15 @@ HTML 都是匯入腳本自己組的（只有 `<br>`、`<a>`、`<span class="eff"
 ### 第 5 階段：搜尋與人物頁（第一版完成）
 - [x] Pagefind 搜尋（建置時產生索引）
 - [x] 人物頁：六位可結緣角色
-- [ ] 其他角色、武學、物品頁
+- [x] 全部人物頁
+- [x] 資料庫：原 wiki 的人物、系統、事件參考條目（原聲帶除外）
 
 ### 之後
-- [ ] 校對路線圖（見 HANDOFF 的「還不確定」）
+- [x] 校對路線圖（對照原 wiki 事件頁，剩下的列在 routes.json 的 unverified）
 - [ ] 處理 import-report.md 列出的事件
 - [ ] 原 wiki 更新後的同步方式
 
 ## 尚未決定
 
 - 原 wiki 更新後，多久同步一次、要不要用排程自動開 PR。
-- 主線路線圖：草案見 `src/data/routes.json`，等使用者確認。
+
