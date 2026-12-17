@@ -71,6 +71,7 @@ for (const meta of metas) {
         if (rich.html || s.heading) sections.push({ heading: s.heading, html: rich.html });
       }
     } else {
+      if (!sections.some((x) => x.rows)) sections.push({ heading: null, html: '', rows: true }); // 表格放在原文的位置
       const t = parseTable(part.src);
       const keys = t.headers.map((h) => COLS[h] ?? null);
       const rows = t.rows.map((r) => {

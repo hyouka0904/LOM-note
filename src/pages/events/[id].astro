@@ -1,0 +1,152 @@
+---
+import Base from '../../layouts/Base.astro';
+import Flow from '../../components/Flow.astro';
+import { events, segmentById, eventUrl, shortTime, byTime } from '../../lib/data';
+import { formatTime, timeLabel, type GameTime } from '../../lib/time';
+import { url } from '../../lib/url';
+
+interface Row {
+  name?: string;
+  anchor?: string;
+  condition?: string;
+  content?: string;
+  notes?: string;
+  extra?: { label: string; html: string }[];
+  graph?: { nodes: { id: string; label: string; kind: string }[]; edges: { from: string; to: string; label?: string; effects?: string[] }[] };
+}
+interface EventData {
+  id: string;
+  title: string;
+  time: GameTime | null;
+  segments: string[];
+  sections: { heading: string | null; html: string; rows?: boolean }[];
+  rows: Row[];
+  stageEdges: { from: number; to: number }[];
+  source: string;
+}
+
+export function getStaticPaths() {
+  return events.map((e) => ({ params: { id: e.id } }));
+}
+
+const files = import.meta.glob<EventData>('../../data/events/*.json', { eager: true, import: 'default' });
+const { id } = Astro.params as { id: string };
+const ev = Object.values(files).find((f) => f.id === id)!;
+
+const sorted = [...events].sort(byTime);
+const idx = sorted.findIndex((e) => e.id === id);
+const prev = sorted[idx - 1];
+const next = sorted[idx + 1];
+const when = ev.time ? formatTime(ev.time) : undefined;
+
+const stages = ev.rows.filter((r) => r.name);
+const stageNodes = stages.map((r, i) => ({ id: `s${i}`, label: r.name!, kind: 'stage', href: `#${encodeURIComponent(r.anchor ?? r.name!)}` }));
+const stageEdges = ev.stageEdges.map((e) => ({ from: `s${e.from}`, to: `s${e.to}` }));
+const wikiUrl = `https://smilin.net/LoM-wiki/event/simple/${encodeURIComponent(ev.id)}`;
+---
+<Base title={ev.title} description={`活俠傳事件「${ev.title}」的流程圖與條件。`}>
+  <article class="wrap page">
+    <nav class="crumbs" aria-label="麵包屑">
+      <a href={url('events/')}>事件</a>
+      <span aria-hidden="true">/</span>
+      {ev.time ? <a href={url(`events/#y${ev.time.year}m${ev.time.month}`)}>{shortTime(ev.time)}旬</a> : <a href={url('events/#anytime')}>不限時間</a>}
+    </nav>
+    <header class="head">
+      <h1>{ev.title}</h1>
+      <p class="meta">
+        <span>{ev.time ? timeLabel(ev.time) : '不限時間'}</span>
+        {ev.segments.map((s) => {
+          const seg = segmentById.get(s);
+          return seg && <a class="seg" href={url(`routes/#seg-${s}`)} data-spoiler-time={seg.from}>{seg.name}</a>;
+        })}
+      </p>
+    </header>
+
+    <div class="body" data-spoiler-time={when}>
+      <div class="inner">
+        {ev.sections.map((s) =>
+          s.rows ? (
+            <Fragment>
+            {stageEdges.length > 0 && (
+              <section class="sec">
+                <h2>階段總覽</h2>
+                <p class="hint">點階段跳到它的內容。</p>
+                <Flow nodes={stageNodes} edges={stageEdges} label={`${ev.title}的階段關係`} />
+              </section>
+            )}
+
+            {ev.rows.map((r, i) => {
+              const g = r.graph;
+              const hasGraph = !!g && g.edges.length > 0;
+              return (
+                <section class="row" id={r.anchor ?? undefined}>
+                  {r.name ? <h2>{r.name}</h2> : ev.rows.length > 1 && <h2>情況 {i + 1}</h2>}
+                  {r.condition && r.condition !== '-' && (
+                    <div class="cond"><h3>觸發條件</h3><div class="rich" set:html={r.condition} /></div>
+                  )}
+                  {hasGraph && <Flow nodes={g!.nodes} edges={g!.edges} label={`${r.name ?? ev.title}的流程圖`} />}
+                  {r.content && (
+                    <details class="text" open={!hasGraph}>
+                      <summary>{hasGraph ? '文字版（含所有效果）' : '事件內容'}</summary>
+                      <div class="rich" set:html={r.content} />
+                    </details>
+                  )}
+                  {r.notes && r.notes !== '-' && (
+                    <div class="notes"><h3>備註</h3><div class="rich" set:html={r.notes} /></div>
+                  )}
+                  {r.extra?.map((x) => (
+                    <div class="notes"><h3>{x.label}</h3><div class="rich" set:html={x.html} /></div>
+                  ))}
+                </section>
+              );
+            })}
+            </Fragment>
+          ) : (
+            <section class="sec">
+              {s.heading && <h2>{s.heading}</h2>}
+              {s.html && <div class="rich" set:html={s.html} />}
+            </section>
+          ),
+        )}
+      </div>
+    </div>
+
+    <nav class="pager" aria-label="前後事件">
+      {prev ? <a href={eventUrl(prev.id)}><span>← 上一個</span>{prev.title}</a> : <span></span>}
+      {next ? <a href={eventUrl(next.id)} class="next"><span>下一個 →</span>{next.title}</a> : <span></span>}
+    </nav>
+    <p class="src">
+      內容轉換自 <a href={wikiUrl} target="_blank" rel="noopener">活俠傳 Wiki「{ev.title}」</a>（CC BY-NC-SA 4.0）。流程圖由程式依原文產生，可能有誤，請以文字版為準。
+    </p>
+  </article>
+</Base>
+
+<style>
+  .page { padding-block: 32px 64px; display: flex; flex-direction: column; gap: 24px; }
+  .crumbs { display: flex; gap: 8px; font-size: 14px; color: var(--muted); }
+  .crumbs a:hover { color: var(--amber); }
+  .head h1 { font-size: clamp(28px, 5vw, 40px); letter-spacing: 2px; }
+  .meta { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; color: var(--paper-2); font-size: 15px; }
+  .seg { padding: 2px 10px; border: 1px solid var(--line-2); border-radius: 999px; font-size: 13px; }
+  .inner { display: flex; flex-direction: column; gap: 32px; }
+  .sec, .row { display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 16px; }
+  .sec h2, .row h2 { font-size: 22px; color: var(--gold); letter-spacing: 1px; }
+  .row { padding-top: 24px; border-top: 1px solid var(--line); }
+  h3 { font-family: var(--sans); font-size: 14px; color: var(--muted); margin: 0 0 4px; font-weight: 500; }
+  .hint { margin: 0; font-size: 14px; color: var(--muted); }
+  .cond, .notes { padding: 14px 16px; background: var(--ink-3); border-radius: 8px; }
+  .text summary { cursor: pointer; color: var(--amber); min-height: 44px; display: flex; align-items: center; }
+  .text .rich { padding: 12px 16px; background: var(--ink-3); border-radius: 8px; }
+  .rich { line-height: 1.9; overflow-wrap: anywhere; }
+  .rich :global(a) { color: var(--amber); text-decoration: underline; text-underline-offset: 3px; }
+  .rich :global(.eff) {
+    display: inline-block; margin-left: 6px; padding: 0 6px; font-size: 13px; line-height: 1.6;
+    color: var(--amber); background: #2a2216; border-radius: 4px;
+  }
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pager a { display: flex; flex-direction: column; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; }
+  .pager a span { font-size: 13px; color: var(--muted); }
+  .pager .next { text-align: right; }
+  .src { margin: 0; font-size: 13px; color: var(--muted); }
+  .src a { color: var(--amber); }
+</style>

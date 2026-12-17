@@ -251,7 +251,7 @@ export function buildGraph(lines) {
     const chain = (parts, effects, from = null) => {
       let prev = from;
       let used = false;
-      parts.forEach((p, i) => {
+      parts.forEach((p) => {
         const id = node(p);
         if (prev) {
           addEdge(prev, id, null, used ? null : effects);

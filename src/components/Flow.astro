@@ -1,0 +1,104 @@
+---
+import { layout, KIND_LABEL, type FlowNode, type FlowEdge } from '../lib/flow';
+
+interface Props {
+  nodes: FlowNode[];
+  edges: FlowEdge[];
+  label: string;
+  rankdir?: 'TB' | 'LR';
+}
+const { nodes, edges, label, rankdir } = Astro.props;
+const g = layout(nodes, edges, { rankdir });
+const mid = `m${Math.random().toString(36).slice(2, 8)}`;
+
+const path = (pts: { x: number; y: number }[]) => {
+  if (pts.length < 3) return `M${pts.map((p) => `${p.x},${p.y}`).join(' L')}`;
+  // 經過中間點的平滑曲線
+  let d = `M${pts[0].x},${pts[0].y}`;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const p = pts[i];
+    const n = pts[i + 1];
+    const end = i === pts.length - 2 ? n : { x: (p.x + n.x) / 2, y: (p.y + n.y) / 2 };
+    d += ` Q${p.x},${p.y} ${end.x},${end.y}`;
+  }
+  return d;
+};
+---
+<div class="flow-scroll">
+  <svg
+    class="flow"
+    viewBox={`0 0 ${Math.ceil(g.width)} ${Math.ceil(g.height)}`}
+    width={Math.ceil(g.width)}
+    height={Math.ceil(g.height)}
+    style={`min-width:${Math.ceil(g.width * 0.75)}px;max-width:${Math.ceil(g.width)}px`}
+    role="img"
+    aria-label={label}
+  >
+    <defs>
+      <marker id={mid} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#7d6c52"></path>
+      </marker>
+    </defs>
+    {g.edges.map((e) => (
+      <g class="edge">
+        <path d={path(e.points)} marker-end={`url(#${mid})`}></path>
+        {e.lw > 0 && e.lx !== undefined && e.ly !== undefined && (
+          <g class="elabel" transform={`translate(${e.lx},${e.ly})`}>
+            <rect
+              x={-e.lw / 2}
+              y={-((e.lines.length * 20 + e.eff.length * 17 + 6) / 2)}
+              width={e.lw}
+              height={e.lines.length * 20 + e.eff.length * 17 + 6}
+              rx="4"
+            ></rect>
+            {e.lines.map((l, i) => (
+              <text y={-((e.lines.length * 20 + e.eff.length * 17) / 2) + 15 + i * 20}>{l}</text>
+            ))}
+            {e.eff.map((l, i) => (
+              <text class="eff" y={-((e.lines.length * 20 + e.eff.length * 17) / 2) + e.lines.length * 20 + 13 + i * 17}>{l}</text>
+            ))}
+          </g>
+        )}
+      </g>
+    ))}
+    {g.nodes.map((n) => {
+      const kind = n.kind ?? 'text';
+      const tag = KIND_LABEL[kind];
+      const top = n.y - n.h / 2;
+      const body = (
+        <g class:list={['node', `k-${kind}`]}>
+          <rect x={n.x - n.w / 2} y={top} width={n.w} height={n.h} rx={kind === 'end' ? n.h / 2 : 6}></rect>
+          {tag && <text class="kind" x={n.x} y={top + 16}>{tag}</text>}
+          {n.lines.map((l, i) => (
+            <text x={n.x} y={top + (tag ? 17 : 0) + 23 + i * 20}>{l}</text>
+          ))}
+        </g>
+      );
+      return n.href ? <a href={n.href}>{body}</a> : body;
+    })}
+  </svg>
+</div>
+
+<style>
+  /* 窄螢幕上圖會縮小，最多縮到 75%，再寬就左右捲動 */
+  .flow-scroll { overflow-x: auto; padding: 8px; background: var(--ink-2); border: 1px solid var(--line); border-radius: 10px; }
+  .flow { display: block; margin: 0 auto; width: 100%; height: auto; font-family: var(--sans); }
+  .edge path { fill: none; stroke: #7d6c52; stroke-width: 1.5; }
+  .elabel rect { fill: var(--ink-2); }
+  .elabel text { text-anchor: middle; font-size: 14px; fill: var(--paper); }
+  .elabel text.eff { font-size: 12px; fill: var(--amber); }
+  .node rect { fill: #241e17; stroke: #5b4c37; stroke-width: 1.2; }
+  .node text { text-anchor: middle; font-size: 14px; fill: var(--paper); }
+  .node text.kind { font-size: 11px; letter-spacing: 2px; fill: var(--muted); }
+  .k-choice rect { stroke: var(--amber); }
+  .k-choice text.kind { fill: var(--amber); }
+  .k-battle rect { stroke: var(--seal-2); }
+  .k-battle text.kind { fill: var(--seal-2); }
+  .k-dice rect { stroke: #6f93b8; }
+  .k-dice text.kind { fill: var(--blue); }
+  .k-end rect { fill: var(--ink-4); stroke: var(--line-2); }
+  .k-death rect, .k-ending rect { fill: #2a1814; stroke: var(--seal); }
+  .k-flag rect { stroke: var(--gold); stroke-dasharray: 4 3; }
+  .k-stage rect { stroke: var(--gold); }
+  a .node:hover rect { fill: #2f271e; }
+</style>
