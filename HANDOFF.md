@@ -5,21 +5,28 @@
 ## 任務目標
 
 做一個自用的活俠傳攻略站（GitHub Pages），補足原 wiki（smilin.net/LoM-wiki）的不足：
-分階段的事件流程圖、好感觸發表、重新設計的首頁。完整計畫見 [docs/PLAN.md](docs/PLAN.md)。
+分階段的事件流程圖、好感觸發表、重新設計的首頁、劇透保護。完整計畫見 [docs/PLAN.md](docs/PLAN.md)。
 
 ## 已完成
 
-- UI Demo：首頁、事件流程圖、好感觸發表三頁（私人 artifact）
-  https://claude.ai/artifact/6zQoAgY3ZMHDUrFyWJTwfU
-- 調查原 wiki：VitePress 網站，原始碼在 GitHub `Mr-Smilin/LoM-wiki`，授權為 CC BY-NC-SA 4.0。
-  事件頁的檔名帶有時間（`年-月-旬-名稱.md`），分歧用固定符號寫，可以半自動轉換。
-- 寫好開發計畫 `docs/PLAN.md` 和這份交接文件。
-- 建了雲端環境 `lom-note`，允許連到 smilin.net（預設環境連不到）。
+- UI Demo（私人 artifact）：https://claude.ai/artifact/6zQoAgY3ZMHDUrFyWJTwfU
+- 調查原 wiki：VitePress，原始碼在 GitHub `Mr-Smilin/LoM-wiki`，授權 CC BY-NC-SA 4.0。
+- 開發計畫 `docs/PLAN.md`。
+- 雲端環境 `lom-note`：允許連到 smilin.net。
+- 第 1 階段（分支 `claude/astro-skeleton`）：
+  - Astro 7 專案，`base: '/LOM-note'`，網址會是 https://hyouka0904.github.io/LOM-note/
+  - 共用版面 `src/layouts/Base.astro`、頂部選單（窄螢幕改成漢堡選單）、頁尾出處與授權聲明
+  - 首頁 `src/pages/index.astro`
+  - 劇透保護：`src/scripts/spoiler.ts`、`src/components/SpoilerSettings.astro`，時間工具 `src/lib/time.ts`
+  - 佔位頁：`events/`、`events/chapters/`、`affinity/`、`characters/`、`search/`
+  - 部署流程 `.github/workflows/deploy.yml`（推到 `main` 時建置並部署）
+  - `LICENSE`（CC BY-NC-SA 4.0，複製自原 wiki repo）
 
 ## 未完成
 
-- 第 1 階段起的所有開發（Astro 骨架、部署、首頁、資料匯入、流程圖、好感表、搜尋）。
-- repo 還沒有 `LICENSE`。匯入 wiki 資料前要加上 CC BY-NC-SA 4.0。
+- 分支還沒合併到 `main`，所以網站還沒上線。
+- GitHub repo 的 Settings → Pages → Source 要設成「GitHub Actions」，部署才會成功。
+- 第 2 階段起：資料匯入、流程圖、好感表、搜尋、人物頁。
 
 ## 重要決定
 
@@ -27,15 +34,22 @@
 - 資料：讀原 wiki 的 Markdown 原始碼轉換，不爬網頁；轉換後人工校對。
 - 階段：依遊戲時間、依主線章節，各做一頁。
 - 手機必須能用；保留搜尋；不做留言。
-- 版權：wiki 文字依 CC BY-NC-SA 4.0 使用；遊戲圖片只放必要的頭像；不複製商用字型（華康行書）。
-- 第一個 commit 直接推到 `main`（使用者同意，讓 main 成為預設分支）。之後的改動走功能分支。
+- 劇透保護預設開啟，進度預設為遊戲開始（第一年四月上旬）。
+  時間格式沿用原 wiki 檔名：`年-月-旬`，旬 1／2／3 = 上／中／下。
+- 版權：wiki 文字依 CC BY-NC-SA 4.0 使用，本站也用同一授權；遊戲圖片只放必要的頭像；不複製商用字型（華康行書）。
+- 第一個 commit 直接推到 `main`（使用者同意）。之後的改動走功能分支。
 
 ## 測試指令與結果
 
-還沒有程式碼，也沒有測試。
+- `npm run build`（`astro check` + `astro build`）：0 錯誤，6 頁建置成功。
+- 用 Playwright 在 `npx astro preview` 上手動檢查（腳本沒有進版控）：
+  - 桌機 1440 寬、iPhone 13 寬度都沒有水平捲動，沒有 console 錯誤。
+  - 劇透保護：預設遮住 2 個區塊；點擊後該區塊顯示；設定儲存、重新整理後仍保留；關閉後全部顯示。
+  - 5 個佔位頁都回應 200。
+- 還沒有自動化測試。
 
 ## 下一步
 
-1. 決定劇透開關要不要做。
-2. 開功能分支，建 Astro 骨架、GitHub Actions 部署、首頁。
-3. 寫 `tools/import-wiki`，先轉換 `docs/event/simple/` 的事件和 `docs/event/pursuit/` 的結緣攻略。
+1. 使用者把 Pages Source 設成 GitHub Actions，並把 `claude/astro-skeleton` 合併到 `main`。
+2. 第 2 階段：寫 `tools/import-wiki`，先轉換 `docs/event/simple/`（355 個事件）和 `docs/event/pursuit/`（6 位角色的結緣攻略）。
+3. 匯入時加上自動化測試（解析器的單元測試）。
