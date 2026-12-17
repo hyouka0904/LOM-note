@@ -11,7 +11,7 @@
 
 - UI Demo（私人 artifact）：https://claude.ai/artifact/6zQoAgY3ZMHDUrFyWJTwfU
   - 使用者在 Demo 上留言刪掉首頁的「俠 江湖手札」標誌、大標「一冊在手 江湖不迷路」和介紹文字；網站已同步。
-- 分支 `claude/astro-skeleton`（已推上 GitHub，還沒合併）：
+- 已合併到 `main`（使用者要求直接合併，2026-12-17）。內容：
   - 網站骨架：Astro 7、`base: '/LOM-note'`、手機優先版面、劇透保護、GitHub Actions 部署、`LICENSE`。
   - 首頁：搜尋框、入口卡片、依年份瀏覽、可結緣角色（劇透遮住）。頂部選單第一項是「首頁」。
   - 路線總覽 `routes/`：資料是手寫的 `src/data/routes.json`（21 個段落、10 個分歧點）。
@@ -26,7 +26,9 @@
 
 ## 未完成
 
-- 分支還沒合併到 `main`，網站還沒上線。使用者還沒回答要開 PR 還是自己合併。
+- 存檔解析放在分支 `claude/save-parser`，使用者要求先不上線，沒有合併。
+  - 目前是在瀏覽器裡選檔、拖檔來讀，不會傳到伺服器。使用者原本打算讓使用者上傳存檔，上傳後要不要存到伺服器還沒定案（GitHub Pages 沒有伺服器）。
+  - 詳細內容、測試結果與待辦見該分支的 HANDOFF.md。
 - GitHub repo 的 Settings → Pages → Source 要設成「GitHub Actions」。
 - 路線圖還不確定的地方：
   - 響應武林盟（e4）之後的劇情。
@@ -64,7 +66,8 @@
 
 ## 下一步
 
-1. 使用者看過網站後決定：開 PR，或自己把 `claude/astro-skeleton` 合併到 `main`；並設定 Pages Source。
+1. 使用者到 GitHub 設定 Settings → Pages → Source 為「GitHub Actions」，網站才會上線。
+   之後的功能都從 `main` 開新分支。
 2. 校對路線圖的不確定項目，處理 `tools/import-report.md`。
 3. 視需要加其他角色、武學、物品頁。
 4. 決定原 wiki 更新後怎麼同步（手動跑 `npm run import`，或排程開 PR）。
