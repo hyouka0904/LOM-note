@@ -56,8 +56,8 @@
 - 好感表的「已錯過」改叫「時間已過」：已經完成那一步的玩家也會看到這個狀態。
 - 版權：wiki 文字依 CC BY-NC-SA 4.0 使用，本站同授權，每頁附出處；不放遊戲圖片；不用商用字型。
 - 第一個 commit 直接推到 `main`（使用者同意），之後都走功能分支。
-- 工作分支固定用 `claude/work`（2026-12-17 使用者要求），其他 claude 開頭的分支都已關閉。
-- 存檔解析：使用者決定不做，分支 `claude/save-parser` 已刪除（2026-12-17），程式沒有進 main。
+- 工作分支固定用 `claude/work`（2026-12-17 使用者要求）。舊分支 `claude/astro-skeleton`、`claude/flowchart-lists`、`claude/save-parser` 在本機已刪，GitHub 上的要使用者自己刪（這個環境的代理不允許刪遠端分支）。
+- 存檔解析：使用者決定不做，分支 `claude/save-parser` 不再使用（2026-12-17），程式沒有進 main。
 
 ## 測試指令與結果
 
