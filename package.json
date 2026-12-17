@@ -7,7 +7,8 @@
     "build": "astro check && astro build && pagefind --site dist",
     "preview": "astro preview",
     "test": "node --test tools/test/*.test.mjs",
-    "import": "node tools/import-wiki.mjs"
+    "import": "node tools/import-wiki.mjs",
+    "save-db": "node tools/build-save-db.mjs"
   },
   "dependencies": {
     "@dagrejs/dagre": "^3.1.5",
