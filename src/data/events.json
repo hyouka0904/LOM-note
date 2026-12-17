@@ -105,7 +105,7 @@
    "a1"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "1-04-1-大師兄找樂子",
@@ -189,7 +189,7 @@
    "a1"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "1-04-1-龍湘霸王餐",
@@ -259,7 +259,7 @@
    "a1"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "1-05-3-初次段考",
@@ -454,7 +454,7 @@
    "a2"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "1-08-3-丐幫與嵩山打架",
@@ -594,7 +594,7 @@
    "a2"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "1-09-2-四師兄抓公差",
@@ -902,7 +902,7 @@
    "k1"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-03-3-怪胎",
@@ -916,7 +916,7 @@
    "k1"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-03-3-火閃電登場",
@@ -944,7 +944,7 @@
    "k1"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-03-3-郁竹求學",
@@ -1042,7 +1042,7 @@
    "k1"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-04-1-小梅共舞",
@@ -1056,7 +1056,7 @@
    "k1"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-04-1-崆峒探險隊",
@@ -1070,7 +1070,7 @@
    "k1"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-04-1-衣服遭竊",
@@ -1210,7 +1210,7 @@
    "k1"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-05-1-多人拜師",
@@ -1308,7 +1308,7 @@
    "k1"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-05-3-鶴崖季試檢討",
@@ -1322,7 +1322,7 @@
    "k1"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-06-1-崆峒神雷劍",
@@ -1336,7 +1336,7 @@
    "k1"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-06-1-離家出走",
@@ -1490,7 +1490,7 @@
    "t4"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-08-3-初入上清宮",
@@ -1504,7 +1504,7 @@
    "t4"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-08-3-初入常風觀",
@@ -1518,7 +1518,7 @@
    "t4"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-08-3-巧遇龍淵",
@@ -1686,7 +1686,7 @@
    "t4"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-09-1-雲裳逗留",
@@ -1714,7 +1714,7 @@
    "k2"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-09-2-測試虎戰車",
@@ -1728,7 +1728,7 @@
    "k2"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-09-2-組裝虎戰車",
@@ -1826,7 +1826,7 @@
    "t4"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-10-1-入住別第",
@@ -1962,7 +1962,7 @@
   },
   "segments": [],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-10-1-大戰開幕",
@@ -2014,7 +2014,7 @@
   },
   "segments": [],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-10-1-宋金糾紛",
@@ -2080,7 +2080,7 @@
   },
   "segments": [],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-10-1-抵達襄陽",
@@ -2262,7 +2262,7 @@
    "k2"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-10-2-二師兄贈典",
@@ -2290,7 +2290,7 @@
    "t5"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-10-2-投餵雲裳",
@@ -2332,7 +2332,7 @@
    "t4"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-10-2-遭遇段智秀",
@@ -2360,7 +2360,7 @@
    "k2"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-10-2-郁竹拜師",
@@ -2374,7 +2374,7 @@
    "k2"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-10-2-鍛冶場升級",
@@ -2388,7 +2388,7 @@
    "k2"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-10-2-陪伴小師妹",
@@ -2402,7 +2402,7 @@
    "k2"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-10-2-雲裳商議",
@@ -2430,7 +2430,7 @@
    "k2"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-10-3-小梅下藥",
@@ -2458,7 +2458,7 @@
    "k2"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-10-3-小梅投靠",
@@ -2514,7 +2514,7 @@
    "k2"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-10-3-梅竹重逢",
@@ -2542,7 +2542,7 @@
    "m1"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-11-1-郁竹受歡迎",
@@ -2556,7 +2556,7 @@
    "m1"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-11-1-雲裳倒地",
@@ -2656,7 +2656,7 @@
    "m1"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "2-12-2-門派宣戰",
@@ -2824,7 +2824,7 @@
    "m1"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "3-01-2-臥雲崗下山線",
@@ -2990,7 +2990,7 @@
   },
   "segments": [],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "3-02-1-雲裳關心",
@@ -3018,7 +3018,7 @@
    "m2"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "3-03-1-猴兒酒",
@@ -3088,7 +3088,7 @@
    "m2"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "3-05-1-九轉療傷",
@@ -3592,7 +3592,7 @@
    "m3"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "3-07-2-雪山之約",
@@ -3620,7 +3620,7 @@
    "m3"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "3-08-2-大會請帖",
@@ -3662,7 +3662,7 @@
    "m3"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "3-08-2-邀請郁竹",
@@ -3676,7 +3676,7 @@
    "m3"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "3-08-3-邀請夏侯蘭",
@@ -3760,7 +3760,7 @@
    "m3"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "3-09-1-遭遇峨嵋派",
@@ -3802,7 +3802,7 @@
    "m3"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "3-09-1-遭遇青城派",
@@ -3956,7 +3956,7 @@
    "m3"
   ],
   "stages": 6,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "3-09-3-龍湘夜遊",
@@ -4012,7 +4012,7 @@
    "m3"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "3-10-2-公審唐門",
@@ -4068,7 +4068,7 @@
    "m3"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "3-10-2-各派角逐",
@@ -4082,7 +4082,7 @@
    "m3"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "3-10-2-同門憂思",
@@ -4152,7 +4152,7 @@
    "m3"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "3-10-2-孟仙謠醉酒",
@@ -4222,7 +4222,7 @@
    "m3"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "3-10-2-會前事項",
@@ -4334,7 +4334,7 @@
    "m3"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "3-10-2-翌日早晨",
@@ -4587,7 +4587,7 @@
    "e1"
   ],
   "stages": 5,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "3-12-2-四師兄出使",
@@ -4644,7 +4644,7 @@
    "e1"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "3-12-3-福韞出使峨嵋",
@@ -4659,7 +4659,7 @@
    "e1"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "3-12-3-飛石來訪",
@@ -4764,7 +4764,7 @@
    "e1"
   ],
   "stages": 5,
-  "hasGraph": false
+  "hasGraph": true
  },
  {
   "id": "4-01-2-修羅場",
@@ -4880,6 +4880,6 @@
    "e1"
   ],
   "stages": 2,
-  "hasGraph": false
+  "hasGraph": true
  }
 ]
