@@ -1,7 +1,65 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ComingSoon from '../../components/ComingSoon.astro';
+const base = import.meta.env.BASE_URL;
 ---
-<Base title="搜尋">
-  <ComingSoon title="搜尋" phase="第 5 階段" desc="搜尋事件、人物、武學與物品。" />
+<Base title="搜尋" description="搜尋活俠傳事件、路線與結緣步驟。">
+  <div class="wrap page">
+    <header class="head">
+      <h1>搜尋</h1>
+      <p>搜尋事件標題、選項、效果與條件。搜尋結果的摘要不受劇透保護。</p>
+    </header>
+    <div id="search" data-base={base}></div>
+    <noscript><p>搜尋需要開啟 JavaScript。</p></noscript>
+  </div>
 </Base>
+
+<link rel="stylesheet" href={`${base}pagefind/pagefind-ui.css`} />
+<script is:inline define:vars={{ base }}>
+  const s = document.createElement('script');
+  s.src = `${base}pagefind/pagefind-ui.js`;
+  s.onload = () => {
+    // eslint-disable-next-line no-undef
+    const ui = new PagefindUI({
+      element: '#search',
+      showSubResults: true,
+      showImages: false,
+      resetStyles: false,
+      translations: {
+        placeholder: '輸入事件、人物、選項…',
+        clear_search: '清除',
+        load_more: '顯示更多',
+        search_label: '搜尋本站',
+        zero_results: '找不到「[SEARCH_TERM]」',
+        many_results: '[COUNT] 筆「[SEARCH_TERM]」的結果',
+        one_result: '1 筆「[SEARCH_TERM]」的結果',
+        searching: '搜尋「[SEARCH_TERM]」中…',
+      },
+    });
+    const q = new URLSearchParams(location.search).get('q');
+    if (q) ui.triggerSearch(q);
+  };
+  s.onerror = () => {
+    document.getElementById('search').textContent = '搜尋索引只在建置後的網站上有（npm run build 後用 npm run preview 開啟）。';
+  };
+  document.head.appendChild(s);
+</script>
+
+<style>
+  .page { padding-block: 40px 64px; display: flex; flex-direction: column; gap: 24px; }
+  .head h1 { font-size: clamp(30px, 5vw, 40px); letter-spacing: 2px; }
+  .head p { margin: 8px 0 0; color: var(--paper-2); }
+  #search {
+    --pagefind-ui-scale: 1;
+    --pagefind-ui-primary: #e2a24f;
+    --pagefind-ui-text: #efe7d8;
+    --pagefind-ui-background: #1d1915;
+    --pagefind-ui-border: #3a322a;
+    --pagefind-ui-tag: #2a231d;
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 8px;
+    --pagefind-ui-font: 'Noto Sans TC', system-ui, sans-serif;
+  }
+  #search :global(mark) { background: #4a3514; color: #ffd9a0; }
+  #search :global(.pagefind-ui__result-link) { color: var(--amber); }
+  #search :global(.pagefind-ui__result-excerpt), #search :global(.pagefind-ui__message) { color: var(--paper-2); }
+</style>

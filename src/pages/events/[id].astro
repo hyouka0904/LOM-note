@@ -45,8 +45,8 @@ const stageEdges = ev.stageEdges.map((e) => ({ from: `s${e.from}`, to: `s${e.to}
 const wikiUrl = `https://smilin.net/LoM-wiki/event/simple/${encodeURIComponent(ev.id)}`;
 ---
 <Base title={ev.title} description={`活俠傳事件「${ev.title}」的流程圖與條件。`}>
-  <article class="wrap page">
-    <nav class="crumbs" aria-label="麵包屑">
+  <article class="wrap page" data-pagefind-body>
+    <nav class="crumbs" aria-label="麵包屑" data-pagefind-ignore>
       <a href={url('events/')}>事件</a>
       <span aria-hidden="true">/</span>
       {ev.time ? <a href={url(`events/#y${ev.time.year}m${ev.time.month}`)}>{shortTime(ev.time)}旬</a> : <a href={url('events/#anytime')}>不限時間</a>}
@@ -111,7 +111,7 @@ const wikiUrl = `https://smilin.net/LoM-wiki/event/simple/${encodeURIComponent(e
       </div>
     </div>
 
-    <nav class="pager" aria-label="前後事件">
+    <nav class="pager" aria-label="前後事件" data-pagefind-ignore>
       {prev ? <a href={eventUrl(prev.id)}><span>← 上一個</span>{prev.title}</a> : <span></span>}
       {next ? <a href={eventUrl(next.id)} class="next"><span>下一個 →</span>{next.title}</a> : <span></span>}
     </nav>

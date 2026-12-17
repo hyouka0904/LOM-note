@@ -1,7 +1,75 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ComingSoon from '../../components/ComingSoon.astro';
+import affinityJson from '../../data/affinity.json';
+import { events, eventUrl, byTime, shortTime } from '../../lib/data';
+import { formatTime } from '../../lib/time';
+import { url } from '../../lib/url';
+
+const pursuits = affinityJson as { id: string; name: string; steps: unknown[] }[];
+// 事件標題常用名字的後兩字，例如「小梅共舞」「雲裳結緣」
+const related = (name: string) => {
+  const keys = [...new Set([name, name.slice(-2)])];
+  return events.filter((e) => keys.some((k) => e.title.includes(k))).sort(byTime);
+};
 ---
-<Base title="人物">
-  <ComingSoon title="人物" phase="第 5 階段" desc="角色資料、相關事件與結緣路線。" />
+<Base title="人物" description="活俠傳可結緣角色：好感觸發表與相關事件。">
+  <div class="wrap page" data-pagefind-body>
+    <header class="head">
+      <h1>人物</h1>
+      <p>目前先整理六位可結緣角色。其他角色的資料可到 <a href="https://smilin.net/LoM-wiki/people/characters/" target="_blank" rel="noopener">原 wiki 的人物頁</a>。</p>
+    </header>
+    <div class="grid">
+      {pursuits.map((p) => {
+        const evs = related(p.name);
+        return (
+          <article class="card" id={p.name}>
+            <div class="top">
+              <span class="avatar" aria-hidden="true">{p.name.slice(-1)}</span>
+              <div>
+                <h2>{p.name}</h2>
+                <p class="sub">結緣步驟 {p.steps.length} 步</p>
+              </div>
+            </div>
+            <p class="links">
+              <a href={url(`affinity/#${p.name}`)}>好感觸發表 →</a>
+              <a href={`https://smilin.net/LoM-wiki/people/characters/${p.id}`} target="_blank" rel="noopener">原 wiki 人物頁</a>
+            </p>
+            {evs.length > 0 && (
+              <details>
+                <summary>標題提到她的事件（{evs.length}）</summary>
+                <ul>
+                  {evs.map((e) => (
+                    <li data-spoiler-time={e.time ? formatTime(e.time) : undefined}>
+                      <a href={eventUrl(e.id)}><span class="when">{e.time ? shortTime(e.time) : '不限'}</span>{e.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+          </article>
+        );
+      })}
+    </div>
+  </div>
 </Base>
+
+<style>
+  .page { padding-block: 40px 64px; display: flex; flex-direction: column; gap: 24px; }
+  .head h1 { font-size: clamp(30px, 5vw, 40px); letter-spacing: 2px; }
+  .head p { margin: 8px 0 0; color: var(--paper-2); }
+  .head a, .links a { color: var(--amber); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; align-items: start; }
+  .card { display: flex; flex-direction: column; gap: 12px; padding: 20px; background: var(--ink-3); border: 1px solid var(--line); border-radius: 10px; scroll-margin-top: 16px; }
+  .top { display: flex; align-items: center; gap: 14px; }
+  .avatar {
+    width: 56px; height: 56px; border-radius: 50%; background: var(--ink-4); border: 1px solid #4a3f33; flex: none;
+    display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 24px; color: var(--amber);
+  }
+  h2 { font-size: 22px; }
+  .sub { margin: 0; font-size: 13px; color: var(--muted); }
+  .links { margin: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 15px; }
+  summary { cursor: pointer; color: var(--paper-2); min-height: 44px; display: flex; align-items: center; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  li a { display: flex; gap: 10px; padding: 6px 10px; background: var(--ink-2); border-radius: 6px; }
+  .when { flex: none; width: 74px; font-size: 13px; color: var(--muted); }
+</style>
