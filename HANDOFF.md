@@ -32,10 +32,6 @@
 
 ## 未完成
 
-- 存檔解析放在分支 `claude/save-parser`，使用者要求先不上線，沒有合併。
-  - 目前是在瀏覽器裡選檔、拖檔來讀，不會傳到伺服器。使用者原本打算讓使用者上傳存檔，上傳後要不要存到伺服器還沒定案（GitHub Pages 沒有伺服器）。
-  - 詳細內容、測試結果與待辦見該分支的 HANDOFF.md。
-- GitHub repo 的 Settings → Pages → Source 要設成「GitHub Actions」。
 - 路線圖還不確定的地方：
   - 響應武林盟（e4）之後的劇情。
   - 唐門大戰後是否一定接青城。
@@ -60,6 +56,8 @@
 - 好感表的「已錯過」改叫「時間已過」：已經完成那一步的玩家也會看到這個狀態。
 - 版權：wiki 文字依 CC BY-NC-SA 4.0 使用，本站同授權，每頁附出處；不放遊戲圖片；不用商用字型。
 - 第一個 commit 直接推到 `main`（使用者同意），之後都走功能分支。
+- 工作分支固定用 `claude/work`（2026-12-17 使用者要求），其他 claude 開頭的分支都已關閉。
+- 存檔解析：使用者決定不做，分支 `claude/save-parser` 已刪除（2026-12-17），程式沒有進 main。
 
 ## 測試指令與結果
 
@@ -77,8 +75,7 @@
 
 ## 下一步
 
-1. 使用者到 GitHub 設定 Settings → Pages → Source 為「GitHub Actions」，網站才會上線。
-   之後的功能都從 `main` 開新分支。
+1. 網站已上線：https://hyouka0904.github.io/LOM-note/（推到 main 會自動部署）。之後的修改都在 `claude/work` 上做。
 2. 校對路線圖的不確定項目，處理 `tools/import-report.md`。
 3. 視需要加其他角色、武學、物品頁。
 4. 決定原 wiki 更新後怎麼同步（手動跑 `npm run import`，或排程開 PR）。
