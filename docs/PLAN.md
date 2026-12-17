@@ -19,14 +19,14 @@
 | --- | --- |
 | 技術 | Astro 靜態網站，資料放 JSON，GitHub Actions 部署到 Pages |
 | 資料來源 | 從原 wiki 的 Markdown 原始碼自動轉換，再人工校對 |
-| 階段劃分 | 兩種都要，各自一頁：依遊戲時間（年／月／旬）、依主線章節 |
+| 階段劃分 | 兩種都要，各自一頁：依遊戲時間（年／月／旬）、依主線路線（路線圖，不照時間切章） |
 | 手機 | 必須能用；流程圖在窄螢幕上要有專門的呈現方式 |
 | 搜尋 | 保留，純前端（建置時產生索引） |
 | 留言 | 不做 |
 | 劇透開關 | 要做。玩家設定「目前玩到第幾年幾月幾旬」，比進度晚的內容會遮住，點擊才顯示；設定存在瀏覽器 localStorage，預設開啟 |
 | 視覺 | 依照 UI Demo：深墨底、朱紅印章、襯線標題 |
 
-UI Demo（私人 artifact，三頁：首頁、事件流程圖、好感觸發表）：
+UI Demo（私人 artifact：首頁、事件流程圖、好感觸發表、路線總覽桌機／手機）：
 https://claude.ai/artifact/6zQoAgY3ZMHDUrFyWJTwfU
 
 ## 原 wiki 的資料結構（2026-12-17 調查）
@@ -78,7 +78,7 @@ lom-note/
   "id": "1-09-1-初識龍湘",
   "title": "初識龍湘",
   "time": { "year": 1, "month": 9, "xun": 1 },   // 旬：1 上、2 中、3 下
-  "chapter": "…",                                // 主線章節，人工標註
+  "segment": "k1",                               // 所屬路線段落（routes.json），人工標註
   "nodes": [ { "id": "n1", "kind": "choice", "label": "是否烤雞" } ],
   "edges": [ { "from": "n1", "to": "n2", "label": "烤雞", "effects": ["性情+1"] } ],
   "source": "docs/event/simple/1-09-1-初識龍湘.md"
@@ -123,8 +123,9 @@ lom-note/
 
 ### 第 3 階段：事件流程圖
 - 依遊戲時間的頁面（年 → 月）
-- 依主線章節的頁面：章節定義在 `src/data/chapters.json`（草案），`tools/draft-chapters.mjs` 產生對照表 `docs/CHAPTERS.md`。
-  章名和摘要本身就有劇透，頁面上每章要加 `data-spoiler-time`（用該章開始時間）
+- 依主線路線的頁面：路線定義在 `src/data/routes.json`（草案）。段落（segment）有時間範圍、所在泳道、關鍵事件；分歧點（branch）連接段落並寫出選項與條件。
+  桌機用橫向泳道圖，可選一條路線把其他淡出；手機用直向時間軸，分歧處用分頁切換。
+  段落名稱和摘要本身就有劇透，每段要加 `data-spoiler-time`（用該段開始時間）
 - 桌機：橫向流程圖；手機：改成直向、可展開的步驟列表
 - 點擊節點顯示條件與結果
 
@@ -139,4 +140,4 @@ lom-note/
 ## 尚未決定
 
 - 原 wiki 更新後，多久同步一次、要不要用排程自動開 PR。
-- 主線章節：草案見 [CHAPTERS.md](CHAPTERS.md)（10 章），等使用者確認。
+- 主線路線圖：草案見 `src/data/routes.json`，等使用者確認。
