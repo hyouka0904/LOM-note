@@ -1,0 +1,4885 @@
+[
+ {
+  "id": "0-0-0-三師兄閒聊",
+  "title": "三師兄閒聊",
+  "time": null,
+  "segments": [],
+  "stages": 27,
+  "hasGraph": true
+ },
+ {
+  "id": "0-0-0-四師兄閒聊",
+  "title": "四師兄閒聊",
+  "time": null,
+  "segments": [],
+  "stages": 19,
+  "hasGraph": true
+ },
+ {
+  "id": "0-0-0-變心夢",
+  "title": "變心夢",
+  "time": null,
+  "segments": [],
+  "stages": 14,
+  "hasGraph": true
+ },
+ {
+  "id": "1-04-1-偷懶怪",
+  "title": "偷懶怪",
+  "time": {
+   "year": 1,
+   "month": 4,
+   "xun": 1
+  },
+  "segments": [
+   "a1"
+  ],
+  "stages": 4,
+  "hasGraph": true
+ },
+ {
+  "id": "1-04-1-初識唐布衣",
+  "title": "初識唐布衣",
+  "time": {
+   "year": 1,
+   "month": 4,
+   "xun": 1
+  },
+  "segments": [
+   "a1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-04-1-初識唐惟元",
+  "title": "初識唐惟元",
+  "time": {
+   "year": 1,
+   "month": 4,
+   "xun": 1
+  },
+  "segments": [
+   "a1"
+  ],
+  "stages": 0,
+  "hasGraph": false
+ },
+ {
+  "id": "1-04-1-初識唐錚",
+  "title": "初識唐錚",
+  "time": {
+   "year": 1,
+   "month": 4,
+   "xun": 1
+  },
+  "segments": [
+   "a1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-04-1-各設施初始事件",
+  "title": "各設施初始事件",
+  "time": {
+   "year": 1,
+   "month": 4,
+   "xun": 1
+  },
+  "segments": [
+   "a1"
+  ],
+  "stages": 8,
+  "hasGraph": false
+ },
+ {
+  "id": "1-04-1-同門關懷",
+  "title": "同門關懷",
+  "time": {
+   "year": 1,
+   "month": 4,
+   "xun": 1
+  },
+  "segments": [
+   "a1"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "1-04-1-大師兄找樂子",
+  "title": "大師兄找樂子",
+  "time": {
+   "year": 1,
+   "month": 4,
+   "xun": 1
+  },
+  "segments": [
+   "a1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-04-1-小師妹練操",
+  "title": "小師妹練操",
+  "time": {
+   "year": 1,
+   "month": 4,
+   "xun": 1
+  },
+  "segments": [
+   "a1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-04-1-後山推人",
+  "title": "後山推人",
+  "time": {
+   "year": 1,
+   "month": 4,
+   "xun": 1
+  },
+  "segments": [
+   "a1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-04-1-第一晚",
+  "title": "第一晚",
+  "time": {
+   "year": 1,
+   "month": 4,
+   "xun": 1
+  },
+  "segments": [
+   "a1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-04-1-遊戲開局",
+  "title": "遊戲開局",
+  "time": {
+   "year": 1,
+   "month": 4,
+   "xun": 1
+  },
+  "segments": [
+   "a1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-04-1-遭遇小師妹",
+  "title": "遭遇小師妹",
+  "time": {
+   "year": 1,
+   "month": 4,
+   "xun": 1
+  },
+  "segments": [
+   "a1"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "1-04-1-龍湘霸王餐",
+  "title": "龍湘霸王餐",
+  "time": {
+   "year": 1,
+   "month": 4,
+   "xun": 1
+  },
+  "segments": [
+   "a1"
+  ],
+  "stages": 2,
+  "hasGraph": true
+ },
+ {
+  "id": "1-04-2-蒙面人開導",
+  "title": "蒙面人開導",
+  "time": {
+   "year": 1,
+   "month": 4,
+   "xun": 2
+  },
+  "segments": [
+   "a1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-04-3-初遇葉氏兄妹",
+  "title": "初遇葉氏兄妹",
+  "time": {
+   "year": 1,
+   "month": 4,
+   "xun": 3
+  },
+  "segments": [
+   "a1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-05-1-貢獻評點",
+  "title": "貢獻評點",
+  "time": {
+   "year": 1,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "a1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-05-1-運功療傷",
+  "title": "運功療傷",
+  "time": {
+   "year": 1,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "a1"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "1-05-3-初次段考",
+  "title": "初次段考",
+  "time": {
+   "year": 1,
+   "month": 5,
+   "xun": 3
+  },
+  "segments": [
+   "a1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-06-1-掌門的安排",
+  "title": "掌門的安排",
+  "time": {
+   "year": 1,
+   "month": 6,
+   "xun": 1
+  },
+  "segments": [
+   "a1",
+   "x1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-07-1-初次唐門例會",
+  "title": "初次唐門例會",
+  "time": {
+   "year": 1,
+   "month": 7,
+   "xun": 1
+  },
+  "segments": [
+   "a1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-07-1-呂翁討債",
+  "title": "呂翁討債",
+  "time": {
+   "year": 1,
+   "month": 7,
+   "xun": 1
+  },
+  "segments": [
+   "a1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-07-1-唐門例會",
+  "title": "唐門例會",
+  "time": {
+   "year": 1,
+   "month": 7,
+   "xun": 1
+  },
+  "segments": [
+   "a1"
+  ],
+  "stages": 18,
+  "hasGraph": true
+ },
+ {
+  "id": "1-07-1-廣州軼聞",
+  "title": "廣州軼聞",
+  "time": {
+   "year": 1,
+   "month": 7,
+   "xun": 1
+  },
+  "segments": [
+   "a1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-07-3-唐門段考",
+  "title": "唐門段考",
+  "time": {
+   "year": 1,
+   "month": 7,
+   "xun": 3
+  },
+  "segments": [],
+  "stages": 6,
+  "hasGraph": true
+ },
+ {
+  "id": "1-08-1-唐門財務改善",
+  "title": "唐門財務改善",
+  "time": {
+   "year": 1,
+   "month": 8,
+   "xun": 1
+  },
+  "segments": [
+   "a2"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-08-1-葉氏行蹤風波",
+  "title": "葉氏行蹤風波",
+  "time": {
+   "year": 1,
+   "month": 8,
+   "xun": 1
+  },
+  "segments": [
+   "a2"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-08-1-葉雲裳衝擊",
+  "title": "葉雲裳衝擊",
+  "time": {
+   "year": 1,
+   "month": 8,
+   "xun": 1
+  },
+  "segments": [
+   "a2"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-08-1-談論武穆王寶藏",
+  "title": "談論武穆王寶藏",
+  "time": {
+   "year": 1,
+   "month": 8,
+   "xun": 1
+  },
+  "segments": [
+   "a2"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-08-2-假字據",
+  "title": "假字據",
+  "time": {
+   "year": 1,
+   "month": 8,
+   "xun": 2
+  },
+  "segments": [
+   "a2"
+  ],
+  "stages": 1,
+  "hasGraph": true
+ },
+ {
+  "id": "1-08-2-假趙活登場",
+  "title": "假趙活登場",
+  "time": {
+   "year": 1,
+   "month": 8,
+   "xun": 2
+  },
+  "segments": [
+   "a2"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-08-2-師妹交友",
+  "title": "師妹交友",
+  "time": {
+   "year": 1,
+   "month": 8,
+   "xun": 2
+  },
+  "segments": [
+   "a2"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "1-08-3-丐幫與嵩山打架",
+  "title": "丐幫與嵩山打架",
+  "time": {
+   "year": 1,
+   "month": 8,
+   "xun": 3
+  },
+  "segments": [
+   "a2"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-08-3-唐錚診斷",
+  "title": "唐錚診斷",
+  "time": {
+   "year": 1,
+   "month": 8,
+   "xun": 3
+  },
+  "segments": [
+   "a2"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "1-08-3-晁和入門",
+  "title": "晁和入門",
+  "time": {
+   "year": 1,
+   "month": 8,
+   "xun": 3
+  },
+  "segments": [
+   "a2"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-08-3-晁和搞鬼事件集",
+  "title": "晁和搞鬼事件集",
+  "time": {
+   "year": 1,
+   "month": 8,
+   "xun": 3
+  },
+  "segments": [
+   "a2"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-09-1-初識龍湘",
+  "title": "初識龍湘",
+  "time": {
+   "year": 1,
+   "month": 9,
+   "xun": 1
+  },
+  "segments": [
+   "a2"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-09-1-唐芳歸來",
+  "title": "唐芳歸來",
+  "time": {
+   "year": 1,
+   "month": 9,
+   "xun": 1
+  },
+  "segments": [
+   "a2"
+  ],
+  "stages": 2,
+  "hasGraph": true
+ },
+ {
+  "id": "1-09-2-下山郊遊",
+  "title": "下山郊遊",
+  "time": {
+   "year": 1,
+   "month": 9,
+   "xun": 2
+  },
+  "segments": [
+   "a2"
+  ],
+  "stages": 6,
+  "hasGraph": true
+ },
+ {
+  "id": "1-09-2-初識李富貴、樊嘯天",
+  "title": "初識李富貴、樊嘯天",
+  "time": {
+   "year": 1,
+   "month": 9,
+   "xun": 2
+  },
+  "segments": [
+   "a2"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-09-2-初識福韞",
+  "title": "初識福韞",
+  "time": {
+   "year": 1,
+   "month": 9,
+   "xun": 2
+  },
+  "segments": [
+   "a2"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-09-2-卡牌決鬥",
+  "title": "卡牌決鬥",
+  "time": {
+   "year": 1,
+   "month": 9,
+   "xun": 2
+  },
+  "segments": [
+   "a2"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "1-09-2-四師兄抓公差",
+  "title": "四師兄抓公差",
+  "time": {
+   "year": 1,
+   "month": 9,
+   "xun": 2
+  },
+  "segments": [
+   "a2"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-09-2-龍湘遭竊",
+  "title": "龍湘遭竊",
+  "time": {
+   "year": 1,
+   "month": 9,
+   "xun": 2
+  },
+  "segments": [
+   "a2"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-10-1-壽宴準備",
+  "title": "壽宴準備",
+  "time": {
+   "year": 1,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [
+   "a3"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-10-2-出發夔州",
+  "title": "出發夔州",
+  "time": {
+   "year": 1,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "a3"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-11-1-初到江陵",
+  "title": "初到江陵",
+  "time": {
+   "year": 1,
+   "month": 11,
+   "xun": 1
+  },
+  "segments": [
+   "a3"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-11-1-啟程赴壽宴",
+  "title": "啟程赴壽宴",
+  "time": {
+   "year": 1,
+   "month": 11,
+   "xun": 1
+  },
+  "segments": [
+   "a3"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-11-1-捉拿譚霸刀",
+  "title": "捉拿譚霸刀",
+  "time": {
+   "year": 1,
+   "month": 11,
+   "xun": 1
+  },
+  "segments": [
+   "a3"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "1-12-1-南宮壽宴",
+  "title": "南宮壽宴",
+  "time": {
+   "year": 1,
+   "month": 12,
+   "xun": 1
+  },
+  "segments": [
+   "a3"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "2-02-1-留學討論",
+  "title": "留學討論",
+  "time": {
+   "year": 2,
+   "month": 2,
+   "xun": 1
+  },
+  "segments": [
+   "a3"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "2-03-1-再訪鐵拳巷",
+  "title": "再訪鐵拳巷",
+  "time": {
+   "year": 2,
+   "month": 3,
+   "xun": 1
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 1,
+  "hasGraph": true
+ },
+ {
+  "id": "2-03-1-初入鐵拳巷",
+  "title": "初入鐵拳巷",
+  "time": {
+   "year": 2,
+   "month": 3,
+   "xun": 1
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "2-03-1-崆峒搶劫",
+  "title": "崆峒搶劫",
+  "time": {
+   "year": 2,
+   "month": 3,
+   "xun": 1
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "2-03-1-崆峒留學",
+  "title": "崆峒派留學",
+  "time": {
+   "year": 2,
+   "month": 3,
+   "xun": 1
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "2-03-1-留學生來訪",
+  "title": "留學生來訪",
+  "time": {
+   "year": 2,
+   "month": 3,
+   "xun": 1
+  },
+  "segments": [
+   "t1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "2-03-1-留學生衝突",
+  "title": "留學生衝突",
+  "time": {
+   "year": 2,
+   "month": 3,
+   "xun": 1
+  },
+  "segments": [
+   "t1"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "2-03-1-窩居衝突",
+  "title": "窩居衝突",
+  "time": {
+   "year": 2,
+   "month": 3,
+   "xun": 1
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "2-03-1-鐵拳巷事件集",
+  "title": "鐵拳巷事件集",
+  "time": {
+   "year": 2,
+   "month": 3,
+   "xun": 1
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 7,
+  "hasGraph": false
+ },
+ {
+  "id": "2-03-2-鶴手出遊",
+  "title": "鶴手出遊",
+  "time": {
+   "year": 2,
+   "month": 3,
+   "xun": 2
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "2-03-3-向火閃電討教",
+  "title": "向火閃電討教",
+  "time": {
+   "year": 2,
+   "month": 3,
+   "xun": 3
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 7,
+  "hasGraph": true
+ },
+ {
+  "id": "2-03-3-唐門鬧鬼",
+  "title": "唐門鬧鬼",
+  "time": {
+   "year": 2,
+   "month": 3,
+   "xun": 3
+  },
+  "segments": [
+   "t1"
+  ],
+  "stages": 5,
+  "hasGraph": true
+ },
+ {
+  "id": "2-03-3-大鐵鋪遭竊",
+  "title": "大鐵鋪遭竊",
+  "time": {
+   "year": 2,
+   "month": 3,
+   "xun": 3
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 12,
+  "hasGraph": true
+ },
+ {
+  "id": "2-03-3-強鶴所難",
+  "title": "強鶴所難",
+  "time": {
+   "year": 2,
+   "month": 3,
+   "xun": 3
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-03-3-怪胎",
+  "title": "怪胎",
+  "time": {
+   "year": 2,
+   "month": 3,
+   "xun": 3
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-03-3-火閃電登場",
+  "title": "火閃電登場",
+  "time": {
+   "year": 2,
+   "month": 3,
+   "xun": 3
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "2-03-3-瑞笙被騙",
+  "title": "瑞笙被騙",
+  "time": {
+   "year": 2,
+   "month": 3,
+   "xun": 3
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-03-3-郁竹求學",
+  "title": "郁竹求學",
+  "time": {
+   "year": 2,
+   "month": 3,
+   "xun": 3
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 5,
+  "hasGraph": true
+ },
+ {
+  "id": "2-03-3-鎮魂獄羈押",
+  "title": "鎮魂獄羈押",
+  "time": {
+   "year": 2,
+   "month": 3,
+   "xun": 3
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 14,
+  "hasGraph": true
+ },
+ {
+  "id": "2-03-3-飛天門霸凌",
+  "title": "飛天門霸凌",
+  "time": {
+   "year": 2,
+   "month": 3,
+   "xun": 3
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 10,
+  "hasGraph": true
+ },
+ {
+  "id": "2-03-3-鶴崖事件集",
+  "title": "鶴崖事件集",
+  "time": {
+   "year": 2,
+   "month": 3,
+   "xun": 3
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 7,
+  "hasGraph": false
+ },
+ {
+  "id": "2-04-1-助你收心",
+  "title": "助你收心",
+  "time": {
+   "year": 2,
+   "month": 4,
+   "xun": 1
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "2-04-1-奪魄森林事件集",
+  "title": "奪魄森林事件集",
+  "time": {
+   "year": 2,
+   "month": 4,
+   "xun": 1
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 9,
+  "hasGraph": true
+ },
+ {
+  "id": "2-04-1-季試消息",
+  "title": "季試消息",
+  "time": {
+   "year": 2,
+   "month": 4,
+   "xun": 1
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-04-1-小梅共舞",
+  "title": "小梅共舞",
+  "time": {
+   "year": 2,
+   "month": 4,
+   "xun": 1
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-04-1-崆峒探險隊",
+  "title": "崆峒探險隊",
+  "time": {
+   "year": 2,
+   "month": 4,
+   "xun": 1
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-04-1-衣服遭竊",
+  "title": "衣服遭竊",
+  "time": {
+   "year": 2,
+   "month": 4,
+   "xun": 1
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "2-04-1-郁竹返家準備",
+  "title": "郁竹返家準備",
+  "time": {
+   "year": 2,
+   "month": 4,
+   "xun": 1
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 4,
+  "hasGraph": true
+ },
+ {
+  "id": "2-04-2-客棧團圓",
+  "title": "客棧團圓",
+  "time": {
+   "year": 2,
+   "month": 4,
+   "xun": 2
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 5,
+  "hasGraph": true
+ },
+ {
+  "id": "2-04-2-家人反目",
+  "title": "家人反目",
+  "time": {
+   "year": 2,
+   "month": 4,
+   "xun": 2
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 5,
+  "hasGraph": true
+ },
+ {
+  "id": "2-04-2-小鎮休憩",
+  "title": "小鎮休憩",
+  "time": {
+   "year": 2,
+   "month": 4,
+   "xun": 2
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 13,
+  "hasGraph": true
+ },
+ {
+  "id": "2-04-2-返回崆峒",
+  "title": "返回崆峒",
+  "time": {
+   "year": 2,
+   "month": 4,
+   "xun": 2
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 5,
+  "hasGraph": true
+ },
+ {
+  "id": "2-04-2-返家路程",
+  "title": "返家路程",
+  "time": {
+   "year": 2,
+   "month": 4,
+   "xun": 2
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 5,
+  "hasGraph": true
+ },
+ {
+  "id": "2-04-2-郁竹返家",
+  "title": "郁竹返家",
+  "time": {
+   "year": 2,
+   "month": 4,
+   "xun": 2
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 0,
+  "hasGraph": false
+ },
+ {
+  "id": "2-04-2-關心郁竹",
+  "title": "關心郁竹",
+  "time": {
+   "year": 2,
+   "month": 4,
+   "xun": 2
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 9,
+  "hasGraph": true
+ },
+ {
+  "id": "2-04-3-神秘人送錢",
+  "title": "神秘人送錢",
+  "time": {
+   "year": 2,
+   "month": 4,
+   "xun": 3
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-05-1-多人拜師",
+  "title": "多人拜師",
+  "time": {
+   "year": 2,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "t1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "2-05-1-峨嵋狄傲",
+  "title": "峨嵋狄傲",
+  "time": {
+   "year": 2,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "t1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "2-05-1-溪邊玩水",
+  "title": "溪邊玩水",
+  "time": {
+   "year": 2,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "t1"
+  ],
+  "stages": 1,
+  "hasGraph": true
+ },
+ {
+  "id": "2-05-3-崆峒季試",
+  "title": "崆峒季試",
+  "time": {
+   "year": 2,
+   "month": 5,
+   "xun": 3
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "2-05-3-神兵帖系列事件",
+  "title": "神兵帖系列事件",
+  "time": {
+   "year": 2,
+   "month": 5,
+   "xun": 3
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 7,
+  "hasGraph": true
+ },
+ {
+  "id": "2-05-3-神兵會請帖",
+  "title": "神兵會請帖",
+  "time": {
+   "year": 2,
+   "month": 5,
+   "xun": 3
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "2-05-3-郁竹的煩惱",
+  "title": "郁竹的煩惱",
+  "time": {
+   "year": 2,
+   "month": 5,
+   "xun": 3
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-05-3-鶴崖季試檢討",
+  "title": "鶴崖季試檢討",
+  "time": {
+   "year": 2,
+   "month": 5,
+   "xun": 3
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-06-1-崆峒神雷劍",
+  "title": "崆峒神雷劍",
+  "time": {
+   "year": 2,
+   "month": 6,
+   "xun": 1
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-06-1-離家出走",
+  "title": "離家出走",
+  "time": {
+   "year": 2,
+   "month": 6,
+   "xun": 1
+  },
+  "segments": [
+   "t2"
+  ],
+  "stages": 6,
+  "hasGraph": true
+ },
+ {
+  "id": "2-07-1-重回外堡",
+  "title": "重回外堡",
+  "time": {
+   "year": 2,
+   "month": 7,
+   "xun": 1
+  },
+  "segments": [
+   "t2"
+  ],
+  "stages": 2,
+  "hasGraph": true
+ },
+ {
+  "id": "2-07-2-惡霸虞小梅",
+  "title": "惡霸虞小梅",
+  "time": {
+   "year": 2,
+   "month": 7,
+   "xun": 2
+  },
+  "segments": [
+   "k1"
+  ],
+  "stages": 7,
+  "hasGraph": true
+ },
+ {
+  "id": "2-08-1-江陵傳聞",
+  "title": "江陵傳聞",
+  "time": {
+   "year": 2,
+   "month": 8,
+   "xun": 1
+  },
+  "segments": [
+   "t2"
+  ],
+  "stages": 0,
+  "hasGraph": false
+ },
+ {
+  "id": "2-08-1-神兵鍛成",
+  "title": "神兵鍛成",
+  "time": {
+   "year": 2,
+   "month": 8,
+   "xun": 1
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 1,
+  "hasGraph": true
+ },
+ {
+  "id": "2-08-1-馳援南宮",
+  "title": "馳援南宮",
+  "time": {
+   "year": 2,
+   "month": 8,
+   "xun": 1
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "2-08-2-唐門報信",
+  "title": "唐門報信",
+  "time": {
+   "year": 2,
+   "month": 8,
+   "xun": 2
+  },
+  "segments": [
+   "t3"
+  ],
+  "stages": 8,
+  "hasGraph": true
+ },
+ {
+  "id": "2-08-2-唐門戰後",
+  "title": "唐門戰後",
+  "time": {
+   "year": 2,
+   "month": 8,
+   "xun": 2
+  },
+  "segments": [
+   "t3"
+  ],
+  "stages": 4,
+  "hasGraph": true
+ },
+ {
+  "id": "2-08-2-唐門迎敵",
+  "title": "唐門迎敵",
+  "time": {
+   "year": 2,
+   "month": 8,
+   "xun": 2
+  },
+  "segments": [
+   "t3"
+  ],
+  "stages": 14,
+  "hasGraph": true
+ },
+ {
+  "id": "2-08-2-破廟密謀",
+  "title": "破廟密謀",
+  "time": {
+   "year": 2,
+   "month": 8,
+   "xun": 2
+  },
+  "segments": [
+   "t3"
+  ],
+  "stages": 11,
+  "hasGraph": true
+ },
+ {
+  "id": "2-08-2-重傷夢境",
+  "title": "重傷夢境",
+  "time": {
+   "year": 2,
+   "month": 8,
+   "xun": 2
+  },
+  "segments": [
+   "t4"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-08-3-初入上清宮",
+  "title": "初入上清宮",
+  "time": {
+   "year": 2,
+   "month": 8,
+   "xun": 3
+  },
+  "segments": [
+   "t4"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-08-3-初入常風觀",
+  "title": "初入常風觀",
+  "time": {
+   "year": 2,
+   "month": 8,
+   "xun": 3
+  },
+  "segments": [
+   "t4"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-08-3-巧遇龍淵",
+  "title": "巧遇龍淵",
+  "time": {
+   "year": 2,
+   "month": 8,
+   "xun": 3
+  },
+  "segments": [
+   "t5"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "2-08-3-道長地位",
+  "title": "道長地位",
+  "time": {
+   "year": 2,
+   "month": 8,
+   "xun": 3
+  },
+  "segments": [
+   "t4"
+  ],
+  "stages": 4,
+  "hasGraph": true
+ },
+ {
+  "id": "2-08-3-青城導覽",
+  "title": "青城導覽",
+  "time": {
+   "year": 2,
+   "month": 8,
+   "xun": 3
+  },
+  "segments": [
+   "t4"
+  ],
+  "stages": 6,
+  "hasGraph": true
+ },
+ {
+  "id": "2-08-3-青城排擠",
+  "title": "青城排擠",
+  "time": {
+   "year": 2,
+   "month": 8,
+   "xun": 3
+  },
+  "segments": [
+   "t4"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "2-08-3-青城醒轉",
+  "title": "青城醒轉",
+  "time": {
+   "year": 2,
+   "month": 8,
+   "xun": 3
+  },
+  "segments": [
+   "t4"
+  ],
+  "stages": 6,
+  "hasGraph": true
+ },
+ {
+  "id": "2-09-1-南宮作客事件集",
+  "title": "南宮作客事件集",
+  "time": {
+   "year": 2,
+   "month": 9,
+   "xun": 1
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "2-09-1-南宮家夜遊",
+  "title": "南宮家夜遊",
+  "time": {
+   "year": 2,
+   "month": 9,
+   "xun": 1
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "2-09-1-四師兄會合",
+  "title": "四師兄會合",
+  "time": {
+   "year": 2,
+   "month": 9,
+   "xun": 1
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "2-09-1-拷問南宮己",
+  "title": "拷問南宮己",
+  "time": {
+   "year": 2,
+   "month": 9,
+   "xun": 1
+  },
+  "segments": [
+   "t5"
+  ],
+  "stages": 9,
+  "hasGraph": true
+ },
+ {
+  "id": "2-09-1-江陵圍城",
+  "title": "江陵圍城",
+  "time": {
+   "year": 2,
+   "month": 9,
+   "xun": 1
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "2-09-1-申屠贈禮",
+  "title": "申屠贈禮",
+  "time": {
+   "year": 2,
+   "month": 9,
+   "xun": 1
+  },
+  "segments": [
+   "t4"
+  ],
+  "stages": 2,
+  "hasGraph": true
+ },
+ {
+  "id": "2-09-1-雲裳秘笈",
+  "title": "雲裳秘笈",
+  "time": {
+   "year": 2,
+   "month": 9,
+   "xun": 1
+  },
+  "segments": [
+   "t4"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-09-1-雲裳逗留",
+  "title": "雲裳逗留",
+  "time": {
+   "year": 2,
+   "month": 9,
+   "xun": 1
+  },
+  "segments": [
+   "t4"
+  ],
+  "stages": 4,
+  "hasGraph": true
+ },
+ {
+  "id": "2-09-2-崆峒派抵江陵",
+  "title": "崆峒派抵江陵",
+  "time": {
+   "year": 2,
+   "month": 9,
+   "xun": 2
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-09-2-測試虎戰車",
+  "title": "測試虎戰車",
+  "time": {
+   "year": 2,
+   "month": 9,
+   "xun": 2
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-09-2-組裝虎戰車",
+  "title": "組裝虎戰車",
+  "time": {
+   "year": 2,
+   "month": 9,
+   "xun": 2
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "2-09-2-郁竹在江陵",
+  "title": "郁竹在江陵",
+  "time": {
+   "year": 2,
+   "month": 9,
+   "xun": 2
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 0,
+  "hasGraph": false
+ },
+ {
+  "id": "2-09-2-重逢郁竹",
+  "title": "重逢郁竹",
+  "time": {
+   "year": 2,
+   "month": 9,
+   "xun": 2
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 2,
+  "hasGraph": true
+ },
+ {
+  "id": "2-09-3-大師兄刺金",
+  "title": "大師兄刺金",
+  "time": {
+   "year": 2,
+   "month": 9,
+   "xun": 3
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "2-09-3-申屠遇襲",
+  "title": "申屠遇襲",
+  "time": {
+   "year": 2,
+   "month": 9,
+   "xun": 3
+  },
+  "segments": [
+   "t4"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "2-09-3-鄒博嘉勉",
+  "title": "鄒博嘉勉",
+  "time": {
+   "year": 2,
+   "month": 9,
+   "xun": 3
+  },
+  "segments": [
+   "t4"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "2-09-3-鄒博歸來",
+  "title": "鄒博歸來",
+  "time": {
+   "year": 2,
+   "month": 9,
+   "xun": 3
+  },
+  "segments": [
+   "t4"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-10-1-入住別第",
+  "title": "入住別第",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [
+   "k3"
+  ],
+  "stages": 2,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-1-前往襄陽",
+  "title": "前往襄陽",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [
+   "k3"
+  ],
+  "stages": 6,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-1-南宮橫釣魚",
+  "title": "南宮橫釣魚",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 5,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-1-南宮深送客",
+  "title": "南宮深送客",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-1-南宮訃音",
+  "title": "南宮訃音",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-1-啟程返唐",
+  "title": "啟程返唐",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 2,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-1-四師兄訪青城",
+  "title": "四師兄訪青城",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [
+   "t4"
+  ],
+  "stages": 4,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-1-回歸唐門",
+  "title": "回歸唐門",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [
+   "t5"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-1-堅持怒睡",
+  "title": "堅持怒睡",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [],
+  "stages": 5,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-1-夏侯蘭夜訪",
+  "title": "夏侯蘭夜訪",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-10-1-大戰開幕",
+  "title": "大戰開幕",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 2,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-1-大院修練",
+  "title": "大院修練",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-1-失戀歸途",
+  "title": "失戀歸途",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [
+   "k3"
+  ],
+  "stages": 4,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-1-失眠對策",
+  "title": "失眠對策",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-10-1-宋金糾紛",
+  "title": "宋金糾紛",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [
+   "k3"
+  ],
+  "stages": 9,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-1-小梅的計畫",
+  "title": "小梅的計畫",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [
+   "k3"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-1-戰前喊話",
+  "title": "戰前喊話",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-1-戰後休憩",
+  "title": "戰後休憩",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 5,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-1-打拳散心",
+  "title": "打拳散心",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-10-1-抵達襄陽",
+  "title": "抵達襄陽",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [
+   "k3"
+  ],
+  "stages": 5,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-1-林中修練",
+  "title": "林中修練",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 8,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-1-江陵歸途",
+  "title": "江陵歸途",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 9,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-1-江陵決戰",
+  "title": "江陵決戰",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 0,
+  "hasGraph": false
+ },
+ {
+  "id": "2-10-1-江陵決戰前夜",
+  "title": "江陵決戰前夜",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 0,
+  "hasGraph": false
+ },
+ {
+  "id": "2-10-1-決戰三陣",
+  "title": "決戰三陣",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 5,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-1-法王就義",
+  "title": "法王就義",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 7,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-1-涼亭避雨",
+  "title": "涼亭避雨",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [
+   "k3"
+  ],
+  "stages": 5,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-1-襄陽自由行動",
+  "title": "襄陽自由行動",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [
+   "k3"
+  ],
+  "stages": 8,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-1-襄陽行",
+  "title": "襄陽行",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [
+   "k3"
+  ],
+  "stages": 0,
+  "hasGraph": false
+ },
+ {
+  "id": "2-10-1-詢問孟仙謠",
+  "title": "詢問孟仙謠",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [
+   "k3"
+  ],
+  "stages": 12,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-1-返回唐門",
+  "title": "返回唐門",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 0,
+  "hasGraph": false
+ },
+ {
+  "id": "2-10-1-郁竹找你",
+  "title": "郁竹找你",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 1
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-10-2-二師兄贈典",
+  "title": "二師兄贈典",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 2,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-2-四師兄江陵回歸",
+  "title": "四師兄江陵回歸",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "t5"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-10-2-投餵雲裳",
+  "title": "投餵雲裳",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "t4"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-2-抵達唐門",
+  "title": "抵達唐門",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-2-指指點點",
+  "title": "指指點點",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "t4"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-10-2-遭遇段智秀",
+  "title": "遭遇段智秀",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "t4"
+  ],
+  "stages": 7,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-2-郁竹學武",
+  "title": "郁竹學武",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-10-2-郁竹拜師",
+  "title": "郁竹拜師",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-10-2-鍛冶場升級",
+  "title": "鍛冶場升級",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-10-2-陪伴小師妹",
+  "title": "陪伴小師妹",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-10-2-雲裳商議",
+  "title": "雲裳商議",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "t4"
+  ],
+  "stages": 8,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-2-雲裳重逢",
+  "title": "雲裳重逢",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-10-3-小梅下藥",
+  "title": "小梅下藥",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 3
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 2,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-3-小梅亂入",
+  "title": "小梅亂入",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 3
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-10-3-小梅投靠",
+  "title": "小梅投靠",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 3
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 7,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-3-小梅挑戰",
+  "title": "小梅挑戰",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 3
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 5,
+  "hasGraph": true
+ },
+ {
+  "id": "2-10-3-小梅日常事件集",
+  "title": "小梅日常事件集",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 3
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 4,
+  "hasGraph": false
+ },
+ {
+  "id": "2-10-3-小梅果子",
+  "title": "小梅果子",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 3
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-10-3-梅竹重逢",
+  "title": "梅竹重逢",
+  "time": {
+   "year": 2,
+   "month": 10,
+   "xun": 3
+  },
+  "segments": [
+   "k2"
+  ],
+  "stages": 4,
+  "hasGraph": true
+ },
+ {
+  "id": "2-11-1-竹之心",
+  "title": "竹之心",
+  "time": {
+   "year": 2,
+   "month": 11,
+   "xun": 1
+  },
+  "segments": [
+   "m1"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-11-1-郁竹受歡迎",
+  "title": "郁竹受歡迎",
+  "time": {
+   "year": 2,
+   "month": 11,
+   "xun": 1
+  },
+  "segments": [
+   "m1"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-11-1-雲裳倒地",
+  "title": "雲裳倒地",
+  "time": {
+   "year": 2,
+   "month": 11,
+   "xun": 1
+  },
+  "segments": [
+   "t4",
+   "m1"
+  ],
+  "stages": 8,
+  "hasGraph": true
+ },
+ {
+  "id": "2-11-3-趙逵上山",
+  "title": "趙逵上山",
+  "time": {
+   "year": 2,
+   "month": 11,
+   "xun": 3
+  },
+  "segments": [
+   "t4",
+   "m1"
+  ],
+  "stages": 8,
+  "hasGraph": true
+ },
+ {
+  "id": "2-11-3-逃離青城",
+  "title": "逃離青城",
+  "time": {
+   "year": 2,
+   "month": 11,
+   "xun": 3
+  },
+  "segments": [
+   "t4"
+  ],
+  "stages": 15,
+  "hasGraph": true
+ },
+ {
+  "id": "2-11-3-青城段考",
+  "title": "青城段考",
+  "time": {
+   "year": 2,
+   "month": 11,
+   "xun": 3
+  },
+  "segments": [
+   "t4"
+  ],
+  "stages": 10,
+  "hasGraph": true
+ },
+ {
+  "id": "2-12-1-大師兄刺金行",
+  "title": "大師兄刺金行",
+  "time": {
+   "year": 2,
+   "month": 12,
+   "xun": 1
+  },
+  "segments": [
+   "m1"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-12-1-葉雲舟歸來",
+  "title": "葉雲舟歸來",
+  "time": {
+   "year": 2,
+   "month": 12,
+   "xun": 1
+  },
+  "segments": [
+   "m1"
+  ],
+  "stages": 5,
+  "hasGraph": true
+ },
+ {
+  "id": "2-12-1-葉雲舟還錢",
+  "title": "葉雲舟還錢",
+  "time": {
+   "year": 2,
+   "month": 12,
+   "xun": 1
+  },
+  "segments": [
+   "m1"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "2-12-2-門派宣戰",
+  "title": "門派宣戰",
+  "time": {
+   "year": 2,
+   "month": 12,
+   "xun": 2
+  },
+  "segments": [
+   "m1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "2-12-3-唐守鴻處置",
+  "title": "唐守鴻處置",
+  "time": {
+   "year": 2,
+   "month": 12,
+   "xun": 3
+  },
+  "segments": [
+   "m1"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "2-12-3-唐門內戰",
+  "title": "唐門內戰",
+  "time": {
+   "year": 2,
+   "month": 12,
+   "xun": 3
+  },
+  "segments": [
+   "m1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "2-12-3-掌門議事",
+  "title": "掌門議事",
+  "time": {
+   "year": 2,
+   "month": 12,
+   "xun": 3
+  },
+  "segments": [
+   "m1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "3-01-1-唐衫拜門",
+  "title": "唐衫拜門",
+  "time": {
+   "year": 3,
+   "month": 1,
+   "xun": 1
+  },
+  "segments": [
+   "m1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "3-01-1-大師兄回歸",
+  "title": "大師兄回歸",
+  "time": {
+   "year": 3,
+   "month": 1,
+   "xun": 1
+  },
+  "segments": [
+   "m1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "3-01-1-大師兄負傷",
+  "title": "大師兄負傷",
+  "time": {
+   "year": 3,
+   "month": 1,
+   "xun": 1
+  },
+  "segments": [
+   "m1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "3-01-1-葉氏兄妹離去",
+  "title": "葉氏兄妹離去",
+  "time": {
+   "year": 3,
+   "month": 1,
+   "xun": 1
+  },
+  "segments": [
+   "m1"
+  ],
+  "stages": 8,
+  "hasGraph": true
+ },
+ {
+  "id": "3-01-2-兵器裝檢",
+  "title": "兵器裝檢",
+  "time": {
+   "year": 3,
+   "month": 1,
+   "xun": 2
+  },
+  "segments": [
+   "m1"
+  ],
+  "stages": 2,
+  "hasGraph": true
+ },
+ {
+  "id": "3-01-2-前往臥雲崗",
+  "title": "前往臥雲崗",
+  "time": {
+   "year": 3,
+   "month": 1,
+   "xun": 2
+  },
+  "segments": [
+   "m1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "3-01-2-劍閣到訪",
+  "title": "劍閣到訪",
+  "time": {
+   "year": 3,
+   "month": 1,
+   "xun": 2
+  },
+  "segments": [
+   "m1"
+  ],
+  "stages": 4,
+  "hasGraph": true
+ },
+ {
+  "id": "3-01-2-幫助同門",
+  "title": "幫助同門",
+  "time": {
+   "year": 3,
+   "month": 1,
+   "xun": 2
+  },
+  "segments": [
+   "m1"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "3-01-2-臥雲崗下山線",
+  "title": "臥雲崗下山線",
+  "time": {
+   "year": 3,
+   "month": 1,
+   "xun": 2
+  },
+  "segments": [
+   "m1"
+  ],
+  "stages": 0,
+  "hasGraph": false
+ },
+ {
+  "id": "3-01-2-臥雲崗事件",
+  "title": "臥雲崗事件",
+  "time": {
+   "year": 3,
+   "month": 1,
+   "xun": 2
+  },
+  "segments": [
+   "m1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "3-01-2-臥雲崗留守",
+  "title": "臥雲崗留守",
+  "time": {
+   "year": 3,
+   "month": 1,
+   "xun": 2
+  },
+  "segments": [
+   "m1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "3-01-2-臥雲崗留守線",
+  "title": "臥雲崗留守線",
+  "time": {
+   "year": 3,
+   "month": 1,
+   "xun": 2
+  },
+  "segments": [
+   "m1"
+  ],
+  "stages": 0,
+  "hasGraph": false
+ },
+ {
+  "id": "3-01-3-回程遇刺",
+  "title": "回程遇刺",
+  "time": {
+   "year": 3,
+   "month": 1,
+   "xun": 3
+  },
+  "segments": [
+   "m1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "3-01-3-圍觀臥雲崗",
+  "title": "圍觀臥雲崗",
+  "time": {
+   "year": 3,
+   "month": 1,
+   "xun": 3
+  },
+  "segments": [
+   "m1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "3-01-3-大師兄重傷",
+  "title": "大師兄重傷",
+  "time": {
+   "year": 3,
+   "month": 1,
+   "xun": 3
+  },
+  "segments": [
+   "m1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "3-01-3-後山安葬",
+  "title": "後山安葬",
+  "time": {
+   "year": 3,
+   "month": 1,
+   "xun": 3
+  },
+  "segments": [
+   "m1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "3-01-3-煉丹解毒",
+  "title": "煉丹解毒",
+  "time": {
+   "year": 3,
+   "month": 1,
+   "xun": 3
+  },
+  "segments": [
+   "m1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "3-02-1-一波暫平",
+  "title": "一波暫平",
+  "time": {
+   "year": 3,
+   "month": 2,
+   "xun": 1
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "3-02-1-梅竹辭別",
+  "title": "梅竹辭別",
+  "time": {
+   "year": 3,
+   "month": 2,
+   "xun": 1
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 13,
+  "hasGraph": true
+ },
+ {
+  "id": "3-02-1-郁竹的家書",
+  "title": "郁竹的家書",
+  "time": {
+   "year": 3,
+   "month": 2,
+   "xun": 1
+  },
+  "segments": [],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "3-02-1-雲裳關心",
+  "title": "雲裳關心",
+  "time": {
+   "year": 3,
+   "month": 2,
+   "xun": 1
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "3-02-2-正心修身",
+  "title": "正心修身",
+  "time": {
+   "year": 3,
+   "month": 2,
+   "xun": 2
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "3-03-1-猴兒酒",
+  "title": "猴兒酒",
+  "time": {
+   "year": 3,
+   "month": 3,
+   "xun": 1
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "3-03-1-飛石幫解戰",
+  "title": "飛石幫解戰",
+  "time": {
+   "year": 3,
+   "month": 3,
+   "xun": 1
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "3-03-2-四師兄離去",
+  "title": "四師兄離去",
+  "time": {
+   "year": 3,
+   "month": 3,
+   "xun": 2
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "3-04-1-唐門議婚",
+  "title": "唐門議婚",
+  "time": {
+   "year": 3,
+   "month": 4,
+   "xun": 1
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "3-04-2-雲裳心事",
+  "title": "雲裳心事",
+  "time": {
+   "year": 3,
+   "month": 4,
+   "xun": 2
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "3-05-1-九轉療傷",
+  "title": "九轉療傷",
+  "time": {
+   "year": 3,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 6,
+  "hasGraph": true
+ },
+ {
+  "id": "3-05-1-前往崆峒",
+  "title": "前往崆峒",
+  "time": {
+   "year": 3,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "m2k"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "3-05-1-劫鎮魂獄",
+  "title": "劫鎮魂獄",
+  "time": {
+   "year": 3,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "m2k"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "3-05-1-半雨屏戰況",
+  "title": "半雨屏戰況",
+  "time": {
+   "year": 3,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "3-05-1-去程路途",
+  "title": "去程路途",
+  "time": {
+   "year": 3,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 4,
+  "hasGraph": true
+ },
+ {
+  "id": "3-05-1-對決金烏",
+  "title": "對決金烏",
+  "time": {
+   "year": 3,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "3-05-1-山道之戰",
+  "title": "山道之戰",
+  "time": {
+   "year": 3,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 4,
+  "hasGraph": true
+ },
+ {
+  "id": "3-05-1-崆峒爭奪戰",
+  "title": "崆峒爭奪戰",
+  "time": {
+   "year": 3,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 0,
+  "hasGraph": false
+ },
+ {
+  "id": "3-05-1-崆峒神威-梅線",
+  "title": "崆峒神威-梅線",
+  "time": {
+   "year": 3,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "m2k"
+  ],
+  "stages": 7,
+  "hasGraph": true
+ },
+ {
+  "id": "3-05-1-崆峒神威-竹線",
+  "title": "崆峒神威-竹線",
+  "time": {
+   "year": 3,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "m2k"
+  ],
+  "stages": 5,
+  "hasGraph": true
+ },
+ {
+  "id": "3-05-1-師妹招親前半",
+  "title": "師妹招親前半",
+  "time": {
+   "year": 3,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "3-05-1-師妹招親後半",
+  "title": "師妹招親後半",
+  "time": {
+   "year": 3,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "3-05-1-師妹的歸宿",
+  "title": "師妹的歸宿",
+  "time": {
+   "year": 3,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "3-05-1-恩仇盡頭",
+  "title": "恩仇盡頭",
+  "time": {
+   "year": 3,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "3-05-1-戰局商議",
+  "title": "戰局商議",
+  "time": {
+   "year": 3,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 6,
+  "hasGraph": true
+ },
+ {
+  "id": "3-05-1-戰後商議",
+  "title": "戰後商議",
+  "time": {
+   "year": 3,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "3-05-1-抵達崆峒",
+  "title": "抵達崆峒",
+  "time": {
+   "year": 3,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 4,
+  "hasGraph": true
+ },
+ {
+  "id": "3-05-1-探望眾人",
+  "title": "探望眾人",
+  "time": {
+   "year": 3,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 6,
+  "hasGraph": true
+ },
+ {
+  "id": "3-05-1-會合魏菊",
+  "title": "會合魏菊",
+  "time": {
+   "year": 3,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 2,
+  "hasGraph": true
+ },
+ {
+  "id": "3-05-1-火邊閒談",
+  "title": "火邊閒談",
+  "time": {
+   "year": 3,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 9,
+  "hasGraph": true
+ },
+ {
+  "id": "3-05-1-獄中梅竹",
+  "title": "獄中梅竹",
+  "time": {
+   "year": 3,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 7,
+  "hasGraph": true
+ },
+ {
+  "id": "3-05-1-谷底生活",
+  "title": "谷底生活",
+  "time": {
+   "year": 3,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 6,
+  "hasGraph": true
+ },
+ {
+  "id": "3-05-1-辭別崆峒",
+  "title": "辭別崆峒",
+  "time": {
+   "year": 3,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "m2k"
+  ],
+  "stages": 6,
+  "hasGraph": true
+ },
+ {
+  "id": "3-05-1-金烏鬧事",
+  "title": "金烏鬧事",
+  "time": {
+   "year": 3,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "3-05-1-鐵鋪閒談",
+  "title": "鐵鋪閒談",
+  "time": {
+   "year": 3,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 6,
+  "hasGraph": true
+ },
+ {
+  "id": "3-05-1-離開谷底",
+  "title": "離開谷底",
+  "time": {
+   "year": 3,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "3-05-1-雲裳結緣",
+  "title": "雲裳結緣",
+  "time": {
+   "year": 3,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 0,
+  "hasGraph": false
+ },
+ {
+  "id": "3-05-1-雲裳訣別",
+  "title": "雲裳訣別",
+  "time": {
+   "year": 3,
+   "month": 5,
+   "xun": 1
+  },
+  "segments": [
+   "m2"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "3-05-3-建造樹屋",
+  "title": "建造樹屋",
+  "time": {
+   "year": 3,
+   "month": 5,
+   "xun": 3
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "3-05-3-雲裳之死",
+  "title": "雲裳之死",
+  "time": {
+   "year": 3,
+   "month": 5,
+   "xun": 3
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 9,
+  "hasGraph": true
+ },
+ {
+  "id": "3-06-1-實力評論",
+  "title": "實力評論",
+  "time": {
+   "year": 3,
+   "month": 6,
+   "xun": 1
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "3-06-1-雪山行",
+  "title": "雪山行",
+  "time": {
+   "year": 3,
+   "month": 6,
+   "xun": 1
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "3-06-2-夏侯蘭離去",
+  "title": "夏侯蘭離去",
+  "time": {
+   "year": 3,
+   "month": 6,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 0,
+  "hasGraph": false
+ },
+ {
+  "id": "3-06-3-夏侯蘭的回憶",
+  "title": "夏侯蘭的回憶",
+  "time": {
+   "year": 3,
+   "month": 6,
+   "xun": 3
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "3-06-3-抵達雪山",
+  "title": "抵達雪山",
+  "time": {
+   "year": 3,
+   "month": 6,
+   "xun": 3
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "3-07-1-金烏掌崆峒",
+  "title": "金烏掌崆峒",
+  "time": {
+   "year": 3,
+   "month": 7,
+   "xun": 1
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "3-07-2-雪山之約",
+  "title": "雪山之約",
+  "time": {
+   "year": 3,
+   "month": 7,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "3-07-3-兄妹對決",
+  "title": "兄妹對決",
+  "time": {
+   "year": 3,
+   "month": 7,
+   "xun": 3
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "3-08-2-大會請帖",
+  "title": "大會請帖",
+  "time": {
+   "year": 3,
+   "month": 8,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 7,
+  "hasGraph": true
+ },
+ {
+  "id": "3-08-2-邀請葉雲舟",
+  "title": "邀請葉雲舟",
+  "time": {
+   "year": 3,
+   "month": 8,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "3-08-2-邀請虞小梅",
+  "title": "邀請虞小梅",
+  "time": {
+   "year": 3,
+   "month": 8,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "3-08-2-邀請郁竹",
+  "title": "邀請郁竹",
+  "time": {
+   "year": 3,
+   "month": 8,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "3-08-3-邀請夏侯蘭",
+  "title": "邀請夏侯蘭",
+  "time": {
+   "year": 3,
+   "month": 8,
+   "xun": 3
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 2,
+  "hasGraph": true
+ },
+ {
+  "id": "3-09-1-前往武林大會",
+  "title": "前往武林大會",
+  "time": {
+   "year": 3,
+   "month": 9,
+   "xun": 1
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 8,
+  "hasGraph": true
+ },
+ {
+  "id": "3-09-1-地獄道攔路",
+  "title": "地獄道攔路",
+  "time": {
+   "year": 3,
+   "month": 9,
+   "xun": 1
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 2,
+  "hasGraph": true
+ },
+ {
+  "id": "3-09-1-畜生道攔路",
+  "title": "畜生道攔路",
+  "time": {
+   "year": 3,
+   "month": 9,
+   "xun": 1
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 2,
+  "hasGraph": true
+ },
+ {
+  "id": "3-09-1-遭遇全真教",
+  "title": "遭遇全真教",
+  "time": {
+   "year": 3,
+   "month": 9,
+   "xun": 1
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "3-09-1-遭遇官兵",
+  "title": "遭遇官兵",
+  "time": {
+   "year": 3,
+   "month": 9,
+   "xun": 1
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "3-09-1-遭遇峨嵋派",
+  "title": "遭遇峨嵋派",
+  "time": {
+   "year": 3,
+   "month": 9,
+   "xun": 1
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 4,
+  "hasGraph": true
+ },
+ {
+  "id": "3-09-1-遭遇崆峒派",
+  "title": "遭遇崆峒派",
+  "time": {
+   "year": 3,
+   "month": 9,
+   "xun": 1
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 4,
+  "hasGraph": true
+ },
+ {
+  "id": "3-09-1-遭遇嵩山派",
+  "title": "遭遇嵩山派",
+  "time": {
+   "year": 3,
+   "month": 9,
+   "xun": 1
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "3-09-1-遭遇青城派",
+  "title": "遭遇青城派",
+  "time": {
+   "year": 3,
+   "month": 9,
+   "xun": 1
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 7,
+  "hasGraph": true
+ },
+ {
+  "id": "3-09-1-遭遇點蒼派",
+  "title": "遭遇點蒼派",
+  "time": {
+   "year": 3,
+   "month": 9,
+   "xun": 1
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 4,
+  "hasGraph": true
+ },
+ {
+  "id": "3-09-1-餓鬼道攔路",
+  "title": "餓鬼道攔路",
+  "time": {
+   "year": 3,
+   "month": 9,
+   "xun": 1
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 2,
+  "hasGraph": true
+ },
+ {
+  "id": "3-09-1-龍湘遠迎",
+  "title": "龍湘遠迎",
+  "time": {
+   "year": 3,
+   "month": 9,
+   "xun": 1
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 2,
+  "hasGraph": true
+ },
+ {
+  "id": "3-09-3-前往錦香宮",
+  "title": "前往錦香宮",
+  "time": {
+   "year": 3,
+   "month": 9,
+   "xun": 3
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 8,
+  "hasGraph": true
+ },
+ {
+  "id": "3-09-3-參觀錦香宮",
+  "title": "參觀錦香宮",
+  "time": {
+   "year": 3,
+   "month": 9,
+   "xun": 3
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 4,
+  "hasGraph": true
+ },
+ {
+  "id": "3-09-3-挑戰畫中仙",
+  "title": "挑戰畫中仙",
+  "time": {
+   "year": 3,
+   "month": 9,
+   "xun": 3
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "3-09-3-武英殿修練",
+  "title": "武英殿修練",
+  "time": {
+   "year": 3,
+   "month": 9,
+   "xun": 3
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "3-09-3-虞小梅妒忌",
+  "title": "虞小梅妒忌",
+  "time": {
+   "year": 3,
+   "month": 9,
+   "xun": 3
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "3-09-3-郁竹妒忌",
+  "title": "郁竹妒忌",
+  "time": {
+   "year": 3,
+   "month": 9,
+   "xun": 3
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 2,
+  "hasGraph": true
+ },
+ {
+  "id": "3-09-3-錦香宮事件集",
+  "title": "錦香宮事件集",
+  "time": {
+   "year": 3,
+   "month": 9,
+   "xun": 3
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 6,
+  "hasGraph": false
+ },
+ {
+  "id": "3-09-3-龍湘夜遊",
+  "title": "龍湘夜遊",
+  "time": {
+   "year": 3,
+   "month": 9,
+   "xun": 3
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "3-10-2-上官對策",
+  "title": "上官對策",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 8,
+  "hasGraph": true
+ },
+ {
+  "id": "3-10-2-人間落幕",
+  "title": "人間落幕",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 4,
+  "hasGraph": true
+ },
+ {
+  "id": "3-10-2-入住客棧",
+  "title": "入住客棧",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "3-10-2-公審唐門",
+  "title": "公審唐門",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 12,
+  "hasGraph": true
+ },
+ {
+  "id": "3-10-2-南溪夜訪",
+  "title": "南溪夜訪",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 2,
+  "hasGraph": true
+ },
+ {
+  "id": "3-10-2-友人問候",
+  "title": "友人問候",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 6,
+  "hasGraph": true
+ },
+ {
+  "id": "3-10-2-各派支持",
+  "title": "各派支持",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "3-10-2-各派角逐",
+  "title": "各派角逐",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "3-10-2-同門憂思",
+  "title": "同門憂思",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 4,
+  "hasGraph": true
+ },
+ {
+  "id": "3-10-2-唐門抉擇",
+  "title": "唐門抉擇",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 6,
+  "hasGraph": true
+ },
+ {
+  "id": "3-10-2-啟程返家",
+  "title": "啟程返家",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 5,
+  "hasGraph": true
+ },
+ {
+  "id": "3-10-2-圍攻錦香",
+  "title": "圍攻錦香",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 5,
+  "hasGraph": true
+ },
+ {
+  "id": "3-10-2-大會開始",
+  "title": "大會開始",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "3-10-2-孟仙謠醉酒",
+  "title": "孟仙謠醉酒",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 5,
+  "hasGraph": true
+ },
+ {
+  "id": "3-10-2-客棧休憩",
+  "title": "客棧休憩",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 4,
+  "hasGraph": true
+ },
+ {
+  "id": "3-10-2-戰後閒聊",
+  "title": "戰後閒聊",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 11,
+  "hasGraph": true
+ },
+ {
+  "id": "3-10-2-打發時間",
+  "title": "打發時間",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 5,
+  "hasGraph": true
+ },
+ {
+  "id": "3-10-2-抵達會場",
+  "title": "抵達會場",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "3-10-2-會前事項",
+  "title": "會前事項",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 4,
+  "hasGraph": true
+ },
+ {
+  "id": "3-10-2-武林交際",
+  "title": "武林交際",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 18,
+  "hasGraph": true
+ },
+ {
+  "id": "3-10-2-武林公敵",
+  "title": "武林公敵",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 4,
+  "hasGraph": true
+ },
+ {
+  "id": "3-10-2-武林大會",
+  "title": "武林大會",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 0,
+  "hasGraph": false
+ },
+ {
+  "id": "3-10-2-泥教來襲",
+  "title": "泥教來襲",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "3-10-2-溫夫人託付",
+  "title": "溫夫人託付",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 8,
+  "hasGraph": true
+ },
+ {
+  "id": "3-10-2-盟主誕生",
+  "title": "盟主誕生",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 5,
+  "hasGraph": true
+ },
+ {
+  "id": "3-10-2-破廟避雨",
+  "title": "破廟避雨",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "3-10-2-翌日早晨",
+  "title": "翌日早晨",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 2,
+  "hasGraph": true
+ },
+ {
+  "id": "3-10-2-追南宮淺",
+  "title": "追南宮淺",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 4,
+  "hasGraph": true
+ },
+ {
+  "id": "3-10-2-釋明造謠",
+  "title": "釋明造謠",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 5,
+  "hasGraph": true
+ },
+ {
+  "id": "3-10-2-錦香真相",
+  "title": "錦香真相",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 5,
+  "hasGraph": true
+ },
+ {
+  "id": "3-10-2-魏菊侍酒",
+  "title": "魏菊侍酒",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "3-10-2-點蒼逆徒",
+  "title": "點蒼逆徒",
+  "time": {
+   "year": 3,
+   "month": 10,
+   "xun": 2
+  },
+  "segments": [
+   "m3"
+  ],
+  "stages": 2,
+  "hasGraph": true
+ },
+ {
+  "id": "3-11-1-Demo四師兄閒聊",
+  "title": "Demo四師兄閒聊",
+  "time": {
+   "year": 3,
+   "month": 11,
+   "xun": 1
+  },
+  "segments": [
+   "x1"
+  ],
+  "stages": 0,
+  "hasGraph": false
+ },
+ {
+  "id": "3-11-1-失魂醒轉",
+  "title": "失魂醒轉",
+  "time": {
+   "year": 3,
+   "month": 11,
+   "xun": 1
+  },
+  "segments": [
+   "m4"
+  ],
+  "stages": 5,
+  "hasGraph": true
+ },
+ {
+  "id": "3-11-1-接風四師兄",
+  "title": "接風四師兄",
+  "time": {
+   "year": 3,
+   "month": 11,
+   "xun": 1
+  },
+  "segments": [
+   "m4"
+  ],
+  "stages": 1,
+  "hasGraph": true
+ },
+ {
+  "id": "3-11-1-返抵唐門",
+  "title": "返抵唐門",
+  "time": {
+   "year": 3,
+   "month": 11,
+   "xun": 1
+  },
+  "segments": [
+   "m4"
+  ],
+  "stages": 1,
+  "hasGraph": true
+ },
+ {
+  "id": "3-11-1-門人辭別",
+  "title": "門人辭別",
+  "time": {
+   "year": 3,
+   "month": 11,
+   "xun": 1
+  },
+  "segments": [
+   "m4"
+  ],
+  "stages": 4,
+  "hasGraph": true
+ },
+ {
+  "id": "3-11-2-龍湘心事",
+  "title": "龍湘心事",
+  "time": {
+   "year": 3,
+   "month": 11,
+   "xun": 2
+  },
+  "segments": [
+   "m4"
+  ],
+  "stages": 7,
+  "hasGraph": true
+ },
+ {
+  "id": "3-12-1-告別唐門",
+  "title": "告別唐門",
+  "time": {
+   "year": 3,
+   "month": 12,
+   "xun": 1
+  },
+  "segments": [
+   "m4",
+   "e3"
+  ],
+  "stages": 24,
+  "hasGraph": true
+ },
+ {
+  "id": "3-12-1-武林檄文",
+  "title": "武林檄文",
+  "time": {
+   "year": 3,
+   "month": 12,
+   "xun": 1
+  },
+  "segments": [
+   "m4"
+  ],
+  "stages": 4,
+  "hasGraph": true
+ },
+ {
+  "id": "3-12-1-武林盟對策",
+  "title": "武林盟對策",
+  "time": {
+   "year": 3,
+   "month": 12,
+   "xun": 1
+  },
+  "segments": [
+   "m4"
+  ],
+  "stages": 9,
+  "hasGraph": true
+ },
+ {
+  "id": "3-12-1-特訓段考",
+  "title": "特訓段考",
+  "time": {
+   "year": 3,
+   "month": 12,
+   "xun": 1
+  },
+  "segments": [
+   "m4"
+  ],
+  "stages": 11,
+  "hasGraph": true
+ },
+ {
+  "id": "3-12-1-集思廣益",
+  "title": "集思廣益",
+  "time": {
+   "year": 3,
+   "month": 12,
+   "xun": 1
+  },
+  "segments": [
+   "m4"
+  ],
+  "stages": 12,
+  "hasGraph": true
+ },
+ {
+  "id": "3-12-2-出使崆峒人選",
+  "title": "出使崆峒人選",
+  "time": {
+   "year": 3,
+   "month": 12,
+   "xun": 2
+  },
+  "segments": [
+   "e1"
+  ],
+  "stages": 5,
+  "hasGraph": false
+ },
+ {
+  "id": "3-12-2-四師兄出使",
+  "title": "四師兄出使",
+  "time": {
+   "year": 3,
+   "month": 12,
+   "xun": 2
+  },
+  "segments": [
+   "e1"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "3-12-2-李富貴紮營",
+  "title": "李富貴紮營",
+  "time": {
+   "year": 3,
+   "month": 12,
+   "xun": 2
+  },
+  "segments": [
+   "e1"
+  ],
+  "stages": 4,
+  "hasGraph": true
+ },
+ {
+  "id": "3-12-2-西武林成立",
+  "title": "西武林成立",
+  "time": {
+   "year": 3,
+   "month": 12,
+   "xun": 2
+  },
+  "segments": [
+   "e1"
+  ],
+  "stages": 13,
+  "hasGraph": true
+ },
+ {
+  "id": "3-12-3-出使青城人選",
+  "title": "出使青城人選",
+  "time": {
+   "year": 3,
+   "month": 12,
+   "xun": 3
+  },
+  "segments": [
+   "e2",
+   "e1"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "3-12-3-福韞出使峨嵋",
+  "title": "福韞出使峨嵋",
+  "time": {
+   "year": 3,
+   "month": 12,
+   "xun": 3
+  },
+  "segments": [
+   "e2",
+   "e1"
+  ],
+  "stages": 1,
+  "hasGraph": false
+ },
+ {
+  "id": "3-12-3-飛石來訪",
+  "title": "飛石來訪",
+  "time": {
+   "year": 3,
+   "month": 12,
+   "xun": 3
+  },
+  "segments": [
+   "e2",
+   "e1"
+  ],
+  "stages": 2,
+  "hasGraph": true
+ },
+ {
+  "id": "3-12-3-龍湘結緣",
+  "title": "龍湘結緣",
+  "time": {
+   "year": 3,
+   "month": 12,
+   "xun": 3
+  },
+  "segments": [
+   "e2",
+   "e1"
+  ],
+  "stages": 9,
+  "hasGraph": true
+ },
+ {
+  "id": "4-01-1-出使峨嵋人選",
+  "title": "出使峨嵋人選",
+  "time": {
+   "year": 4,
+   "month": 1,
+   "xun": 1
+  },
+  "segments": [
+   "e2",
+   "e1"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "4-01-1-小師妹回訪",
+  "title": "小師妹回訪",
+  "time": {
+   "year": 4,
+   "month": 1,
+   "xun": 1
+  },
+  "segments": [
+   "e2",
+   "e1"
+  ],
+  "stages": 4,
+  "hasGraph": true
+ },
+ {
+  "id": "4-01-1-迎戰準備",
+  "title": "迎戰準備",
+  "time": {
+   "year": 4,
+   "month": 1,
+   "xun": 1
+  },
+  "segments": [
+   "e2",
+   "e1"
+  ],
+  "stages": 4,
+  "hasGraph": true
+ },
+ {
+  "id": "4-01-2-丐幫回音",
+  "title": "丐幫回音",
+  "time": {
+   "year": 4,
+   "month": 1,
+   "xun": 2
+  },
+  "segments": [
+   "e2",
+   "e1"
+  ],
+  "stages": 3,
+  "hasGraph": true
+ },
+ {
+  "id": "4-01-2-伴侶之約",
+  "title": "伴侶之約",
+  "time": {
+   "year": 4,
+   "month": 1,
+   "xun": 2
+  },
+  "segments": [
+   "e2",
+   "e1"
+  ],
+  "stages": 5,
+  "hasGraph": false
+ },
+ {
+  "id": "4-01-2-修羅場",
+  "title": "修羅場",
+  "time": {
+   "year": 4,
+   "month": 1,
+   "xun": 2
+  },
+  "segments": [
+   "e2"
+  ],
+  "stages": 7,
+  "hasGraph": true
+ },
+ {
+  "id": "4-01-2-大戰前夕",
+  "title": "大戰前夕",
+  "time": {
+   "year": 4,
+   "month": 1,
+   "xun": 2
+  },
+  "segments": [
+   "e2"
+  ],
+  "stages": 4,
+  "hasGraph": true
+ },
+ {
+  "id": "4-01-2-峨嵋回音",
+  "title": "峨嵋回音",
+  "time": {
+   "year": 4,
+   "month": 1,
+   "xun": 2
+  },
+  "segments": [
+   "e1"
+  ],
+  "stages": 11,
+  "hasGraph": true
+ },
+ {
+  "id": "4-01-3-中小門派回音",
+  "title": "中小門派回音",
+  "time": {
+   "year": 4,
+   "month": 1,
+   "xun": 3
+  },
+  "segments": [
+   "e2",
+   "e1"
+  ],
+  "stages": 4,
+  "hasGraph": true
+ },
+ {
+  "id": "4-01-3-崆峒回音",
+  "title": "崆峒回音",
+  "time": {
+   "year": 4,
+   "month": 1,
+   "xun": 3
+  },
+  "segments": [
+   "e2",
+   "e1"
+  ],
+  "stages": 7,
+  "hasGraph": true
+ },
+ {
+  "id": "4-01-3-青城回音",
+  "title": "青城回音",
+  "time": {
+   "year": 4,
+   "month": 1,
+   "xun": 3
+  },
+  "segments": [
+   "e2",
+   "e1"
+  ],
+  "stages": 4,
+  "hasGraph": true
+ },
+ {
+  "id": "4-02-1-瑞笙來訪",
+  "title": "瑞笙來訪",
+  "time": {
+   "year": 4,
+   "month": 2,
+   "xun": 1
+  },
+  "segments": [
+   "e2",
+   "e1"
+  ],
+  "stages": 13,
+  "hasGraph": true
+ },
+ {
+  "id": "4-02-3-劍聖傳承",
+  "title": "劍聖傳承",
+  "time": {
+   "year": 4,
+   "month": 2,
+   "xun": 3
+  },
+  "segments": [
+   "e1"
+  ],
+  "stages": 2,
+  "hasGraph": false
+ }
+]
