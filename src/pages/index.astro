@@ -1,0 +1,139 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+
+const entries = [
+  { href: 'events/', title: '事件流程圖', desc: '依遊戲時間拆開的主線與支線，分歧、條件、結果一目了然。', icon: 'M6.5 8v8M6.5 12h11v4', rects: true },
+  { href: 'events/chapters/', title: '主線章節', desc: '換個角度：照主線劇情的章節看事件怎麼串起來。', icon: 'M4 5h7v14H4zM13 5h7v14h-7z' },
+  { href: 'affinity/', title: '好感觸發表', desc: '輸入目前好感與月份，直接列出能觸發、快錯過、已錯過的事件。', icon: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10zM8 11h8' },
+  { href: 'characters/', title: '人物', desc: '角色資料、相關事件與結緣路線。', icon: 'M9 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 11.5a2.5 2.5 0 1 0 0-5M16 14c2.8 0 5 2.2 5 5' },
+];
+
+const stages = [
+  { mark: '壹', name: '第一年', range: '四月 — 十二月', href: 'events/#year-1' },
+  { mark: '貳', name: '第二年', range: '一月 — 十二月', href: 'events/#year-2' },
+  { mark: '參', name: '第三年', range: '一月 — 十二月', href: 'events/#year-3' },
+  { mark: '肆', name: '終章', range: '第四年與結局', href: 'events/#year-4', spoiler: true },
+];
+
+const pursuits = ['唐默鈴', '葉雲裳', '虞小梅', '夏侯蘭', '郁竹', '龍湘'];
+---
+<Base>
+  <section class="hero">
+    <div aria-hidden="true" class="hero-glyph">俠</div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow"><span></span>活俠傳 · 非官方攻略筆記</p>
+      <h1>一冊在手<br />江湖不迷路</h1>
+      <p class="lead">事件用流程圖看走向，好感用門檻表查時機。把散落在各頁的條件，整理成一眼看得懂的樣子。</p>
+      <form class="search" action={url('search/')} method="get" role="search">
+        <label for="hero-q" class="visually-hidden">搜尋事件、人物、武學</label>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input id="hero-q" name="q" type="search" placeholder="搜尋事件、人物、武學、物品…" autocomplete="off" />
+        <button type="submit">搜尋</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="wrap sections">
+    <section aria-labelledby="start">
+      <h2 id="start">從這裡開始</h2>
+      <div class="cards">
+        {entries.map((e) => (
+          <a class="card" href={url(e.href)}>
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              {e.rects && <><rect x="3" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="16" width="7" height="5" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></>}
+              <path d={e.icon}></path>
+            </svg>
+            <span class="card-title">{e.title}</span>
+            <span class="card-desc">{e.desc}</span>
+            <span class="card-go">進入 →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="stages">
+      <div class="section-head">
+        <h2 id="stages">依遊戲時間瀏覽</h2>
+        <span>點階段直接跳到該段流程圖</span>
+      </div>
+      <div class="stages">
+        {stages.map((s) => (
+          <a class="stage" href={url(s.href)} data-spoiler={s.spoiler ? '' : undefined}>
+            <span class="stage-mark">{s.mark}</span>
+            <span class="stage-name">{s.name}</span>
+            <span class="stage-range">{s.range}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="pursuit">
+      <div class="section-head">
+        <h2 id="pursuit">可結緣角色</h2>
+        <span>點角色看好感觸發表</span>
+      </div>
+      <div class="people" data-spoiler>
+        <div class="people-grid">
+          {pursuits.map((name) => (
+            <a class="person" href={url(`affinity/#${name}`)}>
+              <span class="avatar" aria-hidden="true">{name.slice(-1)}</span>
+              <span>{name}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .hero-glyph {
+    position: absolute; right: -40px; top: -60px; line-height: 1;
+    font-family: var(--serif); font-weight: 900; font-size: clamp(280px, 40vw, 520px); color: #1d1915;
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; padding-block: clamp(64px, 10vw, 112px) clamp(56px, 8vw, 96px); display: flex; flex-direction: column; gap: 24px; }
+  .eyebrow { margin: 0; display: flex; align-items: center; gap: 12px; color: var(--gold); font-size: 14px; letter-spacing: 4px; }
+  .eyebrow span { width: 32px; height: 1px; background: var(--gold); }
+  h1 { font-weight: 900; font-size: clamp(44px, 7vw, 88px); line-height: 1.15; letter-spacing: 6px; }
+  .lead { margin: 0; max-width: 560px; font-size: clamp(16px, 2vw, 18px); color: var(--paper-2); }
+  .search {
+    display: flex; align-items: center; gap: 10px; max-width: 640px;
+    background: var(--paper); color: #5b5247; border-radius: 8px; padding: 6px 6px 6px 18px; margin-top: 8px;
+  }
+  .search input { flex: 1; min-width: 0; min-height: 48px; background: transparent; border: 0; outline: none; font: inherit; font-size: 17px; color: var(--ink); }
+  .search input::placeholder { color: #6b6255; }
+  .search button { min-height: 48px; padding: 0 20px; border: 0; border-radius: 6px; background: var(--ink); color: var(--paper); font: inherit; font-weight: 700; cursor: pointer; }
+  .sections { display: flex; flex-direction: column; gap: 72px; padding-top: 64px; }
+  .sections section h2 { font-size: 26px; letter-spacing: 2px; }
+  .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .section-head span { font-size: 14px; color: var(--muted); }
+  .sections section { display: flex; flex-direction: column; gap: 20px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card {
+    display: flex; flex-direction: column; gap: 14px; padding: 26px; min-height: 200px;
+    background: var(--ink-3); border: 1px solid #2f2822; border-radius: 10px; color: var(--paper);
+    transition: border-color .15s, transform .15s;
+  }
+  .card svg { color: var(--amber); }
+  .card:hover { border-color: var(--gold); color: var(--paper); transform: translateY(-2px); }
+  .card-title { font-family: var(--serif); font-size: 21px; font-weight: 700; }
+  .card-desc { font-size: 15px; color: #b5ac9c; }
+  .card-go { margin-top: auto; font-size: 14px; color: var(--amber); }
+  .stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .stage { display: flex; flex-direction: column; gap: 6px; padding: 22px; border: 1px solid #2f2822; border-radius: 10px; }
+  .stage:hover { background: var(--ink-3); color: var(--paper); }
+  .stage-mark { font-size: 13px; color: var(--gold); letter-spacing: 2px; }
+  .stage-name { font-family: var(--serif); font-size: 20px; font-weight: 700; }
+  .stage-range { font-size: 13px; color: var(--muted); }
+  .people-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+  .person { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 12px; background: var(--ink-3); border: 1px solid #2f2822; border-radius: 10px; }
+  .person:hover { border-color: var(--gold); }
+  .avatar {
+    width: 64px; height: 64px; border-radius: 50%; background: var(--ink-4); border: 1px solid #4a3f33;
+    display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 26px; color: var(--amber);
+  }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+</style>

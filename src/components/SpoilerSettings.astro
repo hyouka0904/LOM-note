@@ -1,0 +1,100 @@
+---
+const years = [1, 2, 3, 4];
+const months = Array.from({ length: 12 }, (_, i) => i + 1);
+---
+<button type="button" class="spoiler-btn" data-spoiler-open aria-haspopup="dialog">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle>
+  </svg>
+  <span data-spoiler-status>劇透保護</span>
+</button>
+
+<dialog class="spoiler-dialog" data-spoiler-dialog aria-labelledby="spoiler-title">
+  <form method="dialog" class="spoiler-form" data-spoiler-form>
+    <h2 id="spoiler-title">劇透保護</h2>
+    <p class="hint">比你的進度還晚的事件會被遮住，點一下才會顯示。設定只存在這台裝置的瀏覽器裡。</p>
+    <label class="switch">
+      <input type="checkbox" name="hide" />
+      <span>開啟劇透保護</span>
+    </label>
+    <fieldset>
+      <legend>我目前玩到</legend>
+      <div class="row">
+        <label>年<select name="year">{years.map((y) => <option value={y}>第{y}年</option>)}</select></label>
+        <label>月<select name="month">{months.map((m) => <option value={m}>{m}月</option>)}</select></label>
+        <label>旬<select name="xun"><option value="1">上旬</option><option value="2">中旬</option><option value="3">下旬</option></select></label>
+      </div>
+    </fieldset>
+    <div class="actions">
+      <button type="button" value="cancel" data-spoiler-cancel class="ghost">取消</button>
+      <button type="submit" value="save" class="primary">儲存</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+  import { init, loadSettings, saveSettings } from '../scripts/spoiler';
+  import { formatTime, parseTime } from '../lib/time';
+
+  init();
+  const dialog = document.querySelector<HTMLDialogElement>('[data-spoiler-dialog]')!;
+  const form = document.querySelector<HTMLFormElement>('[data-spoiler-form]')!;
+
+  document.querySelectorAll('[data-spoiler-open]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const s = loadSettings();
+      const t = parseTime(s.progress)!;
+      (form.elements.namedItem('hide') as HTMLInputElement).checked = s.hide;
+      (form.elements.namedItem('year') as HTMLSelectElement).value = String(t.year);
+      (form.elements.namedItem('month') as HTMLSelectElement).value = String(t.month);
+      (form.elements.namedItem('xun') as HTMLSelectElement).value = String(t.xun);
+      dialog.showModal();
+    }),
+  );
+  form.querySelector('[data-spoiler-cancel]')!.addEventListener('click', () => dialog.close());
+  form.addEventListener('submit', () => {
+    const f = new FormData(form);
+    saveSettings({
+      hide: f.get('hide') === 'on',
+      progress: formatTime({
+        year: Number(f.get('year')),
+        month: Number(f.get('month')),
+        xun: Number(f.get('xun')) as 1 | 2 | 3,
+      }),
+    });
+  });
+</script>
+
+<style>
+  .spoiler-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 40px; padding: 0 12px;
+    background: var(--ink-3); color: var(--paper-2);
+    border: 1px solid var(--line-2); border-radius: 6px;
+    font: inherit; font-size: 13px; cursor: pointer;
+  }
+  .spoiler-btn:hover { border-color: var(--gold); color: var(--paper); }
+  .spoiler-dialog {
+    width: min(440px, calc(100vw - 32px));
+    background: var(--ink-3); color: var(--paper);
+    border: 1px solid var(--line-2); border-radius: 12px; padding: 0;
+  }
+  .spoiler-dialog::backdrop { background: rgb(0 0 0 / 60%); }
+  .spoiler-form { display: flex; flex-direction: column; gap: 18px; padding: 24px; }
+  h2 { font-size: 22px; }
+  .hint { margin: 0; font-size: 14px; color: var(--muted); }
+  .switch { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; }
+  .switch input { width: 20px; height: 20px; accent-color: var(--amber); }
+  fieldset { border: 1px solid var(--line-2); border-radius: 8px; padding: 12px 16px 16px; margin: 0; }
+  legend { padding: 0 6px; font-size: 14px; color: var(--paper-2); }
+  .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .row label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+  select {
+    min-height: 44px; padding: 0 8px; font: inherit; font-size: 15px;
+    background: var(--ink); color: var(--paper); border: 1px solid var(--line-2); border-radius: 6px;
+  }
+  .actions { display: flex; justify-content: flex-end; gap: 10px; }
+  .actions button { min-height: 44px; padding: 0 20px; border-radius: 6px; font: inherit; cursor: pointer; }
+  .ghost { background: transparent; color: var(--paper-2); border: 1px solid var(--line-2); }
+  .primary { background: var(--amber); color: var(--ink); border: 0; font-weight: 700; }
+</style>

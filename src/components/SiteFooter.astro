@@ -1,0 +1,26 @@
+---
+import sourceJson from '../data/source.json';
+
+const source = sourceJson as { repo: string; commit: string | null; importedAt: string | null };
+---
+<footer class="site-footer">
+  <div class="wrap inner">
+    <p>
+      非商業個人攻略站。資料整理自
+      <a href="https://smilin.net/LoM-wiki/" rel="noopener">活俠傳 Wiki</a>
+      （<a href="https://github.com/Mr-Smilin/LoM-wiki" rel="noopener">原始碼</a>），以
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant" rel="license noopener">CC BY-NC-SA 4.0</a>
+      授權；本站內容同樣以 CC BY-NC-SA 4.0 授權。
+    </p>
+    <p>《活俠傳》遊戲內的圖像、文字與設計版權屬原開發者。</p>
+    <p class="meta">資料來源版本：{source.commit ? source.commit.slice(0, 7) : '尚未匯入'}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { border-top: 1px solid var(--line); margin-top: 80px; }
+  .inner { padding-block: 32px; font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+  p { margin: 0; }
+  a { color: var(--paper-2); text-decoration: underline; text-underline-offset: 3px; }
+  .meta { margin-top: 8px; }
+</style>
