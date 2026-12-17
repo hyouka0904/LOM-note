@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { findTimes, parseWindows, findAffinity } from '../lib/pursuit.mjs';
+import { findTimes, parseWindows, findAffinity, parsePursuit } from '../lib/pursuit.mjs';
 
 test('findTimes：沒寫年沿用前一個', () => {
   assert.deepEqual(findTimes('第二年四月上旬至四月下旬'), [
@@ -33,4 +33,32 @@ test('findAffinity：去掉「且」等連接詞，同一人取最高', () => {
 
 test('findAffinity：用已知人名切出名字', () => {
   assert.deepEqual(findAffinity('先確保郁竹好感≧30，竹且郁竹好感≧40', ['郁竹', '竹']), [{ who: '郁竹', value: 40 }]);
+});
+
+test('parsePursuit：結緣後改變的事件拆成一列一筆，去掉 ::: 標記', () => {
+  const src = `---
+title: 某人結緣攻略
+---
+## 必要條件
+## 結緣後改變的事件
+<table>
+<tr><td>編號</td><td>時間</td><td>事件</td><td>改變內容</td><td>備註</td></tr>
+<tr><td>1</td><td>第三年七月下旬</td><td>兄妹對決</td><td>若好感≧40，觸發此事件。</td><td></td></tr>
+<tr><td>2</td><td>第三年八月中旬</td><td>邀請</td><td>• 甲<br>• 乙</td><td>建議同行</td></tr>
+</table>
+
+::: details 裝備
+- 說明
+:::
+## 備註
+- 註一
+`;
+  const p = parsePursuit(src, () => null, 'x');
+  assert.equal(p.changes.length, 2);
+  assert.deepEqual(p.changes[0], { order: 1, time: '第三年七月下旬', events: '兄妹對決', content: '若好感≧40，觸發此事件。', note: '' });
+  assert.equal(p.changes[1].note, '建議同行');
+  assert.ok(!p.after.includes(':::'));
+  assert.ok(!p.after.includes('編號'));
+  assert.ok(p.after.includes('說明'));
+  assert.ok(p.notes.includes('註一'));
 });

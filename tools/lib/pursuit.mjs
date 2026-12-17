@@ -82,11 +82,37 @@ export function parsePursuit(src, link, id, names = []) {
   // 結緣後改變的事件與備註：保留原文
   const after = rest.join('\n');
   const notesSplit = after.split(/^##\s+備註\s*$/m);
+  // 表格拆成一列一筆，其他文字照原文；去掉 VitePress 的 ::: 容器標記
+  const changes = [];
+  const afterText = notesSplit[0]
+    .replace(/<table>[\s\S]*?<\/table>/g, (table) => {
+      for (const tr of table.matchAll(/<tr>([\s\S]*?)<\/tr>/g)) {
+        const tds = [...tr[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1]);
+        if (tds.length < 4 || !/^\s*\d+\s*$/.test(tds[0])) continue;
+        // 去掉儲存格頭尾的空行；事件、時間欄的連續空行併成一行
+        const cell = (i, tight = false) => {
+          if (!tds[i]?.trim()) return '';
+          const html = toRich(tds[i], link).html.replace(/^(<br>)+|(<br>)+$/g, '');
+          return tight ? html.replace(/(<br>){2,}/g, '<br>') : html;
+        };
+        changes.push({
+          order: Number(tds[0]),
+          time: cell(1, true),
+          events: cell(2, true),
+          content: cell(3),
+          note: cell(4),
+        });
+      }
+      return '';
+    })
+    .replace(/^:::.*$/gm, '')
+    .replace(/^###\s+(.+)$/gm, '**$1**');
   return {
     id,
     name,
     steps,
-    after: notesSplit[0].trim() ? toRich(notesSplit[0].replace(/^###\s+(.+)$/gm, '**$1**'), link).html : '',
+    changes,
+    after: afterText.trim() ? toRich(afterText, link).html : '',
     notes: notesSplit[1]?.trim() ? toRich(notesSplit[1], link).html : '',
   };
 }

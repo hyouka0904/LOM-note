@@ -17,6 +17,7 @@ interface Pursuit {
   id: string;
   name: string;
   steps: Step[];
+  changes: { order: number; time: string; events: string; content: string; note: string }[];
   after: string;
   notes: string;
 }
@@ -126,10 +127,26 @@ const NUM = ['', '一', '二', '三', '四'];
           })}
         </ol>
 
-        {(p.after || p.notes) && (
+        {(p.changes.length > 0 || p.after || p.notes) && (
           <div class="extra" data-spoiler>
             <div>
-              {p.after && (<><h3>結緣後改變的事件</h3><div class="rich" set:html={p.after} /></>)}
+              {(p.changes.length > 0 || p.after) && <h3>結緣後改變的事件</h3>}
+              {p.changes.length > 0 && (
+                <ol class="changes">
+                  {p.changes.map((c) => (
+                    <li class="change">
+                      <div class="change-head">
+                        <span class="change-num">{c.order}</span>
+                        <span class="change-ev" set:html={c.events} />
+                        <span class="time" set:html={c.time} />
+                      </div>
+                      {c.content && <div class="rich" set:html={c.content} />}
+                      {c.note && <div class="change-note"><span>備註</span><div class="rich" set:html={c.note} /></div>}
+                    </li>
+                  ))}
+                </ol>
+              )}
+              {p.after && <div class="rich" set:html={p.after} />}
               {p.notes && (<><h3>備註</h3><div class="rich" set:html={p.notes} /></>)}
             </div>
           </div>
@@ -340,6 +357,24 @@ const NUM = ['', '一', '二', '三', '四'];
   .advice .rich { color: var(--paper-2); font-size: 15px; }
   .extra { padding: 18px 20px; background: var(--ink-3); border-radius: 10px; margin-top: 12px; }
   .extra h3 { font-family: var(--sans); font-size: 15px; color: var(--muted); margin: 0 0 6px; }
+  .extra h3:not(:first-child) { margin-top: 18px; }
+  .changes { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; }
+  .change { padding: 14px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+  .change:first-child { border-top: 0; padding-top: 4px; }
+  .change-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+  .change-num {
+    flex: none; min-width: 26px; height: 26px; border-radius: 999px; background: var(--ink-4); color: var(--paper-2);
+    font-size: 13px; display: inline-flex; align-items: center; justify-content: center; align-self: flex-start;
+  }
+  .change-ev { font-size: 17px; font-weight: 500; line-height: 26px; flex: 1 1 0; min-width: 0; }
+  .change-ev :global(a), .change-note :global(a) { color: var(--amber); }
+  .change .time { flex-basis: 100%; padding-left: 38px; line-height: 1.6; }
+  .change > .rich, .change-note { padding-left: 38px; }
+  .change-note { display: flex; gap: 10px; font-size: 14px; color: var(--paper-2); }
+  .change-note > span { flex: none; color: var(--muted); line-height: 1.9; }
+  @media (max-width: 720px) {
+    .change .time, .change > .rich, .change-note { padding-left: 0; }
+  }
   .src, .hint { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
   .panel { display: flex; flex-direction: column; gap: 16px; }
   .panel[hidden] { display: none; }
