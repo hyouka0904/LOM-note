@@ -21,11 +21,15 @@
   - 佔位頁：`events/`、`events/chapters/`、`affinity/`、`characters/`、`search/`
   - 部署流程 `.github/workflows/deploy.yml`（推到 `main` 時建置並部署）
   - `LICENSE`（CC BY-NC-SA 4.0，複製自原 wiki repo）
+- 主線章節草案（等使用者確認）：
+  - `src/data/chapters.json`：10 章，每章有時間範圍、摘要、分歧點、路線與關鍵事件
+  - `tools/draft-chapters.mjs`：讀原 wiki 的事件檔名，依時間把 350 個事件分到各章，用關鍵字推測路線，輸出 `docs/CHAPTERS.md`
 
 ## 未完成
 
 - 分支還沒合併到 `main`，所以網站還沒上線。
 - GitHub repo 的 Settings → Pages → Source 要設成「GitHub Actions」，部署才會成功。
+- 主線章節草案等使用者確認；各事件的路線是用關鍵字推測的，標「—」的要人工確認。
 - 第 2 階段起：資料匯入、流程圖、好感表、搜尋、人物頁。
 
 ## 重要決定
@@ -46,10 +50,12 @@
   - 桌機 1440 寬、iPhone 13 寬度都沒有水平捲動，沒有 console 錯誤。
   - 劇透保護：預設遮住 2 個區塊；點擊後該區塊顯示；設定儲存、重新整理後仍保留；關閉後全部顯示。
   - 5 個佔位頁都回應 200。
+- `node tools/draft-chapters.mjs <LoM-wiki 路徑> <commit>`：350 個事件全部歸到章節，0 個無法歸類；10 章的關鍵事件都找得到。
 - 還沒有自動化測試。
 
 ## 下一步
 
-1. 使用者把 Pages Source 設成 GitHub Actions，並把 `claude/astro-skeleton` 合併到 `main`。
-2. 第 2 階段：寫 `tools/import-wiki`，先轉換 `docs/event/simple/`（355 個事件）和 `docs/event/pursuit/`（6 位角色的結緣攻略）。
-3. 匯入時加上自動化測試（解析器的單元測試）。
+1. 使用者確認或調整主線章節草案（`docs/CHAPTERS.md`）。
+2. 使用者把 Pages Source 設成 GitHub Actions，並把 `claude/astro-skeleton` 合併到 `main`。
+3. 第 2 階段：寫 `tools/import-wiki`，先轉換 `docs/event/simple/`（355 個事件）和 `docs/event/pursuit/`（6 位角色的結緣攻略）。
+4. 匯入時加上自動化測試（解析器的單元測試）。
