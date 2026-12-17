@@ -42,6 +42,8 @@ export interface EventMeta {
 
 export const routes = routesJson as unknown as {
   status: string;
+  verifiedAt?: string;
+  unverified?: string[];
   note?: string;
   sources: string[];
   parts: Part[];

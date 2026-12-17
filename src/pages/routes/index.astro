@@ -8,13 +8,14 @@ const LANES = [
   { id: 'main', name: '主線' },
   { id: 'kongtong', name: '崆峒留學線' },
   { id: 'stay', name: '唐門留守線（破廟・青城）' },
+  { id: 'stay2', name: '唐門留守線（戰後留在唐門）' },
   { id: 'inn', name: '唐門留守線（客棧）' },
   { id: 'side', name: '並行支線' },
   { id: 'extra', name: '番外' },
 ];
-const laneOf = (s: Segment) => (s.id === 't5' ? 'inn' : s.id === 'x1' ? 'extra' : s.track);
+const laneOf = (s: Segment) => (s.id === 't5' ? 'inn' : s.id === 't6' ? 'stay2' : s.id === 'x1' ? 'extra' : s.track);
 // 終章四條線各自一列太空，桌機上集中顯示在「終章」帶，手機上用分頁
-const ENDING = new Set(['e1', 'e2', 'e3', 'e4']);
+const ENDING = new Set(['e1', 'e2', 'e3']);
 
 // 選一條路線，其他段落淡出
 const PATHS = [
@@ -22,6 +23,7 @@ const PATHS = [
   { id: 'k-jl', name: '崆峒 → 江陵', segs: ['a1', 'a2', 'a3', 'k1', 'k2', 'm1', 'm2', 'm2k', 'm3', 'm4'] },
   { id: 'k-xy', name: '崆峒 → 襄陽（小梅）', segs: ['a1', 'a2', 'a3', 'k1', 'k2', 'k3', 'm1', 'm2', 'm2k', 'm3', 'm4'] },
   { id: 't-qc', name: '留守 → 破廟 → 青城', segs: ['a1', 'a2', 'a3', 't1', 't2', 't3', 't4', 'm1', 'm2', 'm3', 'm4'] },
+  { id: 't-tm', name: '留守 → 破廟 → 留在唐門', segs: ['a1', 'a2', 'a3', 't1', 't2', 't3', 't6', 'm1', 'm2', 'm3', 'm4'] },
   { id: 't-inn', name: '留守 → 客棧', segs: ['a1', 'a2', 'a3', 't1', 't2', 't5', 'm1', 'm2', 'm3', 'm4'] },
 ];
 
@@ -80,6 +82,11 @@ const partLanes = routes.parts.map((p) => {
         <span class="only-desk">點段落看它的劇情與所有事件。</span><span class="only-mob">有分岔的地方用上方分頁切換路線。</span>
       </p>
       {routes.status === 'draft' && <p class="draft">路線圖仍是草案，時間與條件可能有誤。</p>}
+      {routes.status === 'verified' && (
+        <p class="draft">
+          分歧條件已對照{routes.verifiedAt}的事件頁。仍待確認：{routes.unverified?.join('；')}。
+        </p>
+      )}
     </header>
 
     <!-- 桌機：泳道圖 -->

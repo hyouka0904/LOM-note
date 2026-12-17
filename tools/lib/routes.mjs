@@ -8,7 +8,7 @@ import { splitBody, parseGrid, eventLinks } from './wiki.mjs';
 const YEAR2_COLS = [
   ['崆峒留學', ['a3', 'k1', 'k2', 'm1']], // 襄陽行（k3）和江陵同時，只靠 keyEvents 與上層事件判斷
   ['住客棧', ['a3', 't1', 't2', 't5', 'm1']],
-  ['住破廟', ['a3', 't1', 't2', 't3', 'm1']],
+  ['住破廟', ['a3', 't1', 't2', 't3', 't6', 'm1']],
   ['青城留學', ['a3', 't1', 't2', 't3', 't4', 'm1']],
 ];
 const YEAR4_COLS = [
