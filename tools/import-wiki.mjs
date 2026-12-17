@@ -5,6 +5,7 @@
 //   src/data/events/<id>.json   每個事件的完整資料（原文 HTML、流程圖）
 //   src/data/events.json        事件索引（標題、時間、所屬路線段落）
 //   src/data/characters.json    人物（docs/people/characters/*.md）
+//   src/data/wiki/              參考條目（稱號、陣營、系統、結局…），見 tools/lib/wikipages.mjs
 //   src/data/source.json        來源 commit 與匯入時間
 //   tools/import-report.md      流程圖解析不到的事件（人工處理用）
 //
@@ -22,6 +23,7 @@ import { assignSegments, routeColumns } from './lib/routes.mjs';
 import { parsePursuit } from './lib/pursuit.mjs';
 import { buildScriptGraph, hasScriptStyle } from './lib/script.mjs';
 import { parsePerson, parsePeopleIndex } from './lib/people.mjs';
+import { HUB, collectPaths, importPage, fileOf } from './lib/wikipages.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = '/LOM-note/';
@@ -59,14 +61,34 @@ const walk = (dir, rel) => {
   }
 };
 walk(join(wikiDir, 'docs'), '');
+const docsDir = join(wikiDir, 'docs');
+// 沒有內文的頁面（只有標題）不收
+const wikiPaths = new Set(
+  collectPaths(docsDir).filter((p) =>
+    readFileSync(fileOf(docsDir, p), 'utf8').replace(/^---\n[\s\S]*?\n---/, '').replace(/<!--[\s\S]*?-->|^#\s.*$/gm, '').trim(),
+  ),
+);
+const wikiUrl = (p) => `${BASE}wiki/${p}/`;
 const link = makeLinker({
   wikiBase: WIKI_BASE,
   resolveEvent: (id) => (ids.has(id) ? `${BASE}events/${encodeURIComponent(id)}/` : null),
   resolveTitle: (t) => {
     if (personByName.has(t)) return `${BASE}characters/${personByName.get(t)}/`;
     if (ids.has(t)) return `${BASE}events/${encodeURIComponent(t)}/`;
-    const p = wikiTitles.get(t);
-    return p ? WIKI_BASE + p : null;
+    const [title, hash] = t.split('#');
+    if (personByName.has(title)) return `${BASE}characters/${personByName.get(title)}/`;
+    const p = wikiTitles.get(title);
+    if (!p) return null;
+    const rel = p.replace(/^\/+/, '').replace(/\/$/, '');
+    return (wikiPaths.has(rel) ? wikiUrl(rel) : WIKI_BASE + p) + (hash ? `#${hash}` : '');
+  },
+  resolvePath: (p) => {
+    const ev = /^event\/simple\/(.+)$/.exec(p);
+    if (ev && ids.has(ev[1])) return `${BASE}events/${encodeURIComponent(ev[1])}/`;
+    const ch = /^people\/characters\/([^/]+)$/.exec(p);
+    if (ch && personFiles.some((f) => f.id === ch[1])) return `${BASE}characters/${ch[1]}/`;
+    if (p === 'people/characters') return `${BASE}characters/`;
+    return wikiPaths.has(p) ? wikiUrl(p) : null;
   },
 });
 
@@ -238,6 +260,19 @@ const people = personFiles
   .sort((a, b) => (order.get(a.name) ?? 1e4) - (order.get(b.name) ?? 1e4) || a.id.localeCompare(b.id));
 writeFileSync(join(ROOT, 'src/data/characters.json'), JSON.stringify({ groups: peopleIndex.groups, people }, null, 1) + '\n');
 
+// ---------- 參考條目 ----------
+const wikiOut = join(ROOT, 'src/data/wiki');
+if (existsSync(wikiOut)) rmSync(wikiOut, { recursive: true });
+mkdirSync(join(wikiOut, 'pages'), { recursive: true });
+const wikiMeta = [];
+for (const p of wikiPaths) {
+  const page = await importPage(docsDir, p, link);
+  writeFileSync(join(wikiOut, 'pages', `${p.replace(/\//g, '__')}.json`), JSON.stringify(page) + '\n');
+  wikiMeta.push({ path: p, title: page.title, description: page.description });
+}
+wikiMeta.sort((a, b) => a.path.localeCompare(b.path, 'en', { numeric: true }));
+writeFileSync(join(wikiOut, 'index.json'), JSON.stringify({ hub: HUB, pages: wikiMeta }, null, 1) + '\n');
+
 const noWindow = pursuits.flatMap((p) => p.steps.filter((s) => !s.windows.length).map((s) => `${p.name} 第 ${s.order} 步：${s.timeText}`));
 
 let commit = null;
@@ -274,7 +309,7 @@ ${list(noWindow)}
 `,
 );
 
-console.log(`人物 ${people.length} 位`);
+console.log(`人物 ${people.length} 位，參考條目 ${wikiMeta.length} 頁`);
 console.log(`結緣攻略 ${pursuits.length} 位，${pursuits.reduce((n, p) => n + p.steps.length, 0)} 個步驟`);
 console.log(`事件 ${index.length} 個，有流程圖 ${index.filter((e) => e.hasGraph).length} 個`);
 console.log(`無表格 ${report.noTable.length}、無流程圖 ${report.noGraph.length}、未歸路線 ${report.unrouted.length}；階段 ${report.rows} 列，沒有流程圖 ${report.rowsNoGraph.length} 列`);

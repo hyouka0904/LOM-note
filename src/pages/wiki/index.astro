@@ -1,0 +1,108 @@
+---
+import Base from '../../layouts/Base.astro';
+import { hub, entryUrl, childrenOf, wikiPages, wikiUrl, entryOf } from '../../lib/wiki';
+import { people } from '../../lib/characters';
+
+const GLYPH: Record<string, string> = { 人物: '人', 系統: '系', 事件: '事' };
+const countOf = (e: (typeof hub)[number]['entries'][number]) => (e.local === 'characters/' ? people.length : childrenOf(e).length);
+// 全部頁面（含子頁）給快速查找
+const all = wikiPages.map((p) => ({ ...p, entry: entryOf(p.path)?.entry.title ?? '' }));
+---
+<Base title="資料庫" description="活俠傳參考條目：人物、稱號、陣營、秘笈、技能、道具、養成指令、結局與成就。">
+  <div class="wrap page">
+    <header class="head">
+      <h1>資料庫</h1>
+      <p>原 wiki 的參考條目，分人物、系統、事件三類。內容轉換自 <a href="https://smilin.net/LoM-wiki/" target="_blank" rel="noopener">活俠傳 Wiki</a>（CC BY-NC-SA 4.0），連到原 wiki 的條目會在本站開啟。</p>
+      <div class="find">
+        <label class="visually-hidden" for="find">查找條目</label>
+        <input id="find" type="search" placeholder="查找條目名稱，例如：流星劍譜、退隱江湖、隱藏參數" autocomplete="off" />
+        <ul class="results" id="results" hidden>
+          {all.map((p) => (
+            <li data-text={`${p.title} ${p.entry}`.toLowerCase()} hidden>
+              <a href={wikiUrl(p.path)}><span>{p.title}</span>{p.entry && p.entry !== p.title && <small>{p.entry}</small>}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </header>
+
+    <div class="groups">
+      {hub.map((g) => (
+        <section class="group" aria-labelledby={`g-${g.name}`}>
+          <h2 id={`g-${g.name}`}><span class="glyph" aria-hidden="true">{GLYPH[g.name] ?? g.name[0]}</span>{g.name}</h2>
+          <ul class="entries">
+            {g.entries.map((e) => {
+              const n = countOf(e);
+              return (
+                <li>
+                  <a class="entry" href={entryUrl(e)}>
+                    <span class="entry-head">
+                      <span class="entry-title">{e.title}</span>
+                      {n > 0 && <span class="count">{n} 頁</span>}
+                    </span>
+                    <span class="desc">{e.desc}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>
+
+<script>
+  const input = document.getElementById('find') as HTMLInputElement;
+  const box = document.getElementById('results')!;
+  const items = [...box.querySelectorAll<HTMLElement>('li')];
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    let n = 0;
+    for (const li of items) {
+      const ok = q !== '' && n < 30 && li.dataset.text!.includes(q);
+      li.hidden = !ok;
+      if (ok) n++;
+    }
+    box.hidden = n === 0;
+  });
+</script>
+
+<style>
+  .page { padding-block: 40px 64px; display: flex; flex-direction: column; gap: 28px; }
+  .head h1 { font-size: clamp(30px, 5vw, 40px); letter-spacing: 2px; }
+  .head p { margin: 8px 0 0; color: var(--paper-2); max-width: 820px; }
+  .head a { color: var(--amber); }
+  .find { position: relative; margin-top: 18px; max-width: 560px; }
+  #find {
+    width: 100%; min-height: 48px; padding: 0 16px; font: inherit; color: var(--paper);
+    background: var(--ink-2); border: 1px solid var(--line-2); border-radius: 10px;
+  }
+  .results {
+    list-style: none; margin: 6px 0 0; padding: 6px; position: absolute; left: 0; right: 0; z-index: 5;
+    max-height: 360px; overflow: auto; background: var(--ink-3); border: 1px solid var(--line-2); border-radius: 10px;
+  }
+  .results a { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 6px; color: var(--paper); }
+  .results a:hover, .results a:focus { background: var(--ink-4); }
+  .results small { color: var(--muted); flex: none; }
+
+  .groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+  .group h2 { display: flex; align-items: center; gap: 10px; font-size: 22px; margin: 0 0 12px; }
+  .glyph {
+    width: 36px; height: 36px; border-radius: 50%; background: var(--ink-4); border: 1px solid #4a3f33;
+    display: inline-flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 17px; color: var(--amber);
+  }
+  .entries { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .entry {
+    display: flex; flex-direction: column; gap: 4px; padding: 14px 16px;
+    background: var(--ink-3); border: 1px solid var(--line); border-radius: 10px;
+  }
+  .entry:hover { border-color: #5a4a36; }
+  .entry-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .entry-title { font-family: var(--serif); font-weight: 700; font-size: 17px; color: var(--paper); }
+  .count { font-size: 12px; color: var(--muted); flex: none; }
+  .desc { font-size: 14px; color: var(--paper-2); line-height: 1.6; }
+
+  @media (max-width: 960px) { .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .groups { grid-template-columns: 1fr; } }
+</style>

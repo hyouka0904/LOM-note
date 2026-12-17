@@ -43,7 +43,7 @@ export function parseFrontmatter(src) {
  * wiki 內連結 → 本站或原 wiki 的網址。
  * resolveEvent(id) 回傳本站事件頁網址，找不到就連回原 wiki。
  */
-export function makeLinker({ wikiBase, resolveEvent, resolveTitle = () => null }) {
+export function makeLinker({ wikiBase, resolveEvent, resolveTitle = () => null, resolvePath = () => null }) {
   return (href) => {
     // [[標題]] 寫法：找得到頁面才給連結，否則只留文字
     if (href.startsWith('wiki:')) return resolveTitle(href.slice(5));
@@ -54,7 +54,13 @@ export function makeLinker({ wikiBase, resolveEvent, resolveTitle = () => null }
       const local = resolveEvent(decodeURIComponent(ev[1]));
       if (local) return local + (ev[2] ?? '');
     }
-    if (href.startsWith('/')) return wikiBase.replace(/\/$/, '') + href;
+    if (href.startsWith('/')) {
+      // 本站有的頁面（人物、參考條目）連到本站
+      const m = /^([^#?]*?)(?:\.md|\.html)?\/?(#.*)?$/.exec(decodeURI(href));
+      const local = m ? resolvePath(m[1].replace(/^\/+/, '').replace(/\/index$/, '')) : null;
+      if (local) return local + (m[2] ? encodeURI(m[2]).replace(/%25/g, '%') : '');
+      return wikiBase.replace(/\/$/, '') + href;
+    }
     return href;
   };
 }

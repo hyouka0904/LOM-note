@@ -1,0 +1,169 @@
+---
+import Base from '../../layouts/Base.astro';
+import { pageByPath, entryOf, childrenOf, entryUrl, wikiUrl, type WikiPage } from '../../lib/wiki';
+import { url } from '../../lib/url';
+
+export function getStaticPaths() {
+  return [...pageByPath.values()].map((p) => ({ params: { slug: p.path }, props: { page: p } }));
+}
+
+const { page } = Astro.props as { page: WikiPage };
+const owner = entryOf(page.path);
+const isEntry = owner?.entry.path === page.path;
+const kids = owner && isEntry ? childrenOf(owner.entry) : [];
+const siblings = owner && !isEntry ? childrenOf(owner.entry) : [];
+const toc = page.headings.filter((h) => h.level <= 3);
+const source = `https://smilin.net/LoM-wiki/${page.path}`;
+---
+<Base title={page.title} description={page.description}>
+  <div class="wrap page" data-pagefind-body>
+    <nav class="crumb" aria-label="麵包屑">
+      <a href={url('wiki/')}>資料庫</a>
+      {owner && <><span> / </span><span>{owner.group}</span></>}
+      {owner && !isEntry && <><span> / </span><a href={entryUrl(owner.entry)}>{owner.entry.title}</a></>}
+    </nav>
+
+    <div class:list={['layout', { 'no-toc': toc.length < 3 }]}>
+      {toc.length >= 3 && (
+        <aside class="toc" aria-label="本頁目錄">
+          <details open>
+            <summary>本頁目錄</summary>
+            <ol>
+              {toc.map((h) => <li class={`l${h.level}`}><a href={`#${h.id}`}>{h.text}</a></li>)}
+            </ol>
+          </details>
+        </aside>
+      )}
+
+      <article class="main">
+        <h1>{page.title}</h1>
+        <div class="wiki" set:html={page.html} />
+
+        {kids.length > 0 && (
+          <section class="kids" aria-labelledby="kids-h">
+            <h2 id="kids-h">本條目的頁面（{kids.length}）</h2>
+            <ul>{kids.map((k) => <li><a href={wikiUrl(k.path)}>{k.title}</a></li>)}</ul>
+          </section>
+        )}
+        {siblings.length > 1 && (
+          <details class="kids sib">
+            <summary>同一條目的其他頁面（{siblings.length}）</summary>
+            <ul>{siblings.map((k) => <li><a href={wikiUrl(k.path)} aria-current={k.path === page.path ? 'page' : undefined}>{k.title}</a></li>)}</ul>
+          </details>
+        )}
+
+        <p class="src">
+          內容轉換自 <a href={source} target="_blank" rel="noopener">活俠傳 Wiki「{page.title}」</a>（CC BY-NC-SA 4.0）。圖片沒有收錄；資料以原 wiki 為準。
+        </p>
+      </article>
+    </div>
+  </div>
+</Base>
+
+<script>
+  // 列數多的表格加篩選框
+  document.querySelectorAll<HTMLTableElement>('.wiki table').forEach((table, i) => {
+    const rows = [...table.querySelectorAll<HTMLTableRowElement>('tr')].filter((r) => !r.querySelector('th'));
+    if (rows.length < 12) return;
+    const bar = document.createElement('div');
+    bar.className = 'table-filter';
+    const input = document.createElement('input');
+    input.type = 'search';
+    input.placeholder = `篩選這個表格（${rows.length} 列）`;
+    input.setAttribute('aria-label', '篩選表格');
+    input.id = `tf-${i}`;
+    const count = document.createElement('span');
+    count.setAttribute('aria-live', 'polite');
+    bar.append(input, count);
+    (table.closest('.table-wrap') ?? table).before(bar);
+    input.addEventListener('input', () => {
+      const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let n = 0;
+      for (const r of rows) {
+        const ok = words.every((w) => r.textContent!.toLowerCase().includes(w));
+        r.hidden = !ok;
+        if (ok) n++;
+      }
+      count.textContent = words.length ? `${n} 列` : '';
+    });
+  });
+</script>
+
+<style>
+  .page { padding-block: 28px 64px; display: flex; flex-direction: column; gap: 18px; }
+  .crumb { font-size: 14px; color: var(--muted); }
+  .crumb a, .src a { color: var(--amber); }
+
+  .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px; align-items: start; }
+  .layout.no-toc { grid-template-columns: minmax(0, 1fr); }
+  .toc { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; font-size: 14px; }
+  .toc summary { cursor: pointer; color: var(--muted); min-height: 36px; display: flex; align-items: center; }
+  .toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; border-left: 1px solid var(--line-2); }
+  .toc a { display: block; padding: 4px 12px; color: var(--paper-2); line-height: 1.5; }
+  .toc a:hover { color: var(--amber); }
+  .toc .l3 a { padding-left: 24px; font-size: 13px; color: var(--muted); }
+
+  .main { min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  h1 { font-size: clamp(28px, 5vw, 38px); letter-spacing: 1px; }
+
+  .kids { padding: 16px 18px; background: var(--ink-3); border: 1px solid var(--line); border-radius: 10px; }
+  .kids h2 { font-family: var(--sans); font-size: 15px; color: var(--muted); font-weight: 500; margin: 0 0 10px; }
+  .kids summary { cursor: pointer; color: var(--paper-2); min-height: 32px; display: flex; align-items: center; }
+  .kids ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px; }
+  .sib ul { margin-top: 8px; }
+  .kids a { display: block; padding: 8px 12px; background: var(--ink-2); border-radius: 6px; color: var(--paper); height: 100%; }
+  .kids a:hover { color: var(--amber); }
+  .kids a[aria-current='page'] { color: var(--amber); outline: 1px solid var(--line-2); }
+  .src { margin: 0; font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .toc { position: static; max-height: none; padding: 4px 14px; background: var(--ink-3); border: 1px solid var(--line); border-radius: 10px; }
+    .toc details:not([open]) ol { display: none; }
+  }
+</style>
+
+<style is:global>
+  /* 原 wiki 內容 */
+  .wiki { line-height: 1.85; overflow-wrap: anywhere; }
+  .wiki h2 { font-family: var(--serif); font-size: 24px; margin: 32px 0 10px; padding-top: 14px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+  .wiki h3 { font-size: 18px; color: var(--gold); margin: 24px 0 8px; scroll-margin-top: 16px; font-family: var(--sans); font-weight: 500; }
+  .wiki h4 { font-size: 16px; color: var(--paper-2); margin: 18px 0 6px; scroll-margin-top: 16px; }
+  .wiki > :first-child { margin-top: 0; }
+  .wiki p { margin: 0 0 12px; }
+  .wiki a { color: var(--amber); }
+  .wiki ul, .wiki ol { margin: 0 0 12px; padding-left: 1.4em; }
+  .wiki li { margin: 2px 0; }
+  .wiki blockquote { margin: 0 0 14px; padding: 10px 16px; border-left: 3px solid var(--line-2); color: var(--paper-2); background: var(--ink-2); border-radius: 0 8px 8px 0; }
+  .wiki blockquote.ending-text { font-family: var(--serif); font-size: 17px; line-height: 2.1; border-left-color: var(--gold); padding: 16px 22px; }
+  .wiki .table-wrap { overflow-x: auto; margin: 0 0 16px; border: 1px solid var(--line); border-radius: 10px; }
+  .wiki table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  .wiki th, .wiki td { padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; min-width: 4em; }
+  .wiki th { background: var(--ink-3); color: var(--paper-2); font-weight: 500; white-space: nowrap; }
+  .wiki tr:last-child td { border-bottom: 0; }
+  .wiki tr[hidden] { display: none; }
+  .wiki td + td, .wiki th + th { border-left: 1px solid var(--line); }
+  .wiki .table-filter { display: flex; align-items: center; gap: 10px; margin: 4px 0 8px; }
+  .wiki .table-filter input {
+    flex: 1; max-width: 360px; min-height: 40px; padding: 0 12px; font: inherit; font-size: 14px; color: var(--paper);
+    background: var(--ink-2); border: 1px solid var(--line-2); border-radius: 8px;
+  }
+  .wiki .table-filter span { font-size: 13px; color: var(--muted); }
+  .wiki .callout { margin: 0 0 16px; padding: 12px 16px; border-radius: 10px; background: var(--ink-3); border: 1px solid var(--line-2); }
+  .wiki .callout.warning, .wiki .callout.danger { border-color: #6b3a2c; background: #241713; }
+  .wiki .callout-title { font-weight: 700; color: var(--amber); margin-bottom: 4px; }
+  .wiki details { margin: 0 0 14px; padding: 8px 14px; background: var(--ink-3); border: 1px solid var(--line); border-radius: 10px; }
+  .wiki details > summary { cursor: pointer; color: var(--amber); min-height: 32px; }
+  .wiki .tab { margin: 0 0 14px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; }
+  .wiki .tab-title { font-weight: 700; color: var(--gold); margin-bottom: 6px; }
+  .wiki .icon-label { font-size: 13px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--paper-2); white-space: nowrap; }
+  .wiki .footnotes { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 24px; padding-top: 8px; }
+  .wiki .footnotes h2 { font-size: 15px; border: 0; margin: 0 0 6px; padding: 0; font-family: var(--sans); color: var(--muted); }
+  .wiki sup a { text-decoration: none; }
+  .wiki hr { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
+  .wiki code { background: var(--ink-4); padding: 1px 6px; border-radius: 4px; font-size: .9em; }
+  @media (max-width: 640px) {
+    .wiki table { font-size: 14px; }
+    .wiki th, .wiki td { padding: 6px 8px; }
+  }
+</style>
