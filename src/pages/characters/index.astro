@@ -1,75 +1,173 @@
 ---
 import Base from '../../layouts/Base.astro';
-import affinityJson from '../../data/affinity.json';
-import { events, eventUrl, byTime, shortTime } from '../../lib/data';
-import { formatTime } from '../../lib/time';
-import { url } from '../../lib/url';
+import { people, factionGroups, personUrl, shownFactions, factionMatches, summary } from '../../lib/characters';
 
-const pursuits = affinityJson as { id: string; name: string; steps: unknown[] }[];
-// 事件標題常用名字的後兩字，例如「小梅共舞」「雲裳結緣」
-const related = (name: string) => {
-  const keys = [...new Set([name, name.slice(-2)])];
-  return events.filter((e) => keys.some((k) => e.title.includes(k))).sort(byTime);
+// 篩選分組：可結緣在最前，其餘照原 wiki 人物列表的分組
+const groups = [
+  { name: '可結緣', tags: ['可結緣'] },
+  ...factionGroups,
+];
+const tagsOf = (p: (typeof people)[number]) => {
+  const out = new Set<string>();
+  if (p.pursuit || p.factions.some((f) => f.startsWith('可結緣女角'))) out.add('可結緣');
+  for (const g of factionGroups) for (const t of g.tags) if (p.factions.some((f) => factionMatches(f, t))) out.add(t);
+  if (!out.size || (out.size === 1 && out.has('可結緣'))) out.add('其他');
+  return [...out];
 };
+const bonded = people.filter((p) => p.pursuit);
 ---
-<Base title="人物" description="活俠傳可結緣角色：好感觸發表與相關事件。">
+<Base title="人物" description={`活俠傳 ${people.length} 位人物：稱號、簡介、關係與相關事件。`}>
   <div class="wrap page" data-pagefind-body>
     <header class="head">
       <h1>人物</h1>
-      <p>目前先整理六位可結緣角色。其他角色的資料可到 <a href="https://smilin.net/LoM-wiki/people/characters/" target="_blank" rel="noopener">原 wiki 的人物頁</a>。</p>
+      <p>共 {people.length} 位，資料轉換自原 wiki 的人物頁。人物頁含劇透，原 wiki 標成劇透的字句在這裡會遮住，點一下才顯示。</p>
     </header>
-    <div class="grid">
-      {pursuits.map((p) => {
-        const evs = related(p.name);
-        return (
-          <article class="card" id={p.name}>
-            <div class="top">
+
+    <section class="bonded" aria-labelledby="bonded-h">
+      <h2 id="bonded-h">可結緣角色</h2>
+      <ul class="bond-list">
+        {bonded.map((p) => (
+          <li>
+            <a class="bond" href={personUrl(p.id)}>
               <span class="avatar" aria-hidden="true">{p.name.slice(-1)}</span>
-              <div>
-                <h2>{p.name}</h2>
-                <p class="sub">結緣步驟 {p.steps.length} 步</p>
-              </div>
-            </div>
-            <p class="links">
-              <a href={url(`affinity/#${p.name}`)}>好感觸發表 →</a>
-              <a href={`https://smilin.net/LoM-wiki/people/characters/${p.id}`} target="_blank" rel="noopener">原 wiki 人物頁</a>
-            </p>
-            {evs.length > 0 && (
-              <details>
-                <summary>標題提到她的事件（{evs.length}）</summary>
-                <ul>
-                  {evs.map((e) => (
-                    <li data-spoiler-time={e.time ? formatTime(e.time) : undefined}>
-                      <a href={eventUrl(e.id)}><span class="when">{e.time ? shortTime(e.time) : '不限'}</span>{e.title}</a>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            )}
-          </article>
+              <span class="bond-text">
+                <span class="nm">{p.name}</span>
+                <span class="ttl">{p.title || shownFactions(p)[0]}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <div class="filters" role="search">
+      <label class="visually-hidden" for="q">篩選人物</label>
+      <input id="q" type="search" placeholder="輸入名字、稱號或勢力" autocomplete="off" />
+      <div class="chips" role="group" aria-label="依勢力篩選">
+        <button type="button" class="chip" aria-pressed="true" data-tag="">全部</button>
+        {groups.map((g) => (
+          <span class="chip-group">
+            {g.tags.length > 1 && <span class="gname">{g.name}</span>}
+            {g.tags.map((t) => (
+              <button type="button" class="chip" aria-pressed="false" data-tag={t}>{t}</button>
+            ))}
+          </span>
+        ))}
+      </div>
+      <p class="count" id="count" aria-live="polite">{people.length} 位</p>
+    </div>
+
+    <ul class="grid" id="grid">
+      {people.map((p) => {
+        const fs = shownFactions(p);
+        return (
+          <li
+            class="card"
+            data-tags={tagsOf(p).join('|')}
+            data-text={[p.name, p.alias, p.title, p.nameEn, ...p.factions].join(' ').toLowerCase()}
+          >
+            <a href={personUrl(p.id)}>
+              <span class="avatar" aria-hidden="true">{p.name.split('/')[0].slice(-1)}</span>
+              <span class="body">
+                <span class="nm">{p.name}{p.alias && <small> {p.alias}</small>}</span>
+                {p.title && <span class="ttl">{p.title}</span>}
+                {fs.length > 0 && <span class="fac">{fs.join('・')}</span>}
+                <span class="sum">{summary(p, 70)}</span>
+              </span>
+            </a>
+          </li>
         );
       })}
-    </div>
+    </ul>
+    <p class="empty" id="empty" hidden>沒有符合的人物。</p>
   </div>
 </Base>
+
+<script>
+  const q = document.getElementById('q') as HTMLInputElement;
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip')];
+  const cards = [...document.querySelectorAll<HTMLElement>('#grid .card')];
+  const count = document.getElementById('count')!;
+  const empty = document.getElementById('empty')!;
+  let tag = '';
+  const run = () => {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let n = 0;
+    for (const c of cards) {
+      const ok = (!tag || c.dataset.tags!.split('|').includes(tag)) && words.every((w) => c.dataset.text!.includes(w));
+      c.hidden = !ok;
+      if (ok) n++;
+    }
+    count.textContent = `${n} 位`;
+    empty.hidden = n > 0;
+  };
+  chips.forEach((b) =>
+    b.addEventListener('click', () => {
+      tag = b.dataset.tag ?? '';
+      chips.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      run();
+    }),
+  );
+  q.addEventListener('input', run);
+</script>
 
 <style>
   .page { padding-block: 40px 64px; display: flex; flex-direction: column; gap: 24px; }
   .head h1 { font-size: clamp(30px, 5vw, 40px); letter-spacing: 2px; }
   .head p { margin: 8px 0 0; color: var(--paper-2); }
-  .head a, .links a { color: var(--amber); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; align-items: start; }
-  .card { display: flex; flex-direction: column; gap: 12px; padding: 20px; background: var(--ink-3); border: 1px solid var(--line); border-radius: 10px; scroll-margin-top: 16px; }
-  .top { display: flex; align-items: center; gap: 14px; }
-  .avatar {
-    width: 56px; height: 56px; border-radius: 50%; background: var(--ink-4); border: 1px solid #4a3f33; flex: none;
-    display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 24px; color: var(--amber);
+
+  .bonded h2 { font-size: 18px; margin: 0 0 12px; color: var(--paper-2); font-family: var(--sans); font-weight: 500; }
+  .bond-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+  .bond {
+    display: flex; align-items: center; gap: 12px; padding: 12px 14px; height: 100%;
+    background: var(--ink-3); border: 1px solid var(--line); border-radius: 10px;
   }
-  h2 { font-size: 22px; }
-  .sub { margin: 0; font-size: 13px; color: var(--muted); }
-  .links { margin: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 15px; }
-  summary { cursor: pointer; color: var(--paper-2); min-height: 44px; display: flex; align-items: center; }
-  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-  li a { display: flex; gap: 10px; padding: 6px 10px; background: var(--ink-2); border-radius: 6px; }
-  .when { flex: none; width: 74px; font-size: 13px; color: var(--muted); }
+  .bond:hover, .card a:hover { border-color: #5a4a36; }
+  .bond-text { display: flex; flex-direction: column; min-width: 0; }
+
+  .avatar {
+    width: 48px; height: 48px; border-radius: 50%; background: var(--ink-4); border: 1px solid #4a3f33; flex: none;
+    display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 21px; color: var(--amber);
+  }
+  .nm { font-family: var(--serif); font-weight: 700; font-size: 18px; color: var(--paper); }
+  .nm small { font-family: var(--sans); font-weight: 400; font-size: 13px; color: var(--muted); }
+  .ttl { font-size: 13px; color: var(--amber); }
+  .fac { font-size: 13px; color: var(--muted); }
+
+  .filters { display: flex; flex-direction: column; gap: 12px; position: sticky; top: 0; z-index: 2; padding: 12px 0; background: var(--ink); }
+  #q {
+    width: 100%; max-width: 420px; min-height: 44px; padding: 0 14px; font: inherit; color: var(--paper);
+    background: var(--ink-2); border: 1px solid var(--line-2); border-radius: 8px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+  .chip-group { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .gname { font-size: 12px; color: var(--muted); margin-right: 2px; }
+  .chip {
+    font: inherit; font-size: 13px; min-height: 32px; padding: 0 12px; border-radius: 999px; cursor: pointer;
+    background: transparent; color: var(--paper-2); border: 1px solid var(--line-2);
+  }
+  .chip[aria-pressed='true'] { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+  .count { margin: 0; font-size: 13px; color: var(--muted); }
+
+  /* 卡片同高、內容由上往下排，不留大片空白 */
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .card[hidden] { display: none; }
+  .card a {
+    display: flex; gap: 14px; height: 100%; padding: 16px;
+    background: var(--ink-3); border: 1px solid var(--line); border-radius: 10px;
+  }
+  .body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .sum {
+    margin-top: 4px; font-size: 14px; line-height: 1.7; color: var(--paper-2);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .empty { color: var(--muted); }
+
+  @media (max-width: 720px) {
+    .filters { position: static; }
+    .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+    .chip-group { flex-wrap: nowrap; }
+    .chip { white-space: nowrap; }
+    .grid { grid-template-columns: 1fr; }
+  }
 </style>

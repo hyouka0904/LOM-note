@@ -25,10 +25,17 @@ export function parseFrontmatter(src) {
   const m = /^---\n([\s\S]*?)\n---\n?/.exec(src);
   if (!m) return { data: {}, body: src };
   const data = {};
-  for (const line of m[1].split('\n')) {
+  let list = null; // 「key:」後面接「    - 值」的清單
+  for (const line of m[1].replace(/\r/g, '').split('\n')) {
     const kv = /^(\w+):\s*(.*)$/.exec(line);
-    if (kv && kv[2] !== '') data[kv[1]] = kv[2].trim();
+    const item = /^\s+-\s+(.+)$/.exec(line);
+    if (kv) {
+      list = null;
+      if (kv[2] !== '') data[kv[1]] = kv[2].trim();
+      else data[kv[1]] = list = [];
+    } else if (item && list) list.push(item[1].trim());
   }
+  for (const k of Object.keys(data)) if (Array.isArray(data[k]) && !data[k].length) delete data[k];
   return { data, body: src.slice(m[0].length) };
 }
 
@@ -36,8 +43,10 @@ export function parseFrontmatter(src) {
  * wiki 內連結 → 本站或原 wiki 的網址。
  * resolveEvent(id) 回傳本站事件頁網址，找不到就連回原 wiki。
  */
-export function makeLinker({ wikiBase, resolveEvent }) {
+export function makeLinker({ wikiBase, resolveEvent, resolveTitle = () => null }) {
   return (href) => {
+    // [[標題]] 寫法：找得到頁面才給連結，否則只留文字
+    if (href.startsWith('wiki:')) return resolveTitle(href.slice(5));
     if (/^https?:\/\//.test(href)) return href;
     if (href.startsWith('#')) return href;
     const ev = /^\/event\/simple\/([^#?]+?)(?:\.md)?(#.*)?$/.exec(href);
@@ -50,7 +59,7 @@ export function makeLinker({ wikiBase, resolveEvent }) {
   };
 }
 
-const P = { link: '\u0001', eff: '\u0002', end: '\u0003' };
+const P = { link: '\u0001', eff: '\u0002', end: '\u0003', spo: '\u0004', spc: '\u0005' };
 
 /**
  * 原 wiki 的一段 HTML／Markdown 混合內容 → { html, lines }。
@@ -63,6 +72,16 @@ export function toRich(raw, link) {
   // 換行
   s = s.replace(/\s*<br\s*\/?>\s*/gi, '\n');
   s = s.replace(/<\/?(li|p|div|ul|ol)\b[^>]*>/gi, '\n');
+  // 原 wiki 的 [[標題]]、[[標題|顯示文字]]
+  s = s.replace(/\[\[([^\]|\n]+)(?:\|([^\]\n]+))?\]\]/g, (_, t, label) => {
+    const text = (label ?? t).trim();
+    const href = link(`wiki:${t.trim()}`);
+    if (!href) return text;
+    links.push({ text, href });
+    return `${P.link}${links.length - 1}${P.end}`;
+  });
+  // 劇透 ||文字||
+  s = s.replace(/\|\|([^|\n]+)\|\|/g, `${P.spo}$1${P.spc}`);
   // Markdown 連結（[文字](網址)）
   s = s.replace(/\[([^\]\n]*)\]\(([^)\s]+)\)/g, (_, t, h) => {
     links.push({ text: t, href: link(h) });
@@ -101,6 +120,7 @@ export function toRich(raw, link) {
     l
       .replace(new RegExp(`${P.link}(\\d+)${P.end}`, 'g'), (_, i) => links[i].text)
       .replace(new RegExp(`${P.eff}\\d+${P.end}`, 'g'), '')
+      .replace(new RegExp(`[${P.spo}${P.spc}]`, 'g'), '')
       .trim();
   const lineEffects = (l) => [...l.matchAll(new RegExp(`${P.eff}(\\d+)${P.end}`, 'g'))].map((m) => effs[m[1]]);
 
@@ -112,7 +132,9 @@ export function toRich(raw, link) {
           const ext = /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : '';
           return `<a href="${escapeHtml(href)}"${ext}>${escapeHtml(text)}</a>`;
         })
-        .replace(new RegExp(`${P.eff}(\\d+)${P.end}`, 'g'), (_, i) => `<span class="eff">${escapeHtml(effs[i])}</span>`),
+        .replace(new RegExp(`${P.eff}(\\d+)${P.end}`, 'g'), (_, i) => `<span class="eff">${escapeHtml(effs[i])}</span>`)
+        .replace(new RegExp(P.spo, 'g'), '<span class="spo" data-spoiler>')
+        .replace(new RegExp(P.spc, 'g'), '</span>'),
     )
     .join('<br>');
 

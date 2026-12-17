@@ -4,6 +4,7 @@
 // 讀原 wiki（Mr-Smilin/LoM-wiki）的 docs/event/simple/*.md，輸出：
 //   src/data/events/<id>.json   每個事件的完整資料（原文 HTML、流程圖）
 //   src/data/events.json        事件索引（標題、時間、所屬路線段落）
+//   src/data/characters.json    人物（docs/people/characters/*.md）
 //   src/data/source.json        來源 commit 與匯入時間
 //   tools/import-report.md      流程圖解析不到的事件（人工處理用）
 //
@@ -20,6 +21,7 @@ import {
 import { assignSegments, routeColumns } from './lib/routes.mjs';
 import { parsePursuit } from './lib/pursuit.mjs';
 import { buildScriptGraph, hasScriptStyle } from './lib/script.mjs';
+import { parsePerson, parsePeopleIndex } from './lib/people.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = '/LOM-note/';
@@ -35,9 +37,37 @@ const simpleDir = join(wikiDir, 'docs/event/simple');
 const files = readdirSync(simpleDir).filter((f) => f.endsWith('.md') && !/old\.md$/.test(f)).sort();
 const metas = files.map(parseFilename).filter(Boolean);
 const ids = new Set(metas.map((m) => m.id));
+// [[標題]] 的對照：人物頁連到本站，其他頁連到原 wiki
+const charDir = join(wikiDir, 'docs/people/characters');
+const personFiles = readdirSync(charDir)
+  .filter((f) => f.endsWith('.md') && f !== 'index.md')
+  .map((f) => ({ id: f.replace(/\.md$/, ''), src: readFileSync(join(charDir, f), 'utf8') }))
+  .filter((f) => (parseFrontmatter(f.src).data.tags ?? []).includes('人物'));
+const personByName = new Map();
+for (const f of personFiles) {
+  const title = String(parseFrontmatter(f.src).data.title ?? '').trim();
+  for (const n of [title, ...title.split('/')]) if (n && !personByName.has(n)) personByName.set(n, f.id);
+}
+const wikiTitles = new Map();
+const walk = (dir, rel) => {
+  for (const ent of readdirSync(dir, { withFileTypes: true })) {
+    if (ent.isDirectory()) { if (!/^(en|ja|public|develop)$/.test(ent.name)) walk(join(dir, ent.name), `${rel}/${ent.name}`); continue; }
+    if (!ent.name.endsWith('.md')) continue;
+    const t = String(parseFrontmatter(readFileSync(join(dir, ent.name), 'utf8')).data.title ?? '').trim();
+    const path = `${rel}/${ent.name.replace(/\.md$/, '').replace(/^index$/, '')}`;
+    if (t && !wikiTitles.has(t)) wikiTitles.set(t, path);
+  }
+};
+walk(join(wikiDir, 'docs'), '');
 const link = makeLinker({
   wikiBase: WIKI_BASE,
   resolveEvent: (id) => (ids.has(id) ? `${BASE}events/${encodeURIComponent(id)}/` : null),
+  resolveTitle: (t) => {
+    if (personByName.has(t)) return `${BASE}characters/${personByName.get(t)}/`;
+    if (ids.has(t)) return `${BASE}events/${encodeURIComponent(t)}/`;
+    const p = wikiTitles.get(t);
+    return p ? WIKI_BASE + p : null;
+  },
 });
 
 const COLS = {
@@ -179,7 +209,6 @@ writeFileSync(join(ROOT, 'src/data/events.json'), JSON.stringify(index, null, 1)
 
 // ---------- 結緣攻略 → 好感觸發表 ----------
 const pursuitDir = join(wikiDir, 'docs/event/pursuit');
-const charDir = join(wikiDir, 'docs/people/characters');
 const names = readdirSync(charDir)
   .filter((f) => f.endsWith('.md'))
   .map((f) => parseFrontmatter(readFileSync(join(charDir, f), 'utf8')).data.title)
@@ -189,6 +218,26 @@ const pursuits = readdirSync(pursuitDir)
   .sort((a, b) => parseInt(a.slice(4)) - parseInt(b.slice(4)))
   .map((f) => parsePursuit(readFileSync(join(pursuitDir, f), 'utf8'), link, f.replace(/\.md$/, ''), names));
 writeFileSync(join(ROOT, 'src/data/affinity.json'), JSON.stringify(pursuits, null, 1) + '\n');
+// ---------- 人物 ----------
+const peopleIndex = parsePeopleIndex(readFileSync(join(charDir, 'index.md'), 'utf8'));
+const eventText = new Map(
+  index.map((e) => [e.id, readFileSync(join(outDir, `${e.id}.json`), 'utf8').replace(/<[^>]+>/g, '')]),
+);
+const pursuitByName = new Map(pursuits.map((p) => [p.name, p.id]));
+const order = new Map(peopleIndex.rows.map((r, i) => [r.name, i]));
+const people = personFiles
+  .map((f) => {
+    const p = parsePerson(f.src, link, f.id);
+    const row = peopleIndex.rows.find((r) => r.name === p.name || p.name.split('/').includes(r.name));
+    const factions = row ? row.factions : p.tags.filter((t) => t !== '可攻略女角');
+    // 提到這個人的事件：名字至少兩個字，主角不列（幾乎每個事件都有）
+    const keys = p.name.split('/').filter((n) => n.length >= 2);
+    const mentions = p.id === 'player' ? [] : index.filter((e) => keys.some((k) => e.title.includes(k) || eventText.get(e.id).includes(k))).map((e) => e.id);
+    return { ...p, alias: row?.alias ?? '', factions, pursuit: pursuitByName.get(p.name) ?? null, events: mentions };
+  })
+  .sort((a, b) => (order.get(a.name) ?? 1e4) - (order.get(b.name) ?? 1e4) || a.id.localeCompare(b.id));
+writeFileSync(join(ROOT, 'src/data/characters.json'), JSON.stringify({ groups: peopleIndex.groups, people }, null, 1) + '\n');
+
 const noWindow = pursuits.flatMap((p) => p.steps.filter((s) => !s.windows.length).map((s) => `${p.name} 第 ${s.order} 步：${s.timeText}`));
 
 let commit = null;
@@ -225,6 +274,7 @@ ${list(noWindow)}
 `,
 );
 
+console.log(`人物 ${people.length} 位`);
 console.log(`結緣攻略 ${pursuits.length} 位，${pursuits.reduce((n, p) => n + p.steps.length, 0)} 個步驟`);
 console.log(`事件 ${index.length} 個，有流程圖 ${index.filter((e) => e.hasGraph).length} 個`);
 console.log(`無表格 ${report.noTable.length}、無流程圖 ${report.noGraph.length}、未歸路線 ${report.unrouted.length}；階段 ${report.rows} 列，沒有流程圖 ${report.rowsNoGraph.length} 列`);

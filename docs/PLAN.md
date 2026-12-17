@@ -72,7 +72,7 @@ lom-note/
 │   └── data/                      JSON 資料（routes.json 手寫，其餘由 tools/ 產生，都進版控）
 ├── tools/
 │   ├── import-wiki.mjs            讀原 wiki → src/data/
-│   ├── lib/                       wiki.mjs（表格、原文、「A → B」流程圖解析）、script.mjs（條列式流程圖解析）、routes.mjs（路線歸屬）、pursuit.mjs（結緣攻略）
+│   ├── lib/                       wiki.mjs（表格、原文、「A → B」流程圖解析）、script.mjs（條列式流程圖解析）、people.mjs（人物頁）、routes.mjs（路線歸屬）、pursuit.mjs（結緣攻略）
 │   ├── test/                      node:test 單元測試
 │   └── import-report.md           解析不到的項目，人工處理用
 └── .github/workflows/deploy.yml   推到 main 時建置並部署

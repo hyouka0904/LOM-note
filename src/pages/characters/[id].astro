@@ -1,0 +1,172 @@
+---
+import Base from '../../layouts/Base.astro';
+import { people, personUrl, shownFactions, summary, type Person } from '../../lib/characters';
+import { eventById, eventUrl, byTime, shortTime } from '../../lib/data';
+import { formatTime } from '../../lib/time';
+import { url } from '../../lib/url';
+
+export function getStaticPaths() {
+  return people.map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+
+const { p } = Astro.props as { p: Person };
+const evs = p.events.map((id) => eventById.get(id)).filter((e) => e !== undefined).sort(byTime);
+const factions = shownFactions(p);
+// 目錄只列第二層標題
+const toc = p.sections.map((s, i) => ({
+  ...s,
+  anchor: `s${i}`,
+  plain: s.title.replace(/<span class="spo"[^>]*>[\s\S]*?<\/span>/g, '（劇透）').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&'),
+}));
+const hasAside = p.info.length > 0 || p.groups.length > 0;
+---
+<Base title={p.name} description={summary(p, 110) || `${p.name}的人物資料`}>
+  <div class="wrap page" data-pagefind-body>
+    <nav class="crumb" aria-label="麵包屑"><a href={url('characters/')}>人物</a> / <span>{p.name}</span></nav>
+
+    <header class="head">
+      <span class="avatar" aria-hidden="true">{p.name.split('/')[0].slice(-1)}</span>
+      <div class="head-text">
+        <h1>{p.name}</h1>
+        <p class="meta">
+          {p.title && <span class="ttl">{p.title}</span>}
+          {p.nameEn && <span class="en">{p.nameEn}</span>}
+          {p.alias && <span>{p.alias}</span>}
+        </p>
+        {factions.length > 0 && (
+          <p class="facs">{factions.map((f) => <span class="fac">{f}</span>)}</p>
+        )}
+        <p class="links">
+          {p.pursuit && <a href={url(`affinity/#${p.name}`)}>好感觸發表 →</a>}
+          {evs.length > 0 && <a href="#events">相關事件（{evs.length}）</a>}
+          <a href={`https://smilin.net/LoM-wiki/people/characters/${p.id}`} target="_blank" rel="noopener">原 wiki 人物頁</a>
+        </p>
+      </div>
+    </header>
+
+    <div class:list={['layout', { single: !hasAside }]}>
+      {hasAside && (
+        <aside class="side">
+          {p.info.length > 0 && (
+            <section class="box">
+              <h2>角色資料</h2>
+              <dl>
+                {p.info.map((r) => (
+                  <div class="row"><dt>{r.k}</dt><dd set:html={r.v} /></div>
+                ))}
+              </dl>
+            </section>
+          )}
+          {p.groups.map((g) => (
+            <section class="box">
+              <h2>{g.k || '關係'}</h2>
+              <ul class="rel">{g.items.map((i) => <li set:html={i} />)}</ul>
+            </section>
+          ))}
+        </aside>
+      )}
+
+      <article class="main">
+        {p.intro && <div class="intro rich" set:html={p.intro} />}
+
+        {toc.filter((s) => s.level === 2).length > 3 && (
+          <nav class="toc" aria-label="本頁段落">
+            {toc.filter((s) => s.level === 2).map((s) => <a href={`#${s.anchor}`}>{s.plain}</a>)}
+          </nav>
+        )}
+
+        {toc.map((s) =>
+          s.level === 2 ? (
+            <section class="sec" id={s.anchor}>
+              <h2 set:html={s.title} />
+              {s.html && <div class="rich" set:html={s.html} />}
+            </section>
+          ) : (
+            <section class="sub" id={s.anchor}>
+              <h3 set:html={s.title} />
+              {s.html && <div class="rich" set:html={s.html} />}
+            </section>
+          ),
+        )}
+
+        {evs.length > 0 && (
+          <section class="sec" id="events">
+            <h2>相關事件</h2>
+            <p class="hint">事件標題或內容提到{p.name.split('/').join('、')}的事件，依遊戲時間排列；進度之後的會被劇透保護遮住。</p>
+            <ul class="evs">
+              {evs.map((e) => (
+                <li data-spoiler-time={e.time ? formatTime(e.time) : undefined}>
+                  <a href={eventUrl(e.id)}><span class="when">{e.time ? shortTime(e.time) : '不限'}</span><span>{e.title}</span></a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <p class="src">
+          內容轉換自 <a href={`https://smilin.net/LoM-wiki/people/characters/${p.id}`} target="_blank" rel="noopener">活俠傳 Wiki「{p.name}」</a>（CC BY-NC-SA 4.0）。立繪與畫廊沒有收錄。
+        </p>
+      </article>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page { padding-block: 28px 64px; display: flex; flex-direction: column; gap: 20px; }
+  .crumb { font-size: 14px; color: var(--muted); }
+  .crumb a, .links a, .src a, .rich :global(a), .rel :global(a), dd :global(a) { color: var(--amber); }
+
+  .head { display: flex; gap: 20px; align-items: flex-start; }
+  .avatar {
+    width: 84px; height: 84px; border-radius: 50%; background: var(--ink-4); border: 1px solid #4a3f33; flex: none;
+    display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 36px; color: var(--amber);
+  }
+  .head-text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  h1 { font-size: clamp(28px, 5vw, 40px); letter-spacing: 2px; overflow-wrap: anywhere; }
+  .meta { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--paper-2); }
+  .ttl { color: var(--amber); }
+  .en { color: var(--muted); font-style: italic; }
+  .facs { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .fac { font-size: 13px; padding: 2px 10px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--paper-2); }
+  .links { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+
+  .layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; align-items: start; }
+  .layout.single { grid-template-columns: minmax(0, 1fr); }
+  .side { display: flex; flex-direction: column; gap: 12px; position: sticky; top: 16px; }
+  .box { padding: 16px 18px; background: var(--ink-3); border: 1px solid var(--line); border-radius: 10px; }
+  .box h2, .sec h2 { font-family: var(--sans); font-size: 15px; color: var(--muted); font-weight: 500; margin: 0 0 8px; }
+  dl { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+  .row { display: grid; grid-template-columns: 4em 1fr; gap: 10px; }
+  dt { color: var(--muted); font-size: 14px; line-height: 1.8; }
+  dd { margin: 0; line-height: 1.8; overflow-wrap: anywhere; }
+  .rel { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; line-height: 1.7; }
+
+  .main { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  .intro { font-size: 17px; padding: 18px 20px; background: var(--ink-3); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 10px; }
+  .rich { line-height: 1.9; overflow-wrap: anywhere; }
+  .toc { display: flex; flex-wrap: wrap; gap: 6px; }
+  .toc a { font-size: 13px; padding: 4px 12px; border-radius: 999px; background: var(--ink-3); border: 1px solid var(--line); color: var(--paper-2); }
+  .sec { padding-top: 6px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+  .sec h2 { font-family: var(--serif); font-size: 21px; color: var(--paper); font-weight: 700; margin: 10px 0 8px; }
+  .sub { padding-left: 14px; border-left: 2px solid var(--line-2); scroll-margin-top: 16px; }
+  .sub h3 { font-size: 16px; color: var(--gold); margin: 0 0 4px; font-family: var(--sans); font-weight: 500; }
+  .hint { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+  .evs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px; }
+  .evs a { display: flex; gap: 10px; padding: 8px 12px; height: 100%; background: var(--ink-3); border: 1px solid var(--line); border-radius: 8px; }
+  .when { flex: none; width: 70px; font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .src { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .side { position: static; gap: 8px; }
+    /* 手機：資料兩欄、關係排成一行行的標籤，不要把簡介推到下一屏 */
+    .box { padding: 12px 14px; }
+    dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 14px; }
+    .row { grid-template-columns: auto 1fr; }
+    .rel { flex-direction: row; flex-wrap: wrap; gap: 4px 14px; font-size: 15px; }
+  }
+  @media (max-width: 560px) {
+    .head { gap: 14px; }
+    .avatar { width: 60px; height: 60px; font-size: 26px; }
+  }
+</style>

@@ -54,3 +54,11 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.3; margin: 0; }
   border: 1px dashed var(--line-2);
   border-radius: inherit;
 }
+
+/* 行內劇透（原 wiki 的 ||文字||） */
+.spo[data-spoiler-hidden] {
+  color: transparent; background: var(--ink-4); border-radius: 4px; padding: 0 4px;
+  box-decoration-break: clone; -webkit-box-decoration-break: clone;
+}
+.spo[data-spoiler-hidden] * { color: transparent !important; filter: none; }
+.spo[data-spoiler-hidden]::after { content: none; }
