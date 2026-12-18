@@ -1,0 +1,280 @@
+---
+// 秘笈列表：搜尋、依種類／素質／天賦篩選、依武學點與價格排序、可顯示獲得方式。
+// 對應原 wiki 的 <BookList> 元件；資料在匯入時從各書頁開頭的 book: 收集。
+import type { BookList } from '../lib/wiki';
+
+interface Props { data: BookList }
+const { data } = Astro.props;
+const signed = (v: number | string) => (typeof v === 'number' ? (v > 0 ? `+${v}` : `${v}`) : ` ${v}`);
+const norm = (s: string) => s.toLowerCase();
+---
+<section class="bk" data-booklist>
+  <div class="bk-search">
+    <input type="search" class="bk-input" placeholder="搜尋書名、素質、天賦、條件" aria-label="搜尋秘笈" autocomplete="off" data-q />
+    <button type="button" class="bk-btn" aria-expanded="false" data-more>篩選<span class="bk-badge" hidden data-badge></span> ▾</button>
+    <button type="button" class="bk-btn" aria-pressed="false" data-src-toggle>獲得方式</button>
+  </div>
+
+  <div class="bk-group">
+    <span class="bk-gname">種類</span>
+    <div class="bk-tags">
+      <button type="button" class="bk-chip" aria-pressed="true" data-kind="">全部</button>
+      {data.kinds.map((k) => <button type="button" class="bk-chip" aria-pressed="false" data-kind={k}>{k}</button>)}
+    </div>
+  </div>
+  <div class="bk-more" hidden data-more-panel>
+    <div class="bk-group">
+      <span class="bk-gname">素質</span>
+      <div class="bk-tags">
+        {data.stats.map((s) => <button type="button" class="bk-chip" aria-pressed="false" data-stat={s}>{s}</button>)}
+      </div>
+    </div>
+    {data.talents.length > 0 && (
+      <div class="bk-group">
+        <span class="bk-gname">天賦</span>
+        <div class="bk-tags">
+          {data.talents.map((s) => <button type="button" class="bk-chip" aria-pressed="false" data-talent={s}>{s}</button>)}
+        </div>
+      </div>
+    )}
+  </div>
+
+  <div class="bk-bar">
+    <span class="bk-count" aria-live="polite" data-count>共 {data.rows.length} 本</span>
+    <button type="button" class="bk-clear" hidden data-clear>清除篩選</button>
+    <span class="bk-auto" hidden data-auto>搜尋的字出現在獲得方式，已顯示這欄</span>
+  </div>
+
+  <div class="bk-wrap">
+    <table class="bk-table">
+      <thead>
+        <tr>
+          <th class="bk-name">秘笈</th>
+          <th class="bk-srccol" hidden>獲得方式</th>
+          <th>種類</th>
+          <th>練滿素質</th>
+          <th>天賦</th>
+          <th>修練條件</th>
+          <th class="bk-num"><button type="button" class="bk-sort" data-sort="points">武學點<span aria-hidden="true" data-arrow></span></button></th>
+          <th class="bk-num"><button type="button" class="bk-sort" data-sort="price">價格<span aria-hidden="true" data-arrow></span></button></th>
+        </tr>
+      </thead>
+      <tbody>
+        {data.rows.map((r, i) => (
+          <tr
+            data-i={i}
+            data-kind={r.kind}
+            data-stats={r.bonus.map(([k]) => k).join('|')}
+            data-talents={r.talents.join('|')}
+            data-points={r.points ?? ''}
+            data-price={r.price ?? ''}
+            data-text={norm([r.title, r.kind, ...r.bonus.map(([k, v]) => k + signed(v)), ...r.talents, r.requires].join(' '))}
+          >
+            <td class="bk-name">{r.href ? <a href={r.href}>{r.title}</a> : r.title}</td>
+            <td class="bk-srccol" hidden><div class="bk-src" set:html={r.source} /></td>
+            <td>{r.kind}</td>
+            <td>
+              <div class="bk-stack">
+                {r.bonus.map(([k, v]) => <span class:list={['bk-tag', { neg: typeof v === 'number' && v < 0 }]} data-tag-stat={k}>{k}{signed(v)}</span>)}
+              </div>
+            </td>
+            <td>
+              <div class="bk-stack">
+                {r.talents.map((t) => <span class="bk-tag talent" data-tag-talent={t}>{t}</span>)}
+              </div>
+            </td>
+            <td class="bk-req">{r.requires}</td>
+            <td class="bk-num">{r.points ?? '—'}</td>
+            <td class="bk-num">{r.price ?? '—'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="bk-empty" hidden data-empty>找不到符合的秘笈。</p>
+</section>
+
+<script>
+  const KEY = 'lom-note:booklist-source';
+  for (const root of document.querySelectorAll<HTMLElement>('[data-booklist]')) {
+    const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const $$ = <T extends Element>(s: string) => [...root.querySelectorAll<T>(s)];
+    const q = $<HTMLInputElement>('[data-q]');
+    const tbody = $<HTMLTableSectionElement>('tbody');
+    const rows = $$<HTMLTableRowElement>('tbody tr');
+    const srcText = new Map(rows.map((r) => [r, (r.querySelector('.bk-src')?.textContent ?? '').toLowerCase()]));
+    let kind = '';
+    let stat = '';
+    let talent = '';
+    let sortKey = '';
+    let sortDir = 0; // 1 由小到大、-1 由大到小
+    let showSrc = localStorage.getItem(KEY) === '1';
+
+    const press = (sel: string, val: string, attr: string) =>
+      $$<HTMLButtonElement>(sel).forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute(attr) === val)));
+
+    function render() {
+      const words = q.value.trim().toLowerCase()
+        .replace(/>=/g, '≧').replace(/<=/g, '≦').replace(/==/g, '＝').replace(/>/g, '＞').replace(/</g, '＜')
+        .split(/\s+/).filter(Boolean);
+      let n = 0;
+      let viaSource = false;
+      for (const r of rows) {
+        const text = r.dataset.text!;
+        const src = srcText.get(r)!;
+        const okWords = words.every((w) => {
+          if (text.includes(w)) return true;
+          if (src.includes(w)) { viaSource = true; return true; }
+          return false;
+        });
+        const ok = okWords
+          && (!kind || r.dataset.kind === kind)
+          && (!stat || r.dataset.stats!.split('|').includes(stat))
+          && (!talent || r.dataset.talents!.split('|').some((t) => t.startsWith(talent)));
+        r.hidden = !ok;
+        if (ok) n++;
+        r.querySelectorAll<HTMLElement>('[data-tag-stat]').forEach((t) => t.classList.toggle('on', t.dataset.tagStat === stat));
+        r.querySelectorAll<HTMLElement>('[data-tag-talent]').forEach((t) => t.classList.toggle('on', !!talent && t.dataset.tagTalent!.startsWith(talent)));
+      }
+      const filtered = words.length > 0 || !!kind || !!stat || !!talent;
+      $('[data-count]').textContent = filtered ? `找到 ${n} 本` : `共 ${rows.length} 本`;
+      $<HTMLElement>('[data-clear]').hidden = !filtered;
+      $<HTMLElement>('[data-empty]').hidden = n > 0;
+      $<HTMLElement>('.bk-wrap').hidden = n === 0;
+      const picked = (stat ? 1 : 0) + (talent ? 1 : 0);
+      const badge = $<HTMLElement>('[data-badge]');
+      badge.hidden = !picked;
+      badge.textContent = String(picked);
+      const auto = viaSource && !showSrc;
+      $<HTMLElement>('[data-auto]').hidden = !auto;
+      $$<HTMLElement>('.bk-srccol').forEach((c) => (c.hidden = !(showSrc || auto)));
+      $('[data-src-toggle]').setAttribute('aria-pressed', String(showSrc));
+
+      const order = [...rows];
+      if (sortKey && sortDir) {
+        order.sort((a, b) => {
+          const va = a.dataset[sortKey] === '' ? null : Number(a.dataset[sortKey]);
+          const vb = b.dataset[sortKey] === '' ? null : Number(b.dataset[sortKey]);
+          if (va === null) return vb === null ? 0 : 1; // 沒有數字的排最後
+          if (vb === null) return -1;
+          return (va - vb) * sortDir || Number(a.dataset.i) - Number(b.dataset.i);
+        });
+      } else {
+        order.sort((a, b) => Number(a.dataset.i) - Number(b.dataset.i));
+      }
+      tbody.append(...order);
+      $$<HTMLButtonElement>('[data-sort]').forEach((b) => {
+        const on = b.dataset.sort === sortKey && sortDir !== 0;
+        b.querySelector('[data-arrow]')!.textContent = on ? (sortDir > 0 ? ' ▲' : ' ▼') : ' ⇅';
+        b.closest('th')!.setAttribute('aria-sort', on ? (sortDir > 0 ? 'ascending' : 'descending') : 'none');
+      });
+    }
+
+    q.addEventListener('input', render);
+    $$<HTMLButtonElement>('[data-kind]').forEach((b) => b.addEventListener('click', () => {
+      kind = b.dataset.kind!;
+      press('button[data-kind]', kind, 'data-kind');
+      render();
+    }));
+    $$<HTMLButtonElement>('[data-stat]').forEach((b) => b.addEventListener('click', () => {
+      stat = stat === b.dataset.stat ? '' : b.dataset.stat!;
+      press('[data-stat]', stat, 'data-stat');
+      render();
+    }));
+    $$<HTMLButtonElement>('[data-talent]').forEach((b) => b.addEventListener('click', () => {
+      talent = talent === b.dataset.talent ? '' : b.dataset.talent!;
+      press('[data-talent]', talent, 'data-talent');
+      render();
+    }));
+    $('[data-more]').addEventListener('click', (e) => {
+      const panel = $<HTMLElement>('[data-more-panel]');
+      panel.hidden = !panel.hidden;
+      (e.currentTarget as HTMLElement).setAttribute('aria-expanded', String(!panel.hidden));
+    });
+    $('[data-src-toggle]').addEventListener('click', () => {
+      showSrc = !showSrc;
+      localStorage.setItem(KEY, showSrc ? '1' : '0');
+      render();
+    });
+    $('[data-clear]').addEventListener('click', () => {
+      q.value = '';
+      kind = stat = talent = '';
+      press('button[data-kind]', '', 'data-kind');
+      press('[data-stat]', '', 'data-stat');
+      press('[data-talent]', '', 'data-talent');
+      render();
+    });
+    // 排序：由大到小 → 由小到大 → 原本順序
+    $$<HTMLButtonElement>('[data-sort]').forEach((b) => b.addEventListener('click', () => {
+      if (sortKey !== b.dataset.sort) { sortKey = b.dataset.sort!; sortDir = -1; }
+      else sortDir = sortDir === -1 ? 1 : 0;
+      render();
+    }));
+    render();
+  }
+</script>
+
+<style>
+  .bk { display: flex; flex-direction: column; gap: 10px; margin: 4px 0 20px; }
+  .bk-search { display: flex; gap: 8px; flex-wrap: wrap; }
+  .bk-input {
+    flex: 1 1 220px; min-height: 42px; padding: 0 12px; font: inherit; font-size: 15px; color: var(--paper);
+    background: var(--ink-2); border: 1px solid var(--line-2); border-radius: 8px;
+  }
+  .bk-btn, .bk-chip, .bk-clear, .bk-sort { font: inherit; cursor: pointer; }
+  .bk-btn {
+    min-height: 42px; padding: 0 14px; font-size: 14px; color: var(--paper-2);
+    background: var(--ink-3); border: 1px solid var(--line-2); border-radius: 8px;
+  }
+  .bk-btn[aria-pressed='true'], .bk-btn[aria-expanded='true'] { color: var(--amber); border-color: var(--amber); }
+  .bk-badge {
+    display: inline-block; margin-left: 6px; min-width: 18px; padding: 0 5px; border-radius: 9px;
+    background: var(--amber); color: var(--ink); font-size: 12px; line-height: 18px; text-align: center;
+  }
+  .bk-badge[hidden] { display: none; }
+  .bk-group { display: flex; gap: 10px; align-items: baseline; }
+  .bk-gname { flex: none; font-size: 13px; color: var(--muted); width: 2.5em; }
+  .bk-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .bk-chip {
+    min-height: 34px; padding: 0 12px; font-size: 14px; color: var(--paper-2);
+    background: var(--ink-2); border: 1px solid var(--line-2); border-radius: 999px;
+  }
+  .bk-chip[aria-pressed='true'] { color: var(--ink); background: var(--amber); border-color: var(--amber); }
+  .bk-more { display: flex; flex-direction: column; gap: 10px; padding: 10px 12px; background: var(--ink-2); border: 1px solid var(--line); border-radius: 10px; }
+  .bk-more[hidden] { display: none; }
+  .bk-bar { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); min-height: 28px; flex-wrap: wrap; }
+  .bk-clear { padding: 4px 10px; font-size: 13px; color: var(--amber); background: none; border: 1px solid var(--line-2); border-radius: 6px; }
+  .bk-auto { color: var(--amber); }
+
+  .bk-wrap { overflow: auto; max-height: 80vh; border: 1px solid var(--line); border-radius: 10px; }
+  .bk-wrap[hidden] { display: none; }
+  .bk-table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 14px; }
+  .bk-table th, .bk-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+  .bk-table td + td, .bk-table th + th { border-left: 1px solid var(--line); }
+  .bk-table thead th { position: sticky; top: 0; z-index: 2; background: var(--ink-3); color: var(--paper-2); font-weight: 500; white-space: nowrap; }
+  .bk-table .bk-name { position: sticky; left: 0; z-index: 1; background: var(--ink); white-space: nowrap; }
+  .bk-table thead .bk-name { z-index: 3; background: var(--ink-3); }
+  .bk-table .bk-name a { color: var(--amber); }
+  .bk-table [hidden] { display: none; }
+  .bk-num { text-align: right !important; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .bk-sort { padding: 0; color: inherit; background: none; border: 0; white-space: nowrap; }
+  .bk-stack { display: flex; flex-wrap: wrap; gap: 4px; min-width: 9em; }
+  .bk-tag { padding: 1px 7px; font-size: 13px; border-radius: 4px; background: var(--ink-4); color: var(--paper-2); white-space: nowrap; }
+  .bk-tag.neg { color: #ffb4a3; }
+  .bk-tag.talent { color: var(--blue); }
+  .bk-tag.on { background: var(--amber); color: var(--ink); }
+  .bk-req { min-width: 10em; color: var(--paper-2); }
+  .bk-srccol { min-width: 18em; max-width: 28em; }
+  .bk-src :global(ul) { margin: 0; padding-left: 1.1em; }
+  .bk-src :global(a) { color: var(--amber); }
+  .bk-src :global(p) { margin: 0 0 4px; }
+  .bk-empty { color: var(--muted); }
+
+  @media (max-width: 640px) {
+    .bk-input { flex-basis: 100%; }
+    .bk-btn { flex: 1; }
+    .bk-group { flex-direction: column; gap: 6px; }
+    .bk-table { font-size: 13px; }
+    .bk-table .bk-name { white-space: normal; min-width: 6em; }
+  }
+</style>

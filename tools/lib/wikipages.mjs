@@ -100,18 +100,48 @@ export function bookMeta(src) {
   }
 }
 
-function bookListHtml(docs) {
+/** 原 wiki <BookList :kinds="[...]" ...> 的按鈕設定（單引號陣列）。 */
+function bookListProps(tag) {
+  const arr = (name) => {
+    const m = new RegExp(`:${name}="(\\[[^"]*\\])"`).exec(tag);
+    if (!m) return [];
+    try { return JSON.parse(m[1].replace(/'/g, '"')); } catch { return []; }
+  };
+  return { kinds: arr('kinds'), stats: arr('stats'), talents: arr('talents') };
+}
+
+/** 書頁的「## 獲得方式」那節（到下一個 ## 為止）。 */
+function bookSourceMd(src) {
+  const m = /^## 獲得方式[^\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(src.replace(/\r/g, ''));
+  return m ? m[1].trim() : '';
+}
+
+/** 秘笈列表的資料：給本站的 BookList 元件做篩選與排序。 */
+function bookListData(docs, tag, link) {
   const dir = join(docs, 'system/books');
   const rows = readdirSync(dir)
     .filter((f) => /^book_\d+\.md$/.test(f))
-    .map((f) => ({ id: f.replace(/\.md$/, ''), meta: bookMeta(readFileSync(join(dir, f), 'utf8')) }))
-    .filter((r) => r.meta)
-    .sort((a, b) => a.id.localeCompare(b.id));
-  const td = (s) => `<td>${s ?? ''}</td>`;
-  return `<table>
-<tr><th>秘笈</th><th>種類</th><th>武學點</th><th>價格</th><th>練滿素質</th><th>天賦</th><th>修練條件</th></tr>
-${rows.map(({ id, meta: b }) => `<tr>${td(`<a href="/system/books/${id}">${b.title}</a>`)}${td(b.kind)}${td(b.points)}${td(b.price ?? '—')}${td(fmtBonus(b.bonus))}${td((b.talents ?? []).join('、'))}${td(fmtReq(b.requires))}</tr>`).join('\n')}
-</table>`;
+    .sort()
+    .flatMap((f) => {
+      const id = f.replace(/\.md$/, '');
+      const src = readFileSync(join(dir, f), 'utf8');
+      const b = bookMeta(src);
+      if (!b) return [];
+      const srcMd = bookSourceMd(src);
+      return [{
+        id,
+        title: String(b.title ?? id),
+        href: link(`/system/books/${id}`) ?? null,
+        kind: String(b.kind ?? ''),
+        points: typeof b.points === 'number' ? b.points : null,
+        price: typeof b.price === 'number' ? b.price : null,
+        bonus: Object.entries(b.bonus ?? {}).map(([k, v]) => [k, v]),
+        talents: (b.talents ?? []).map(String),
+        requires: fmtReq(b.requires).replace(/>=/g, '≧').replace(/<=/g, '≦').replace(/==/g, '＝').replace(/>/g, '＞').replace(/</g, '＜'),
+        source: srcMd ? renderWiki(srcMd, link).html : '',
+      }];
+    });
+  return { ...bookListProps(tag), rows };
 }
 
 function bookRequiresMd(src) {
@@ -201,7 +231,12 @@ export async function importPage(docs, path, link) {
   let meta = {};
   try { meta = fm ? YAML.parse(fm[1]) ?? {} : {}; } catch { meta = {}; }
   src = resolveIncludes(src, file, docs);
-  if (/<BookList\b/.test(src)) src = src.replace(/<BookList\b[\s\S]*?<\/BookList>/, `\n${bookListHtml(docs)}\n`);
+  let books = null;
+  const bl = /<BookList\b[\s\S]*?<\/BookList>/.exec(src);
+  if (bl) {
+    books = bookListData(docs, bl[0], link);
+    src = src.replace(bl[0], '\n\nBOOKLIST_SLOT\n\n');
+  }
   if (/<BookRequires\b/.test(src)) src = src.replace(/<BookRequires\b[^>]*?(\/>|><\/BookRequires>)/, `\n${bookRequiresMd(src)}\n`);
   // 原 wiki 的開發樹是互動元件，本站改成表格，拿掉操作說明
   if (/<ForgeRoot\b/.test(src)) src = src.replace(/^-\s*(點開發樹上的項目|卡片與連線顏色).*$/gm, '');
@@ -214,5 +249,6 @@ export async function importPage(docs, path, link) {
     description: String(meta.description ?? '').trim() || text.slice(0, 100),
     html,
     headings,
+    ...(books ? { books } : {}),
   };
 }

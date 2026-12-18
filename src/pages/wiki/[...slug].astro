@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { pageByPath, entryOf, childrenOf, entryUrl, wikiUrl, type WikiPage } from '../../lib/wiki';
 import { url } from '../../lib/url';
+import BookList from '../../components/BookList.astro';
 
 export function getStaticPaths() {
   return [...pageByPath.values()].map((p) => ({ params: { slug: p.path }, props: { page: p } }));
@@ -14,6 +15,8 @@ const kids = owner && isEntry ? childrenOf(owner.entry) : [];
 const siblings = owner && !isEntry ? childrenOf(owner.entry) : [];
 const toc = page.headings.filter((h) => h.level <= 3);
 const source = `https://smilin.net/LoM-wiki/${page.path}`;
+// 秘笈列表：BookList 元件放在原文中 BOOKLIST_SLOT 的位置
+const [htmlBefore, htmlAfter] = page.books ? page.html.split('<p>BOOKLIST_SLOT</p>') : [page.html, ''];
 ---
 <Base title={page.title} description={page.description}>
   <div class="wrap page" data-pagefind-body>
@@ -37,7 +40,9 @@ const source = `https://smilin.net/LoM-wiki/${page.path}`;
 
       <article class="main">
         <h1>{page.title}</h1>
-        <div class="wiki" set:html={page.html} />
+        <div class="wiki" set:html={htmlBefore} />
+        {page.books && <BookList data={page.books} />}
+        {htmlAfter && <div class="wiki" set:html={htmlAfter} />}
 
         {kids.length > 0 && (
           <section class="kids" aria-labelledby="kids-h">

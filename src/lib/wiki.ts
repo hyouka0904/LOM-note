@@ -14,6 +14,25 @@ export interface WikiPage {
   description: string;
   html: string;
   headings: { level: number; text: string; id: string }[];
+  books?: BookList;
+}
+export interface BookRow {
+  id: string;
+  title: string;
+  href: string | null;
+  kind: string;
+  points: number | null;
+  price: number | null;
+  bonus: [string, number | string][];
+  talents: string[];
+  requires: string;
+  source: string;
+}
+export interface BookList {
+  kinds: string[];
+  stats: string[];
+  talents: string[];
+  rows: BookRow[];
 }
 export interface WikiMeta {
   path: string;
