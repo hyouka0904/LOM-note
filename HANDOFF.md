@@ -49,6 +49,10 @@
       forge 資料檔用 acorn 解析字面值，不執行下載的程式碼。
     - 原 wiki 連結：有本站頁面的（事件、人物、參考條目）連到本站，其他連回原 wiki。
     - 頁面有麵包屑、目錄（標題 ≥3 個時）。表格超過 12 列時會加篩選框。
+- 秘笈列表篩選（`claude/work`，2026-12-18，使用者回報原 wiki 可篩選、本站沒有）：`src/components/BookList.astro`。
+  - 匯入時 `wikipages.mjs` 的 `bookListData` 從各書頁 `book:` 與「## 獲得方式」收集資料，存在頁面 JSON 的 `books`；原文中以 `BOOKLIST_SLOT` 標出位置。
+  - 功能同原 wiki：搜尋（空格分隔、每個詞都要符合，含獲得方式）、種類按鈕、篩選面板（素質、天賦）、武學點與價格排序、獲得方式欄開關（記在 localStorage，搜尋只對到獲得方式時自動顯示）。表頭與書名欄固定。
+  - 測試（Playwright，桌機與 iPhone 13）：97 本；內功 21、加體力 12、加佛學 1；搜「四師兄商店」35 本且自動顯示獲得方式；價格排序正確；沒有錯誤、沒有水平捲動。
 - 路線圖校對（`claude/work`，2026-12-17～18）：先對照原 wiki，使用者要求「不要只看 wiki」後，再逐項對照遊戲解包資料。
   - 解包資料：mortal.eraser.moe 的原始碼 repo `lianyener/mortal-web-database`，`public/data/` 有 trigger、script、flag，`public/locales/zh-tw.json` 有文字。
     版本是遊戲 1.0.6001.4（目前最新），repo 在 7ff06d7（2026-12-14）。
