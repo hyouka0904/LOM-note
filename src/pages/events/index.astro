@@ -2,10 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import { events, routes, segmentById, eventUrl, byTime } from '../../lib/data';
 import { formatTime, parseTime } from '../../lib/time';
-import { monthGuide, guideMonths } from '../../lib/guides';
 import { url } from '../../lib/url';
 import extraJson from '../../data/events-extra.json';
-import '../../styles/wiki.css';
 
 // 原 wiki 事件列表裡不是事件頁的項目（連到資料庫）
 const extras = extraJson.items.map((x) => ({ ...x, t: parseTime(x.time)! }));
@@ -24,14 +22,7 @@ for (const e of timed) {
   const y = years.get(e.time!.year) ?? years.set(e.time!.year, new Map()).get(e.time!.year)!;
   (y.get(e.time!.month) ?? y.set(e.time!.month, []).get(e.time!.month)!).push(e);
 }
-// 沒有事件、但有月份攻略的月份也要列出來（例如第二年一月）
-for (const [y, m] of guideMonths) {
-  const ym = years.get(y) ?? years.set(y, new Map()).get(y)!;
-  if (!ym.has(m)) ym.set(m, []);
-}
-const yearList = [...years]
-  .sort(([a], [b]) => a - b)
-  .map(([y, months]) => ({ y, months: [...months].sort(([a], [b]) => a - b).map(([m, list]) => ({ m, list })) }));
+const yearList = [...years].map(([y, months]) => ({ y, months: [...months].map(([m, list]) => ({ m, list })) }));
 ---
 <Base title="事件（依時間）" description="活俠傳全部事件，依遊戲年、月、旬排列，可依路線篩選。">
   <div class="wrap page">
@@ -69,14 +60,6 @@ const yearList = [...years]
         {months.map(({ m, list }) => (
           <section class="month" id={`y${y}m${m}`}>
             <h3>{MON[m]}月</h3>
-            <div class="mbody">
-            {monthGuide(y, m) && (
-              <details class="guide" data-spoiler-time={`${y}-${m}-1`}>
-                <summary>本月攻略</summary>
-                <div class="wiki" set:html={monthGuide(y, m)} />
-                <p class="gsrc">原 wiki〈劇情攻略彙總〉第{NUM[y]}年{MON[m]}月</p>
-              </details>
-            )}
             <ul class="list">
               {list.map((e) => (
                 <li data-seg={e.segments.join(' ')} data-title={e.title}>
@@ -100,7 +83,6 @@ const yearList = [...years]
                 </li>
               ))}
             </ul>
-            </div>
           </section>
         ))}
       </section>
@@ -173,14 +155,6 @@ const yearList = [...years]
   .year h2 { font-size: 26px; color: var(--gold); letter-spacing: 2px; }
   .month { display: grid; grid-template-columns: 64px 1fr; gap: 12px; scroll-margin-top: 64px; }
   .month h3 { font-size: 18px; color: var(--paper-2); padding-top: 8px; }
-  .mbody { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
-  .guide { border: 1px solid var(--line); border-radius: 10px; background: var(--ink-2); }
-  .guide summary {
-    cursor: pointer; min-height: 44px; display: flex; align-items: center; padding: 0 14px;
-    color: var(--amber); font-size: 15px;
-  }
-  .guide .wiki { padding: 0 16px 4px; }
-  .guide .gsrc { margin: 0; padding: 0 16px 12px; font-size: 12px; color: var(--muted); }
   .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
   .list a { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 10px 14px; background: var(--ink-3); border-radius: 8px; }
   .list a:hover { background: var(--ink-4); }

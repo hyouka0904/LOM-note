@@ -4,6 +4,7 @@ import Flow from '../../components/Flow.astro';
 import { events, segmentById, eventUrl, shortTime, byTime } from '../../lib/data';
 import { formatTime, timeLabel, type GameTime } from '../../lib/time';
 import { url } from '../../lib/url';
+import '../../styles/wiki.css';
 
 interface Row {
   name?: string;
@@ -19,7 +20,7 @@ interface EventData {
   title: string;
   time: GameTime | null;
   segments: string[];
-  sections: { heading: string | null; html: string; rows?: boolean }[];
+  sections: { heading: string | null; html: string; rows?: boolean; wiki?: boolean }[];
   rows: Row[];
   stageEdges: { from: number; to: number }[];
   source: string;
@@ -101,6 +102,8 @@ const wikiUrl = `https://smilin.net/LoM-wiki/event/simple/${encodeURIComponent(e
               );
             })}
             </Fragment>
+          ) : s.wiki ? (
+            <div class="wiki" set:html={s.html} />
           ) : (
             <section class="sec">
               {s.heading && <h2>{s.heading}</h2>}

@@ -39,6 +39,20 @@ const simpleDir = join(wikiDir, 'docs/event/simple');
 const files = readdirSync(simpleDir).filter((f) => f.endsWith('.md') && !/old\.md$/.test(f)).sort();
 const metas = files.map(parseFilename).filter(Boolean);
 const ids = new Set(metas.map((m) => m.id));
+// 原 wiki 的劇情攻略只有這幾篇在本站時間線找不到對應事件，收成事件補缺口；其餘劇情攻略的內容本站事件已涵蓋，不重複收
+const GAP_GUIDES = {
+  '3-08-1-四師兄遠遊經商': ['m3'],
+  '4-01-2-唐門圍攻戰': ['e2'],
+  '4-02-2-東西武林盟會戰': ['e1'],
+  '4-02-2-飛俠歸來': ['e1'],
+};
+for (const id of Object.keys(GAP_GUIDES)) ids.add(id);
+// 其餘劇情攻略已由本站事件涵蓋：連到對應的事件
+const COVERED_GUIDES = {
+  '3-08-2-武林大會': '3-10-2-武林大會',
+  '3-10-2-客棧歸途': '3-10-2-啟程返家',
+  '3-12-1-眾人的決策': '3-12-1-武林盟對策',
+};
 // [[標題]] 的對照：人物頁連到本站，其他頁連到原 wiki
 const charDir = join(wikiDir, 'docs/people/characters');
 const personFiles = readdirSync(charDir)
@@ -69,15 +83,12 @@ const wikiPaths = new Set(
   ),
 );
 const wikiUrl = (p) => `${BASE}wiki/${p}/`;
-// 原 wiki 的劇情攻略整理到本站頁面：月份攻略在事件列表各月、重點攻略在路線總覽之下
-const GUIDE_MONTH = /^event\/guide\/(\d)-(\d\d)$/;
-const GUIDE_KEY = /^event\/detailed_description\/(.+)$/;
+// 原 wiki 的事件列表由本站的事件（依時間）取代；劇情攻略不收，連回原 wiki
 const localOf = (rel) => {
-  let m = GUIDE_MONTH.exec(rel);
-  if (m) return `${BASE}events/#y${m[1]}m${Number(m[2])}`;
-  m = GUIDE_KEY.exec(rel);
-  if (m && existsSync(join(wikiDir, 'docs', `${rel}.md`))) return `${BASE}routes/guides/${m[1]}/`;
-  if (rel === 'event/story-simple-table' || rel === 'event/guide-list' || rel === 'event/guide') return `${BASE}events/`;
+  if (rel === 'event/story-simple-table') return `${BASE}events/`;
+  const gap = /^event\/detailed_description\/(.+)$/.exec(rel);
+  if (gap && GAP_GUIDES[gap[1]]) return `${BASE}events/${encodeURIComponent(gap[1])}/`;
+  if (gap && COVERED_GUIDES[gap[1]]) return `${BASE}events/${encodeURIComponent(COVERED_GUIDES[gap[1]])}/`;
   return wikiPaths.has(rel) ? wikiUrl(rel) : null;
 };
 const link = makeLinker({
@@ -231,6 +242,22 @@ for (let pass = 0; pass < 3; pass++) {
   if (!changed) break;
 }
 
+// 補缺口的劇情攻略：整篇照 wiki 頁面的方式轉換
+for (const [id, segments] of Object.entries(GAP_GUIDES)) {
+  const meta = parseFilename(`${id}.md`);
+  const page = await importPage(docsDir, `event/detailed_description/${id}`, link);
+  if (!page) throw new Error(`找不到劇情攻略 ${id}`);
+  const html = page.html.replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>/, '');
+  const body = html.replace(/<p><strong>類別<\/strong>：[^<]*<\/p>\s*/, '');
+  const event = {
+    id, title: page.title, time: meta.time, segments,
+    sections: [{ heading: null, html: body, wiki: true }],
+    rows: [], stageEdges: [],
+    source: `docs/event/detailed_description/${id}.md`,
+  };
+  events.push({ event, meta, children: [], stages: 0, hasGraph: false });
+}
+
 for (const { event, meta, stages, hasGraph } of events) {
   if (meta.time && !event.segments.length) {
     const cols = routeCols.get(meta.id);
@@ -283,20 +310,6 @@ for (const p of wikiPaths) {
   writeFileSync(join(wikiOut, 'pages', `${p.replace(/\//g, '__')}.json`), JSON.stringify(page) + '\n');
   wikiMeta.push({ path: p, title: page.title, description: page.description });
 }
-// ---------- 劇情攻略（原 wiki「劇情攻略彙總」，整理到事件列表與路線總覽） ----------
-const guides = { months: {}, pages: [] };
-for (const f of readdirSync(join(docsDir, 'event/guide')).filter((f) => /^\d-\d\d\.md$/.test(f)).sort()) {
-  const key = f.replace(/\.md$/, '');
-  const page = await importPage(docsDir, `event/guide/${key}`, link);
-  guides.months[key] = { title: page.title, html: page.html };
-}
-for (const f of readdirSync(join(docsDir, 'event/detailed_description')).filter((f) => f.endsWith('.md')).sort()) {
-  const slug = f.replace(/\.md$/, '');
-  const page = await importPage(docsDir, `event/detailed_description/${slug}`, link);
-  guides.pages.push({ slug, title: page.title, description: page.description, html: page.html, headings: page.headings });
-}
-writeFileSync(join(ROOT, 'src/data/guides.json'), JSON.stringify(guides) + '\n');
-
 wikiMeta.sort((a, b) => a.path.localeCompare(b.path, 'en', { numeric: true }));
 writeFileSync(join(wikiOut, 'index.json'), JSON.stringify({ hub: HUB, pages: wikiMeta }, null, 1) + '\n');
 
@@ -336,7 +349,6 @@ ${list(noWindow)}
 `,
 );
 
-console.log(`劇情攻略：月份 ${Object.keys(guides.months).length} 篇、重點 ${guides.pages.length} 篇`);
 console.log(`人物 ${people.length} 位，參考條目 ${wikiMeta.length} 頁`);
 console.log(`結緣攻略 ${pursuits.length} 位，${pursuits.reduce((n, p) => n + p.steps.length, 0)} 個步驟`);
 console.log(`事件 ${index.length} 個，有流程圖 ${index.filter((e) => e.hasGraph).length} 個`);

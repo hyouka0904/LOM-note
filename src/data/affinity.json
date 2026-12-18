@@ -120,14 +120,14 @@
    {
     "order": 9,
     "time": "• 第四年一月中旬剩兩次行動(不成立西武林盟而頑抗到底)<br>• 或第四年二月中旬剩兩次行動(成立西武林盟失敗而頑抗到底)",
-    "events": "<a href=\"/LOM-note/routes/guides/4-01-2-唐門圍攻戰/\">唐門圍攻戰</a>",
+    "events": "<a href=\"/LOM-note/events/4-01-2-%E5%94%90%E9%96%80%E5%9C%8D%E6%94%BB%E6%88%B0/\">唐門圍攻戰</a>",
     "content": "• 唐默鈴可加入終戰。<br>• 終戰獲勝後可進入汗青書<a href=\"/LOM-note/wiki/event/ends/end-37/\">《唐門薪火》</a>。",
     "note": "• 若有觸發梁有詩拯救葉雲裳，結局劇情會不同。<br>• 若與多人結緣，滅門線結局結緣優先度(v1.0.3201.1)：<br>唐默鈴＞葉雲裳＞上官螢＞虞小梅＞郁竹＞魏菊＞夏侯蘭＞龍湘"
    },
    {
     "order": 10,
     "time": "第四年二月中旬剩兩次行動",
-    "events": "<a href=\"/LOM-note/routes/guides/4-02-2-東西武林盟會戰/\">東西武林盟會戰</a>",
+    "events": "<a href=\"/LOM-note/events/4-02-2-%E6%9D%B1%E8%A5%BF%E6%AD%A6%E6%9E%97%E7%9B%9F%E6%9C%83%E6%88%B0/\">東西武林盟會戰</a>",
     "content": "• 唐默鈴參戰。<br>• 可選擇讓她同行或護衛三師兄。<br>• 多處劇情、戰鬥變動。",
     "note": "若選擇讓唐默鈴護衛三師兄，並決策出擊外堡，可獲得技能「勇氣2」。"
    },
@@ -327,7 +327,7 @@
     "order": 4,
     "time": "第三年十月中旬",
     "events": "<a href=\"/LOM-note/events/3-10-2-%E6%AD%A6%E6%9E%97%E5%A4%A7%E6%9C%83/\">武林大會</a>",
-    "content": "• 若葉雲舟同行:<br>1. 劇情變化。<br>2. 可讓他<a href=\"/LOM-note/events/3-10-2-%E9%BB%9E%E8%92%BC%E9%80%86%E5%BE%92/\">代表唐門參加比武</a>，但需趙活未挑戰上官隼。<br>• 若葉雲裳同行:<br>1. 劇情變化。<br>2. 若投票後唐門成為武林公敵，且選擇📖「讓葉雲裳陪伴」，可解鎖<a href=\"/LOM-note/wiki/event/achievements/#%E9%A2%A8%E9%9B%B2%E5%8F%B2-No.19\">風雲史《惡人自有惡人磨》</a>。<br>3. 客棧休憩時，📖「洗澡」再📖「下樓喝酒」可觸發南溪劇情，有葉家相關劇情，且<a href=\"/LOM-note/routes/guides/4-01-2-唐門圍攻戰/\">唐門圍攻戰</a>或<a href=\"/LOM-note/routes/guides/4-02-2-東西武林盟會戰/\">東西武林盟會戰</a>時南溪會加入，故建議觸發。",
+    "content": "• 若葉雲舟同行:<br>1. 劇情變化。<br>2. 可讓他<a href=\"/LOM-note/events/3-10-2-%E9%BB%9E%E8%92%BC%E9%80%86%E5%BE%92/\">代表唐門參加比武</a>，但需趙活未挑戰上官隼。<br>• 若葉雲裳同行:<br>1. 劇情變化。<br>2. 若投票後唐門成為武林公敵，且選擇📖「讓葉雲裳陪伴」，可解鎖<a href=\"/LOM-note/wiki/event/achievements/#%E9%A2%A8%E9%9B%B2%E5%8F%B2-No.19\">風雲史《惡人自有惡人磨》</a>。<br>3. 客棧休憩時，📖「洗澡」再📖「下樓喝酒」可觸發南溪劇情，有葉家相關劇情，且<a href=\"/LOM-note/events/4-01-2-%E5%94%90%E9%96%80%E5%9C%8D%E6%94%BB%E6%88%B0/\">唐門圍攻戰</a>或<a href=\"/LOM-note/events/4-02-2-%E6%9D%B1%E8%A5%BF%E6%AD%A6%E6%9E%97%E7%9B%9F%E6%9C%83%E6%88%B0/\">東西武林盟會戰</a>時南溪會加入，故建議觸發。",
     "note": "• 目前葉雲舟同行綁定葉雲裳結緣，故也列出葉雲舟的劇情變化。<br>• 若🚩<a href=\"/LOM-note/events/3-10-2-%E9%BB%9E%E8%92%BC%E9%80%86%E5%BE%92/\">葉雲舟未代表唐門出戰</a>，他後續會離開唐門，將無法觸發南溪劇情，故建議讓他代表。"
    },
    {
@@ -368,14 +368,14 @@
    {
     "order": 10,
     "time": "• 第四年一月中旬剩兩次行動(不成立西武林盟而頑抗到底)<br>• 或第四年二月中旬剩兩次行動(成立西武林盟失敗而頑抗到底)",
-    "events": "<a href=\"/LOM-note/routes/guides/4-01-2-唐門圍攻戰/\">唐門圍攻戰</a>",
+    "events": "<a href=\"/LOM-note/events/4-01-2-%E5%94%90%E9%96%80%E5%9C%8D%E6%94%BB%E6%88%B0/\">唐門圍攻戰</a>",
     "content": "• 葉雲舟參戰，多處劇情、戰鬥變化，終戰瑞笙無點蒼雙尊輔助。<br>• 葉雲裳參戰，多處劇情、戰鬥變化。<br>• 終戰獲勝後進入<a href=\"/LOM-note/wiki/event/ends/end-38/\">汗青書38:《神州旅人》</a>。",
     "note": "• 若與多人結緣，滅門線結局結緣優先度(v1.0.3201.1)：<br>唐默鈴＞葉雲裳＞上官螢＞虞小梅＞郁竹＞魏菊＞夏侯蘭＞龍湘"
    },
    {
     "order": 11,
     "time": "第四年二月中旬剩兩次行動",
-    "events": "<a href=\"/LOM-note/routes/guides/4-02-2-東西武林盟會戰/\">東西武林盟會戰</a>",
+    "events": "<a href=\"/LOM-note/events/4-02-2-%E6%9D%B1%E8%A5%BF%E6%AD%A6%E6%9E%97%E7%9B%9F%E6%9C%83%E6%88%B0/\">東西武林盟會戰</a>",
     "content": "• 葉雲裳參與，劇情變化。<br>• 若在錦香宮曾觸發葉雲裳向溫夫人學琴: 葉雲裳參戰，多處戰鬥變化。<br>• 📖「護衛三師兄」的第二場🗡️對決結束後，觸發🗡️對決無相祖師。<br>• 戰後📜「雲裳找你」時，若葉雲裳好感≧50，且滿足條件8中劍聖傳承條件，解鎖劍聖傳承事件。",
     "note": "葉雲舟也參戰，但實際上這並不一定要結緣葉雲裳。"
    },
@@ -390,7 +390,7 @@
     "order": 13,
     "time": "第四年三月上旬",
     "events": "眉山決戰",
-    "content": "• 劇情有葉雲裳陪同。<br>• 若終戰後瑞笙死亡，且<a href=\"/LOM-note/routes/guides/4-02-2-東西武林盟會戰/\">東西武林盟會戰</a>中有擊殺無相祖師，此處劇情變化。<br>• 結局畫面與葉雲裳相伴。<br>• 戰勝可達成<a href=\"/LOM-note/wiki/event/achievements/#%E9%A2%A8%E9%9B%B2%E5%8F%B2-No.18\">風雲史《魔王的爪牙》</a>。",
+    "content": "• 劇情有葉雲裳陪同。<br>• 若終戰後瑞笙死亡，且<a href=\"/LOM-note/events/4-02-2-%E6%9D%B1%E8%A5%BF%E6%AD%A6%E6%9E%97%E7%9B%9F%E6%9C%83%E6%88%B0/\">東西武林盟會戰</a>中有擊殺無相祖師，此處劇情變化。<br>• 結局畫面與葉雲裳相伴。<br>• 戰勝可達成<a href=\"/LOM-note/wiki/event/achievements/#%E9%A2%A8%E9%9B%B2%E5%8F%B2-No.18\">風雲史《魔王的爪牙》</a>。",
     "note": ""
    }
   ],
@@ -508,7 +508,7 @@
     ],
     "eventsHtml": "<a href=\"/LOM-note/events/3-01-2-%E8%87%A5%E9%9B%B2%E5%B4%97%E4%BA%8B%E4%BB%B6/\">臥雲崗事件</a><br><br><a href=\"/LOM-note/events/3-01-3-%E5%A4%A7%E5%B8%AB%E5%85%84%E9%87%8D%E5%82%B7/\">大師兄重傷</a>",
     "affinity": [],
-    "content": "若「臥雲崗事件」選擇留守山上，後續「大師兄重傷」時<br>必須成功進入治療大師兄階段。<br><br>觸發治療條件請見<a href=\"/LOM-note/routes/guides/4-02-2-飛俠歸來/\">「飛俠歸來」</a>。<br><br>治療是否成功不影響。<br><br>若選擇跟隨下山，則無特別需求。",
+    "content": "若「臥雲崗事件」選擇留守山上，後續「大師兄重傷」時<br>必須成功進入治療大師兄階段。<br><br>觸發治療條件請見<a href=\"/LOM-note/events/4-02-2-%E9%A3%9B%E4%BF%A0%E6%AD%B8%E4%BE%86/\">「飛俠歸來」</a>。<br><br>治療是否成功不影響。<br><br>若選擇跟隨下山，則無特別需求。",
     "advice": "若欲獲得<a href=\"/LOM-note/wiki/system/forge-roadmap/#%E7%8E%89%E9%9C%84%E7%A5%9E%E5%8C%95\">「玉霄神匕」</a>，此時必須留守<br>山上。獲得的詳細流程較複雜，請見<br>該裝備條目。"
    },
    {
@@ -716,14 +716,14 @@
    {
     "order": 7,
     "time": "• 第四年一月中旬剩兩次行動(不成立西武林盟而頑抗到底)<br>• 或第四年二月中旬剩兩次行動(成立西武林盟失敗而頑抗到底)",
-    "events": "<a href=\"/LOM-note/routes/guides/4-01-2-唐門圍攻戰/\">唐門圍攻戰</a>",
+    "events": "<a href=\"/LOM-note/events/4-01-2-%E5%94%90%E9%96%80%E5%9C%8D%E6%94%BB%E6%88%B0/\">唐門圍攻戰</a>",
     "content": "• 若聽從夏侯蘭建議離開唐門，進入<a href=\"/LOM-note/wiki/event/ends/end-34/\">汗青書34: 行屍走肉</a>。<br>• 若不聽從夏侯蘭建議，且<a href=\"/LOM-note/events/2-04-1-%E5%8A%A9%E4%BD%A0%E6%94%B6%E5%BF%83/\">樊嘯天拜師夏侯蘭</a>，則夏侯蘭不會參戰(不影響結局)。<br>• 若不聽從夏侯蘭建議，且樊嘯天未拜師夏侯蘭，則夏侯蘭會參加終戰。<br>• 終戰獲勝後進入<a href=\"/LOM-note/wiki/event/ends/end-43/\">汗青書43: 失寵</a>。",
     "note": "• 夏侯蘭的終戰輔助技能，取決於雪山行是獲得<a href=\"/LOM-note/wiki/system/books/book_6009/\">雪山飛鴻爪</a>或是<a href=\"/LOM-note/wiki/system/books/book_6007/\">奪魄幽靈爪</a>(見必要條件3備註)。<br>• 若與多人結緣，滅門線結局結緣優先度(v1.0.3201.1)：<br>唐默鈴＞葉雲裳＞上官螢＞虞小梅＞郁竹＞魏菊＞夏侯蘭＞龍湘"
    },
    {
     "order": 8,
     "time": "第四年二月中旬剩兩次行動",
-    "events": "<a href=\"/LOM-note/routes/guides/4-02-2-東西武林盟會戰/\">東西武林盟會戰</a>",
+    "events": "<a href=\"/LOM-note/events/4-02-2-%E6%9D%B1%E8%A5%BF%E6%AD%A6%E6%9E%97%E7%9B%9F%E6%9C%83%E6%88%B0/\">東西武林盟會戰</a>",
     "content": "• 夏侯蘭參戰。<br>• 多處劇情、戰鬥變動。<br>• 若選擇📖唐門出擊、📖固守外堡，戰勝後選擇📖「我...聽妳的」，進入<a href=\"/LOM-note/wiki/event/ends/end-34/\">汗青書34: 行屍走肉</a>。",
     "note": "• 建議先修練完<a href=\"/LOM-note/wiki/system/books/book_7005/\">龍吟功</a><br>• 建議大院對決時🎲擲骰到【≧65】「來得及時」以外的結果。"
    },
@@ -850,7 +850,7 @@
     ],
     "eventsHtml": "<a href=\"/LOM-note/events/3-01-2-%E8%87%A5%E9%9B%B2%E5%B4%97%E4%BA%8B%E4%BB%B6/\">臥雲崗事件</a><br><br><a href=\"/LOM-note/events/3-01-3-%E5%A4%A7%E5%B8%AB%E5%85%84%E9%87%8D%E5%82%B7/\">大師兄重傷</a>",
     "affinity": [],
-    "content": "若「臥雲崗事件」選擇留守山上，後續「大師兄重傷」時<br>必須成功進入治療大師兄階段。<br><br>觸發治療條件請見<a href=\"/LOM-note/routes/guides/4-02-2-飛俠歸來/\">「飛俠歸來」</a>。<br><br>治療是否成功不影響。<br><br>若選擇跟隨下山，則無特別需求。",
+    "content": "若「臥雲崗事件」選擇留守山上，後續「大師兄重傷」時<br>必須成功進入治療大師兄階段。<br><br>觸發治療條件請見<a href=\"/LOM-note/events/4-02-2-%E9%A3%9B%E4%BF%A0%E6%AD%B8%E4%BE%86/\">「飛俠歸來」</a>。<br><br>治療是否成功不影響。<br><br>若選擇跟隨下山，則無特別需求。",
     "advice": "選擇留守山上有較多郁竹相關劇情。"
    },
    {
@@ -1012,14 +1012,14 @@
    {
     "order": 3,
     "time": "• 第四年一月中旬剩兩次行動(不成立西武林盟而頑抗到底)<br>• 或第四年二月中旬剩兩次行動(成立西武林盟失敗而頑抗到底)",
-    "events": "<a href=\"/LOM-note/routes/guides/4-01-2-唐門圍攻戰/\">唐門圍攻戰</a>",
+    "events": "<a href=\"/LOM-note/events/4-01-2-%E5%94%90%E9%96%80%E5%9C%8D%E6%94%BB%E6%88%B0/\">唐門圍攻戰</a>",
     "content": "• 龍湘可加入終戰。<br>• 終戰獲勝後可進入汗青書<a href=\"/LOM-note/wiki/event/ends/end-44/\">《雞腿大亨》</a>。",
     "note": "若與多人結緣，滅門線結局結緣優先度(v1.0.3201.1)：<br>唐默鈴＞葉雲裳＞上官螢＞虞小梅＞郁竹＞魏菊＞夏侯蘭＞龍湘"
    },
    {
     "order": 4,
     "time": "第四年二月中旬剩兩次行動",
-    "events": "<a href=\"/LOM-note/routes/guides/4-02-2-東西武林盟會戰/\">東西武林盟會戰</a>",
+    "events": "<a href=\"/LOM-note/events/4-02-2-%E6%9D%B1%E8%A5%BF%E6%AD%A6%E6%9E%97%E7%9B%9F%E6%9C%83%E6%88%B0/\">東西武林盟會戰</a>",
     "content": "對話差分。",
     "note": "• 只要滿足必要條件2，龍湘就會參加這段劇情，不一定要結緣。<br>• 建議大院對決時🎲擲骰到【≧65】「來得及時」以外的結果，在龍湘對戰對手時再🎲擲骰到【≧50】會有覺醒事件。<br>• 戰後尋找龍湘時，若與龍湘結緣則無法聽到著名的<a href=\"https://www.facebook.com/obbstudio/posts/pfbid0WLR1HnAc1N9dph7B7ooa8ZF4S1EEfYbqAvcs4eK88t8AfsQfr8h8Hn6b5efe52pAl\" target=\"_blank\" rel=\"noopener\">〈長相思令．詠雞腿〉</a>。"
    },

@@ -2,7 +2,6 @@
 import Base from '../../layouts/Base.astro';
 import { routes, segmentById, eventById, eventUrl, eventsOfSegment, shortTime, t, type Segment } from '../../lib/data';
 import { url } from '../../lib/url';
-import { keyGuideBySlug, guideUrl } from '../../lib/guides';
 
 // 泳道：主線、崆峒、留守（破廟・青城）、留守（客棧）、並行支線、番外
 const LANES = [
@@ -185,14 +184,6 @@ const partLanes = routes.parts.map((p) => {
                             ) : <li>{id}</li>;
                           })}
                         </ol>
-                        {s.guides && s.guides.length > 0 && (
-                          <>
-                            <h4>劇情攻略</h4>
-                            <ul class="guides">
-                              {s.guides.map((g) => <li><a href={guideUrl(g)}>{keyGuideBySlug.get(g)?.title ?? g}</a></li>)}
-                            </ul>
-                          </>
-                        )}
                         {s.otherEvents && (
                           <>
                             <h4>其他事件（原 wiki 只列名字，沒有詳細頁）</h4>
@@ -386,8 +377,7 @@ const partLanes = routes.parts.map((p) => {
   .range { font-size: 14px; color: var(--muted); margin: 4px 0 10px !important; }
   .via { font-size: 14px; color: var(--muted); margin-top: 10px !important; }
   .via a, .branch a, .sources a { color: var(--amber); }
-  .guides, .others { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-  .guides a { display: block; padding: 8px 12px; background: var(--ink-2); border: 1px solid var(--line-2); border-radius: 8px; color: var(--amber); }
+  .others { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-direction: column; gap: 4px; }
   .others li { font-size: 14px; color: var(--paper-2); }
   .others .when { display: inline-block; min-width: 5.5em; color: var(--muted); font-size: 13px; }
   .keys, .evlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }

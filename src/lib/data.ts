@@ -11,8 +11,6 @@ export interface Segment {
   summary: string;
   keyEvents: string[];
   track: string;
-  /** 重點劇情攻略（routes/guides/<slug>/） */
-  guides?: string[];
   /** 原 wiki 只列名字、沒有事件頁的事件 */
   otherEvents?: { time: string; names: string[] }[];
 }
