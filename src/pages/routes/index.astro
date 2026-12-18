@@ -84,7 +84,8 @@ const partLanes = routes.parts.map((p) => {
       {routes.status === 'draft' && <p class="draft">路線圖仍是草案，時間與條件可能有誤。</p>}
       {routes.status === 'verified' && (
         <p class="draft">
-          分歧條件已對照{routes.verifiedAt}的事件頁。仍待確認：{routes.unverified?.join('；')}。
+          分歧條件與時間已對照{routes.verifiedAt}。
+          {routes.unverified?.length ? `仍待確認：${routes.unverified.join('；')}。` : ''}
         </p>
       )}
     </header>
