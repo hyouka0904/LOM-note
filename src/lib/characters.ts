@@ -1,5 +1,7 @@
 import charactersJson from '../data/characters.json';
+import gatesJson from '../data/gates.json';
 import { url } from './url';
+import type { GameTime } from './time';
 
 export interface Person {
   id: string;
@@ -42,4 +44,29 @@ export const summary = (p: Person, n = 60) => {
     .replace(/\s+/g, ' ')
     .trim();
   return t.length > n ? t.slice(0, n) + '…' : t;
+};
+
+export interface Gate {
+  event: string;
+  title: string;
+  time: GameTime | null;
+  stage: string | null;
+  anchor: string | null;
+  kind: 'trigger' | 'story' | 'dice' | 'effect' | 'dialog';
+  where: 'condition' | 'content' | 'notes' | 'section';
+  chain: string[];
+  text: string;
+  html: string;
+  after: string | null;
+}
+
+/** 人物 id → 事件裡以這個人好感為條件的地方（依時間排列） */
+export const gatesById = new Map(Object.entries(gatesJson as unknown as Record<string, Gate[]>));
+
+export const GATE_KIND: Record<Gate['kind'], string> = {
+  trigger: '觸發條件',
+  story: '劇情分歧',
+  dice: '天命加值',
+  effect: '數值變化',
+  dialog: '對話差分',
 };

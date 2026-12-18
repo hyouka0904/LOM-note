@@ -24,6 +24,7 @@ import { parsePursuit } from './lib/pursuit.mjs';
 import { buildScriptGraph, hasScriptStyle } from './lib/script.mjs';
 import { parsePerson, parsePeopleIndex } from './lib/people.mjs';
 import { HUB, collectPaths, importPage, fileOf } from './lib/wikipages.mjs';
+import { collectGates } from './lib/gates.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = '/LOM-note/';
@@ -299,6 +300,10 @@ const people = personFiles
   })
   .sort((a, b) => (order.get(a.name) ?? 1e4) - (order.get(b.name) ?? 1e4) || a.id.localeCompare(b.id));
 writeFileSync(join(ROOT, 'src/data/characters.json'), JSON.stringify({ groups: peopleIndex.groups, people }, null, 1) + '\n');
+// 好感門檻：事件內容裡「某人好感 ≧ N」的地方，依人物整理
+const gates = collectGates(events.map((e) => e.event), people);
+for (const list of Object.values(gates)) list.sort((x, y) => (x.time ? x.time.year * 100 + x.time.month * 3 + x.time.xun : 1e5) - (y.time ? y.time.year * 100 + y.time.month * 3 + y.time.xun : 1e5) || x.event.localeCompare(y.event));
+writeFileSync(join(ROOT, 'src/data/gates.json'), JSON.stringify(gates) + '\n');
 
 // ---------- 參考條目 ----------
 const wikiOut = join(ROOT, 'src/data/wiki');
@@ -349,6 +354,7 @@ ${list(noWindow)}
 `,
 );
 
+console.log(`好感門檻 ${Object.values(gates).reduce((n, l) => n + l.length, 0)} 筆，${Object.keys(gates).length} 位人物`);
 console.log(`人物 ${people.length} 位，參考條目 ${wikiMeta.length} 頁`);
 console.log(`結緣攻略 ${pursuits.length} 位，${pursuits.reduce((n, p) => n + p.steps.length, 0)} 個步驟`);
 console.log(`事件 ${index.length} 個，有流程圖 ${index.filter((e) => e.hasGraph).length} 個`);

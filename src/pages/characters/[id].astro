@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { people, personUrl, shownFactions, summary, type Person } from '../../lib/characters';
+import { people, shownFactions, summary, gatesById, GATE_KIND, type Person, type Gate } from '../../lib/characters';
 import { eventById, eventUrl, byTime, shortTime } from '../../lib/data';
 import { formatTime } from '../../lib/time';
 import { url } from '../../lib/url';
@@ -19,6 +19,22 @@ const toc = p.sections.map((s, i) => ({
   plain: s.title.replace(/<span class="spo"[^>]*>[\s\S]*?<\/span>/g, '（劇透）').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&'),
 }));
 const hasAside = p.info.length > 0 || p.groups.length > 0;
+// 好感門檻：依事件分組
+const gates = gatesById.get(p.id) ?? [];
+const gateGroups: { event: string; title: string; time: Gate['time']; items: Gate[] }[] = [];
+for (const g of gates) {
+  const last = gateGroups.at(-1);
+  if (last && last.event === g.event) last.items.push(g);
+  else gateGroups.push({ event: g.event, title: g.title, time: g.time, items: [g] });
+}
+const gateEvents = gateGroups.length;
+const keys = p.name.split('/').filter((n) => n.length >= 2);
+const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const markRe = keys.length ? new RegExp(`(${keys.map(esc).join('|')})(好感(?:度)?)`, 'g') : null;
+/** 把這個人的「XX好感」標出來（只動標籤外的文字） */
+const mark = (html: string) =>
+  markRe ? html.split(/(<[^>]+>)/).map((part) => (part.startsWith('<') ? part : part.replace(markRe, '<mark>$1$2</mark>'))).join('') : html;
+const gateHref = (g: Gate) => eventUrl(g.event) + (g.anchor ? `#${encodeURIComponent(g.anchor)}` : '');
 ---
 <Base title={p.name} description={summary(p, 110) || `${p.name}的人物資料`}>
   <div class="wrap page" data-pagefind-body>
@@ -38,6 +54,7 @@ const hasAside = p.info.length > 0 || p.groups.length > 0;
         )}
         <p class="links">
           {p.pursuit && <a href={url(`affinity/#${p.name}`)}>好感觸發表 →</a>}
+          {gateEvents > 0 && <a href="#gates">好感相關事件（{gateEvents}）</a>}
           {evs.length > 0 && <a href="#events">相關事件（{evs.length}）</a>}
           <a href={`https://smilin.net/LoM-wiki/people/characters/${p.id}`} target="_blank" rel="noopener">原 wiki 人物頁</a>
         </p>
@@ -69,6 +86,55 @@ const hasAside = p.info.length > 0 || p.groups.length > 0;
       <article class="main">
         {p.intro && <div class="intro rich" set:html={p.intro} />}
 
+        {gateGroups.length > 0 && (
+          <section class="sec" id="gates">
+            <h2>好感相關事件</h2>
+            <p class="hint">事件裡以{keys.join('、')}的好感為條件的地方，連同同一句和上層的其他條件；點標題看事件的那一段。進度之後的會被劇透保護遮住。</p>
+            <div class="gates">
+              {gateGroups.map((grp) => (
+                <article class="gate-ev" data-spoiler-time={grp.time ? formatTime(grp.time) : undefined}>
+                  <h3>
+                    <span class="when">{grp.time ? shortTime(grp.time) : '不限'}</span>
+                    <a href={gateHref(grp.items[0])}>{grp.title}</a>
+                  </h3>
+                  {grp.items.map((g) => (
+                    <div class:list={['gate', `k-${g.kind}`]}>
+                      <p class="gate-meta">
+                        <span class="kind">{GATE_KIND[g.kind]}</span>
+                        {g.stage && <a class="stage" href={gateHref(g)}>{g.stage}</a>}
+                      </p>
+                      {g.chain.length > 0 && (
+                        <ol class="chain" aria-label="前置條件">{g.chain.map((c) => <li>{c}</li>)}</ol>
+                      )}
+                      <div class="line rich" set:html={mark(g.html)} />
+                      {g.after && (
+                        <details class="after">
+                          <summary>後續發展</summary>
+                          <div class="rich" set:html={mark(g.after)} />
+                        </details>
+                      )}
+                    </div>
+                  ))}
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {evs.length > 0 && (
+          <section class="sec" id="events">
+            <h2>相關事件</h2>
+            <p class="hint">事件標題或內容提到{p.name.split('/').join('、')}的事件，依遊戲時間排列；進度之後的會被劇透保護遮住。</p>
+            <ul class="evs">
+              {evs.map((e) => (
+                <li data-spoiler-time={e.time ? formatTime(e.time) : undefined}>
+                  <a href={eventUrl(e.id)}><span class="when">{e.time ? shortTime(e.time) : '不限'}</span><span>{e.title}</span></a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {toc.filter((s) => s.level === 2).length > 3 && (
           <nav class="toc" aria-label="本頁段落">
             {toc.filter((s) => s.level === 2).map((s) => <a href={`#${s.anchor}`}>{s.plain}</a>)}
@@ -87,20 +153,6 @@ const hasAside = p.info.length > 0 || p.groups.length > 0;
               {s.html && <div class="rich" set:html={s.html} />}
             </section>
           ),
-        )}
-
-        {evs.length > 0 && (
-          <section class="sec" id="events">
-            <h2>相關事件</h2>
-            <p class="hint">事件標題或內容提到{p.name.split('/').join('、')}的事件，依遊戲時間排列；進度之後的會被劇透保護遮住。</p>
-            <ul class="evs">
-              {evs.map((e) => (
-                <li data-spoiler-time={e.time ? formatTime(e.time) : undefined}>
-                  <a href={eventUrl(e.id)}><span class="when">{e.time ? shortTime(e.time) : '不限'}</span><span>{e.title}</span></a>
-                </li>
-              ))}
-            </ul>
-          </section>
         )}
 
         <p class="src">
@@ -146,6 +198,24 @@ const hasAside = p.info.length > 0 || p.groups.length > 0;
   .rich { line-height: 1.9; overflow-wrap: anywhere; }
   .toc { display: flex; flex-wrap: wrap; gap: 6px; }
   .toc a { font-size: 13px; padding: 4px 12px; border-radius: 999px; background: var(--ink-3); border: 1px solid var(--line); color: var(--paper-2); }
+  .gates { display: flex; flex-direction: column; gap: 10px; }
+  .gate-ev { padding: 12px 16px; background: var(--ink-3); border: 1px solid var(--line); border-radius: 10px; display: flex; flex-direction: column; gap: 10px; }
+  .gate-ev h3 { margin: 0; display: flex; gap: 10px; align-items: baseline; font-family: var(--sans); font-size: 16px; }
+  .gate-ev h3 a { color: var(--paper); }
+  .gate { display: flex; flex-direction: column; gap: 4px; padding-top: 8px; border-top: 1px dashed var(--line); }
+  .gate-ev h3 + .gate { border-top: 0; padding-top: 0; }
+  .gate-meta { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; }
+  .kind { padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--paper-2); }
+  .k-trigger .kind, .k-story .kind { border-color: #6b5a3e; color: var(--amber); }
+  .k-dice .kind { border-color: #4a6585; color: #9fb7d4; }
+  .stage { color: var(--muted); }
+  .chain { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .chain li + li::before { content: '›'; margin: 0 6px; color: var(--line-2); }
+  .line { line-height: 1.8; }
+  .line :global(mark), .after :global(mark) { background: #3a2f1c; color: var(--amber); padding: 0 2px; border-radius: 3px; }
+  .k-dialog .line { color: var(--paper-2); font-size: 14px; }
+  .after summary { cursor: pointer; color: var(--amber); font-size: 14px; min-height: 32px; display: flex; align-items: center; }
+  .after .rich { font-size: 14px; padding: 8px 12px; background: var(--ink-2); border-radius: 6px; margin-top: 4px; }
   .sec { padding-top: 6px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
   .sec h2 { font-family: var(--serif); font-size: 21px; color: var(--paper); font-weight: 700; margin: 10px 0 8px; }
   .sub { padding-left: 14px; border-left: 2px solid var(--line-2); scroll-margin-top: 16px; }
