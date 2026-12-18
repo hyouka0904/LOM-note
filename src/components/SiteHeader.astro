@@ -26,6 +26,22 @@ const current = Astro.url.pathname;
   </div>
 </header>
 
+<script>
+  // 手機選單：點選單外面或按 Esc 就收起來
+  const menu = document.querySelector<HTMLDetailsElement>('.site-header .menu');
+  if (menu) {
+    document.addEventListener('click', (e) => {
+      if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+  }
+</script>
+
 <style>
   .site-header { border-bottom: 1px solid var(--line); position: relative; z-index: 10; }
   .bar { display: flex; align-items: center; gap: 20px; min-height: 64px; }

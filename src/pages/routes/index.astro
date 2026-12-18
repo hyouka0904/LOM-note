@@ -78,8 +78,7 @@ const partLanes = routes.parts.map((p) => {
     <header class="head">
       <h1>路線總覽</h1>
       <p>
-        <span class="only-desk">橫軸是遊戲時間，每一列是一條路線。</span>第二年起留學與留守兩條線同時進行，第三年崆峒爭奪戰也和唐門這邊並行，所以不能只照月份讀。
-        <span class="only-desk">點段落看它的劇情與所有事件。</span><span class="only-mob">有分岔的地方用上方分頁切換路線。</span>
+        橫軸是遊戲時間，每一列是一條路線。第二年起留學與留守兩條線同時進行，第三年崆峒爭奪戰也和唐門這邊並行，所以不能只照月份讀。點段落看它的劇情與所有事件。
       </p>
       {routes.status === 'draft' && <p class="draft">路線圖仍是草案，時間與條件可能有誤。</p>}
       {routes.status === 'verified' && (
@@ -90,7 +89,7 @@ const partLanes = routes.parts.map((p) => {
       )}
     </header>
 
-    <!-- 桌機：泳道圖 -->
+    <!-- 泳道圖 -->
     <section class="map-wrap" aria-label="路線圖">
       <div class="chips" role="group" aria-label="只看這條路">
         <span class="chips-label">只看這條路：</span>
@@ -145,7 +144,7 @@ const partLanes = routes.parts.map((p) => {
       <p class="legend"><span class="lg-d"></span>分歧點（可點）　<span class="lg-b"></span>劇情段落（可點）</p>
     </section>
 
-    <!-- 段落與分歧點的詳細內容：桌機上一次只顯示一個；手機上是整份直向清單 -->
+    <!-- 段落與分歧點的詳細內容：一次只顯示選到的一個 -->
     <section class="details" aria-label="段落詳細">
       {partLanes.map(({ p, groups }) => (
         <section class="part" id={`part-${p.id}`}>
@@ -240,7 +239,6 @@ const partLanes = routes.parts.map((p) => {
 </Base>
 
 <script>
-  const desktop = window.matchMedia('(min-width: 900px)');
   const cards = [...document.querySelectorAll<HTMLElement>('.details .card')];
 
   function show(id: string, scroll = true) {
@@ -251,9 +249,18 @@ const partLanes = routes.parts.map((p) => {
     // 切到對應的分頁
     const group = card.closest<HTMLElement>('.group');
     if (group?.hidden) selectTab(group.dataset.group!);
-    if (desktop.matches) {
-      cards.forEach((c) => c.classList.toggle('active', c === card));
-      document.querySelectorAll('.bar').forEach((b) => b.classList.toggle('current', `seg-${(b as HTMLElement).dataset.seg}` === card.id));
+    cards.forEach((c) => c.classList.toggle('active', c === card));
+    document.querySelectorAll('.bar').forEach((b) => b.classList.toggle('current', `seg-${(b as HTMLElement).dataset.seg}` === card.id));
+    // 路線圖橫向捲到選到的段落（手機上畫面窄，常在畫面外）
+    const bar =
+      document.querySelector<HTMLElement>(`.bar[data-seg="${card.id.replace(/^seg-/, '')}"]`) ??
+      (card.closest('#part-end') ? document.querySelector<HTMLElement>('.ending') : null);
+    const sc = document.querySelector<HTMLElement>('.map-scroll');
+    if (bar && sc) {
+      const label = document.querySelector<HTMLElement>('.lane-name')?.offsetWidth ?? 0;
+      const left = bar.offsetLeft + label;
+      if (left < sc.scrollLeft + label || left + bar.offsetWidth > sc.scrollLeft + sc.clientWidth)
+        sc.scrollTo({ left: Math.max(0, left - label - 16), behavior: scroll ? 'smooth' : 'auto' });
     }
     if (scroll) (target === card ? card : target).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
@@ -287,8 +294,12 @@ const partLanes = routes.parts.map((p) => {
 
   // 預設顯示網址指定的段落，否則第一段
   const initial = location.hash.slice(1);
-  if (desktop.matches) show(initial && document.getElementById(initial) ? initial : cards[0].id, !!initial);
-  else if (initial) show(initial);
+  show(initial && document.getElementById(initial) ? initial : cards[0].id, !!initial);
+  // 同一頁內換網址的 #段落（例如從別的連結回來）
+  window.addEventListener('hashchange', () => {
+    const id = location.hash.slice(1);
+    if (id && document.getElementById(id)) show(id);
+  });
 </script>
 
 <style>
@@ -298,10 +309,10 @@ const partLanes = routes.parts.map((p) => {
   .head p { margin: 0; color: var(--paper-2); }
   .draft { font-size: 14px; color: var(--amber) !important; }
 
-  /* ---------- 泳道圖（桌機） ---------- */
-  .map-wrap { display: none; flex-direction: column; gap: 12px; }
+  /* ---------- 泳道圖 ---------- */
+  .map-wrap { display: flex; flex-direction: column; gap: 12px; }
   .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .chips-label { font-size: 14px; color: var(--muted); }
+  .chips-label { flex: none; white-space: nowrap; font-size: 14px; color: var(--muted); }
   .chip {
     min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2);
     background: transparent; color: var(--paper-2); font: inherit; font-size: 14px; cursor: pointer;
@@ -391,19 +402,22 @@ const partLanes = routes.parts.map((p) => {
   .sources { margin: 0; font-size: 13px; color: var(--muted); }
   /* 被劇透保護遮住的段落只留一小塊，免得手機上要滑很久 */
   [data-spoiler-hidden].card-main { max-height: 150px; overflow: hidden; }
-  .only-desk { display: none; }
+  /* 段落清單當詳細面板用：只顯示選到的段落（手機與桌機相同） */
+  .part h2, .tabs { display: none; }
+  .details { gap: 0; }
+  .part, .group { display: contents; }
+  .group[hidden] { display: contents; }
+  .card:not(.active) { display: none; }
 
   @media (min-width: 900px) {
-    .only-desk { display: inline; }
-    .only-mob { display: none; }
-    .map-wrap { display: flex; }
     .card-main { grid-template-columns: 1fr 1fr; }
-    /* 桌機上段落清單變成詳細面板：只顯示選到的段落 */
-    .part h2, .tabs { display: none; }
-    .details { gap: 0; }
-    .part, .group { display: contents; }
-    .group[hidden] { display: contents; }
-    .card:not(.active) { display: none; }
+  }
+  @media (max-width: 640px) {
+    .map { --label: 88px; }
+    .lane-name { font-size: 12px; padding: 0 8px; }
+    .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+    .chip { flex: none; }
+    .card { padding: 16px; }
   }
   @media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
 </style>
