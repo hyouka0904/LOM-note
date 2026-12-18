@@ -5,7 +5,8 @@
   "time": null,
   "segments": [],
   "stages": 27,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "無時間限制。"
  },
  {
   "id": "0-0-0-四師兄閒聊",
@@ -13,7 +14,8 @@
   "time": null,
   "segments": [],
   "stages": 19,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "若滿足條件，任意時間皆可觸發。"
  },
  {
   "id": "0-0-0-變心夢",
@@ -21,7 +23,8 @@
   "time": null,
   "segments": [],
   "stages": 14,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "無時間限制。"
  },
  {
   "id": "1-04-1-偷懶怪",
@@ -35,7 +38,8 @@
    "a1"
   ],
   "stages": 4,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "「偷懶怪」是一個系列事件，時間請見表格內容。"
  },
  {
   "id": "1-04-1-初識唐布衣",
@@ -105,7 +109,21 @@
    "a1"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 1,
+    "month": 4,
+    "xun": 1
+   },
+   "to": {
+    "year": 1,
+    "month": 5,
+    "xun": 3
+   },
+   "source": "game"
+  },
+  "timeNote": "最早第一年四月上旬，最晚第一年五月下旬。"
  },
  {
   "id": "1-04-1-大師兄找樂子",
@@ -189,7 +207,21 @@
    "a1"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 1,
+    "month": 4,
+    "xun": 1
+   },
+   "to": {
+    "year": 1,
+    "month": 5,
+    "xun": 3
+   },
+   "source": "wiki"
+  },
+  "timeNote": "最早第一年四月上旬，最晚第一年五月下旬。"
  },
  {
   "id": "1-04-1-龍湘霸王餐",
@@ -203,7 +235,21 @@
    "a1"
   ],
   "stages": 2,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 1,
+    "month": 4,
+    "xun": 1
+   },
+   "to": {
+    "year": 2,
+    "month": 12,
+    "xun": 3
+   },
+   "source": "wiki"
+  },
+  "timeNote": "最早第一年四月上旬，最晚第二年十二月下旬。"
  },
  {
   "id": "1-04-2-蒙面人開導",
@@ -231,7 +277,20 @@
    "a1"
   ],
   "stages": 0,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 1,
+    "month": 4,
+    "xun": 3
+   },
+   "to": {
+    "year": 1,
+    "month": 9,
+    "xun": 1
+   },
+   "source": "game"
+  }
  },
  {
   "id": "1-05-1-貢獻評點",
@@ -259,7 +318,21 @@
    "a1"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 1,
+    "month": 5,
+    "xun": 1
+   },
+   "to": {
+    "year": 2,
+    "month": 11,
+    "xun": 3
+   },
+   "source": "game"
+  },
+  "timeNote": "最早第一年五月上旬，最晚第二年十一月下旬。"
  },
  {
   "id": "1-05-3-初次段考",
@@ -330,7 +403,8 @@
    "a1"
   ],
   "stages": 18,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "上旬時觸發。 • 第一次為第一年七月，接續 「初次唐門例會」 事件之後。 • 並非每月都觸發，實際月份請見 「主支線簡易表格」 。"
  },
  {
   "id": "1-07-1-廣州軼聞",
@@ -356,7 +430,8 @@
   },
   "segments": [],
   "stages": 6,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第一年七月下旬、第一年九月下旬、第二年一月下旬。"
  },
  {
   "id": "1-08-1-唐門財務改善",
@@ -412,7 +487,20 @@
    "a2"
   ],
   "stages": 0,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 1,
+    "month": 8,
+    "xun": 1
+   },
+   "to": {
+    "year": 2,
+    "month": 1,
+    "xun": 3
+   },
+   "source": "game"
+  }
  },
  {
   "id": "1-08-2-假字據",
@@ -426,7 +514,21 @@
    "a2"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 1,
+    "month": 8,
+    "xun": 2
+   },
+   "to": {
+    "year": 2,
+    "month": 7,
+    "xun": 1
+   },
+   "source": "game"
+  },
+  "timeNote": "第一年八月中旬到第二年七月上旬(但實為五月下旬，見階段一備註)。"
  },
  {
   "id": "1-08-2-假趙活登場",
@@ -454,7 +556,21 @@
    "a2"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 1,
+    "month": 8,
+    "xun": 2
+   },
+   "to": {
+    "year": 2,
+    "month": 2,
+    "xun": 2
+   },
+   "source": "wiki"
+  },
+  "timeNote": "最早第一年八月中旬，最晚第二年二月中旬。"
  },
  {
   "id": "1-08-3-丐幫與嵩山打架",
@@ -482,7 +598,21 @@
    "a2"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": false,
+  "window": {
+   "from": {
+    "year": 1,
+    "month": 8,
+    "xun": 3
+   },
+   "to": {
+    "year": 2,
+    "month": 3,
+    "xun": 1
+   },
+   "source": "wiki"
+  },
+  "timeNote": "最早第一年八月下旬，最晚第二年三月上旬。"
  },
  {
   "id": "1-08-3-晁和入門",
@@ -538,7 +668,21 @@
    "a2"
   ],
   "stages": 2,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 1,
+    "month": 8,
+    "xun": 3
+   },
+   "to": {
+    "year": 2,
+    "month": 3,
+    "xun": 1
+   },
+   "source": "game"
+  },
+  "timeNote": "最早第一年九月上旬，最晚第二年三月上旬。 • 但由於事件之間的時間遞延，不可能早於第一年九月中旬觸發。"
  },
  {
   "id": "1-09-2-下山郊遊",
@@ -552,7 +696,21 @@
    "a2"
   ],
   "stages": 6,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 1,
+    "month": 8,
+    "xun": 3
+   },
+   "to": {
+    "year": 2,
+    "month": 3,
+    "xun": 3
+   },
+   "source": "game"
+  },
+  "timeNote": "最早第一年九月中旬，最晚第二年三月上旬。 • 但由於事件之間的時間遞延，不可能早於九月下旬觸發。"
  },
  {
   "id": "1-09-2-初識李富貴、樊嘯天",
@@ -594,7 +752,21 @@
    "a2"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 1,
+    "month": 9,
+    "xun": 2
+   },
+   "to": {
+    "year": 2,
+    "month": 5,
+    "xun": 3
+   },
+   "source": "wiki"
+  },
+  "timeNote": "最早第一年九月中旬，最晚第二年五月下旬。"
  },
  {
   "id": "1-09-2-四師兄抓公差",
@@ -734,7 +906,8 @@
    "k1"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "最早第二年三月上旬。"
  },
  {
   "id": "2-03-1-初入鐵拳巷",
@@ -804,7 +977,21 @@
    "t1"
   ],
   "stages": 3,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 2,
+    "month": 2,
+    "xun": 3
+   },
+   "to": {
+    "year": 2,
+    "month": 8,
+    "xun": 3
+   },
+   "source": "game"
+  },
+  "timeNote": "最早第二年三月上旬，最晚第二年八月下旬。 • 目前版本(v1.0.5000.13)中，因 離家出走 事件，六月上旬到八月中旬不可能觸發。"
  },
  {
   "id": "2-03-1-窩居衝突",
@@ -832,7 +1019,8 @@
    "k1"
   ],
   "stages": 7,
-  "hasGraph": false
+  "hasGraph": false,
+  "timeNote": "最早第二年三月上旬。 • 若有額外時間限制，請見各事件觸發條件。"
  },
  {
   "id": "2-03-2-鶴手出遊",
@@ -860,7 +1048,8 @@
    "k1"
   ],
   "stages": 7,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "最早第二年三月下旬。"
  },
  {
   "id": "2-03-3-唐門鬧鬼",
@@ -874,7 +1063,8 @@
    "t1"
   ],
   "stages": 5,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年三月下旬。"
  },
  {
   "id": "2-03-3-大鐵鋪遭竊",
@@ -888,7 +1078,8 @@
    "k1"
   ],
   "stages": 12,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年三月下旬。"
  },
  {
   "id": "2-03-3-強鶴所難",
@@ -902,7 +1093,8 @@
    "k1"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "最早第二年三月下旬。"
  },
  {
   "id": "2-03-3-怪胎",
@@ -916,7 +1108,8 @@
    "k1"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "最早第二年三月下旬。"
  },
  {
   "id": "2-03-3-火閃電登場",
@@ -930,7 +1123,8 @@
    "k1"
   ],
   "stages": 3,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "最早第二年三月下旬。"
  },
  {
   "id": "2-03-3-瑞笙被騙",
@@ -944,7 +1138,8 @@
    "k1"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "最早第二年三月下旬。"
  },
  {
   "id": "2-03-3-郁竹求學",
@@ -958,7 +1153,8 @@
    "k1"
   ],
   "stages": 5,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "最早第二年三月下旬。"
  },
  {
   "id": "2-03-3-鎮魂獄羈押",
@@ -972,7 +1168,8 @@
    "k1"
   ],
   "stages": 14,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年三月下旬。"
  },
  {
   "id": "2-03-3-飛天門霸凌",
@@ -986,7 +1183,8 @@
    "k1"
   ],
   "stages": 10,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年三月下旬。"
  },
  {
   "id": "2-03-3-鶴崖事件集",
@@ -1042,7 +1240,8 @@
    "k1"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年四月上旬。"
  },
  {
   "id": "2-04-1-小梅共舞",
@@ -1056,7 +1255,21 @@
    "k1"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 2,
+    "month": 4,
+    "xun": 1
+   },
+   "to": {
+    "year": 2,
+    "month": 7,
+    "xun": 2
+   },
+   "source": "wiki"
+  },
+  "timeNote": "最早第二年四月上旬。 • 最晚第二年七月中旬。"
  },
  {
   "id": "2-04-1-崆峒探險隊",
@@ -1070,7 +1283,21 @@
    "k1"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 2,
+    "month": 4,
+    "xun": 1
+   },
+   "to": {
+    "year": 2,
+    "month": 5,
+    "xun": 2
+   },
+   "source": "game"
+  },
+  "timeNote": "最早第二年四月上旬。 • 最晚第二年五月中旬。"
  },
  {
   "id": "2-04-1-衣服遭竊",
@@ -1098,7 +1325,8 @@
    "k1"
   ],
   "stages": 4,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年四月上旬到四月下旬。 • 或第二年五月下旬到六月下旬。"
  },
  {
   "id": "2-04-2-客棧團圓",
@@ -1210,7 +1438,8 @@
    "k1"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "「郁竹返家」 結束時的同旬可觸發。 • 最早第二年四月下旬。"
  },
  {
   "id": "2-05-1-多人拜師",
@@ -1252,7 +1481,8 @@
    "t1"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年五月上旬。"
  },
  {
   "id": "2-05-3-崆峒季試",
@@ -1294,7 +1524,21 @@
    "k1"
   ],
   "stages": 3,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 2,
+    "month": 5,
+    "xun": 3
+   },
+   "to": {
+    "year": 2,
+    "month": 6,
+    "xun": 2
+   },
+   "source": "wiki"
+  },
+  "timeNote": "最早第二年五月下旬。 • 最晚第二年六月中旬。"
  },
  {
   "id": "2-05-3-郁竹的煩惱",
@@ -1308,7 +1552,21 @@
    "k1"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 2,
+    "month": 5,
+    "xun": 3
+   },
+   "to": {
+    "year": 2,
+    "month": 7,
+    "xun": 2
+   },
+   "source": "wiki"
+  },
+  "timeNote": "最早第二年五月下旬。 • 最晚第二年七月中旬。"
  },
  {
   "id": "2-05-3-鶴崖季試檢討",
@@ -1322,7 +1580,8 @@
    "k1"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "最早第二年五月下旬。"
  },
  {
   "id": "2-06-1-崆峒神雷劍",
@@ -1336,7 +1595,21 @@
    "k1"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 2,
+    "month": 6,
+    "xun": 1
+   },
+   "to": {
+    "year": 2,
+    "month": 7,
+    "xun": 3
+   },
+   "source": "game"
+  },
+  "timeNote": "最早第二年六月上旬。 • 最晚第二年七月下旬。"
  },
  {
   "id": "2-06-1-離家出走",
@@ -1350,7 +1623,8 @@
    "t2"
   ],
   "stages": 6,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年六月上旬"
  },
  {
   "id": "2-07-1-重回外堡",
@@ -1364,7 +1638,8 @@
    "t2"
   ],
   "stages": 2,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年七月上旬。"
  },
  {
   "id": "2-07-2-惡霸虞小梅",
@@ -1378,7 +1653,8 @@
    "k1"
   ],
   "stages": 7,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年七月中旬。"
  },
  {
   "id": "2-08-1-江陵傳聞",
@@ -1406,7 +1682,8 @@
    "k2"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年八月上旬。"
  },
  {
   "id": "2-08-1-馳援南宮",
@@ -1434,7 +1711,8 @@
    "t3"
   ],
   "stages": 8,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年八月中旬。"
  },
  {
   "id": "2-08-2-唐門戰後",
@@ -1448,7 +1726,8 @@
    "t6"
   ],
   "stages": 4,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年八月中旬。"
  },
  {
   "id": "2-08-2-唐門迎敵",
@@ -1462,7 +1741,8 @@
    "t3"
   ],
   "stages": 14,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年八月中旬。"
  },
  {
   "id": "2-08-2-破廟密謀",
@@ -1476,7 +1756,8 @@
    "t3"
   ],
   "stages": 11,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年八月中旬。"
  },
  {
   "id": "2-08-2-重傷夢境",
@@ -1490,7 +1771,8 @@
    "t4"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年八月中旬。"
  },
  {
   "id": "2-08-3-初入上清宮",
@@ -1504,7 +1786,21 @@
    "t4"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 2,
+    "month": 8,
+    "xun": 3
+   },
+   "to": {
+    "year": 2,
+    "month": 11,
+    "xun": 2
+   },
+   "source": "wiki"
+  },
+  "timeNote": "最早第二年八月下旬，最晚第二年十一月中旬。"
  },
  {
   "id": "2-08-3-初入常風觀",
@@ -1518,7 +1814,21 @@
    "t4"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 2,
+    "month": 8,
+    "xun": 3
+   },
+   "to": {
+    "year": 2,
+    "month": 11,
+    "xun": 2
+   },
+   "source": "wiki"
+  },
+  "timeNote": "最早第二年八月下旬，最晚第二年十一月中旬。"
  },
  {
   "id": "2-08-3-巧遇龍淵",
@@ -1546,7 +1856,21 @@
    "t4"
   ],
   "stages": 4,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 2,
+    "month": 8,
+    "xun": 3
+   },
+   "to": {
+    "year": 2,
+    "month": 11,
+    "xun": 2
+   },
+   "source": "wiki"
+  },
+  "timeNote": "最早第二年八月下旬，最晚第二年十一月中旬。"
  },
  {
   "id": "2-08-3-青城導覽",
@@ -1560,7 +1884,8 @@
    "t4"
   ],
   "stages": 6,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年八月下旬。"
  },
  {
   "id": "2-08-3-青城排擠",
@@ -1574,7 +1899,21 @@
    "t4"
   ],
   "stages": 3,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 2,
+    "month": 8,
+    "xun": 3
+   },
+   "to": {
+    "year": 2,
+    "month": 9,
+    "xun": 3
+   },
+   "source": "game"
+  },
+  "timeNote": "最早第二年八月下旬，最晚第二年九月下旬。"
  },
  {
   "id": "2-08-3-青城醒轉",
@@ -1588,7 +1927,8 @@
    "t4"
   ],
   "stages": 6,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年八月下旬。"
  },
  {
   "id": "2-09-1-南宮作客事件集",
@@ -1644,7 +1984,8 @@
    "t6"
   ],
   "stages": 9,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年九月上旬。"
  },
  {
   "id": "2-09-1-江陵圍城",
@@ -1672,7 +2013,21 @@
    "t4"
   ],
   "stages": 2,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 2,
+    "month": 9,
+    "xun": 1
+   },
+   "to": {
+    "year": 2,
+    "month": 11,
+    "xun": 2
+   },
+   "source": "game"
+  },
+  "timeNote": "最早第二年九月上旬，最晚第二年十一月中旬。"
  },
  {
   "id": "2-09-1-雲裳秘笈",
@@ -1686,7 +2041,21 @@
    "t4"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 2,
+    "month": 9,
+    "xun": 1
+   },
+   "to": {
+    "year": 2,
+    "month": 10,
+    "xun": 2
+   },
+   "source": "game"
+  },
+  "timeNote": "最早第二年九月上旬，最晚第二年十月中旬。 • 事實上因其他條件緣故，不可能早於九月中旬觸發。"
  },
  {
   "id": "2-09-1-雲裳逗留",
@@ -1700,7 +2069,8 @@
    "t4"
   ],
   "stages": 4,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年九月上旬。"
  },
  {
   "id": "2-09-2-崆峒派抵江陵",
@@ -1714,7 +2084,8 @@
    "k2"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年九月中旬。"
  },
  {
   "id": "2-09-2-測試虎戰車",
@@ -1728,7 +2099,21 @@
    "k2"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 2,
+    "month": 9,
+    "xun": 2
+   },
+   "to": {
+    "year": 2,
+    "month": 9,
+    "xun": 3
+   },
+   "source": "wiki"
+  },
+  "timeNote": "最早第二年九月中旬。 • 最晚第二年九月下旬。"
  },
  {
   "id": "2-09-2-組裝虎戰車",
@@ -1742,7 +2127,21 @@
    "k2"
   ],
   "stages": 3,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 2,
+    "month": 9,
+    "xun": 2
+   },
+   "to": {
+    "year": 2,
+    "month": 9,
+    "xun": 3
+   },
+   "source": "wiki"
+  },
+  "timeNote": "最早第二年九月中旬。 • 最晚第二年九月下旬。"
  },
  {
   "id": "2-09-2-郁竹在江陵",
@@ -1756,7 +2155,21 @@
    "k2"
   ],
   "stages": 0,
-  "hasGraph": false
+  "hasGraph": false,
+  "window": {
+   "from": {
+    "year": 2,
+    "month": 9,
+    "xun": 2
+   },
+   "to": {
+    "year": 2,
+    "month": 9,
+    "xun": 3
+   },
+   "source": "wiki"
+  },
+  "timeNote": "最早第二年九月中旬。 • 最晚第二年九月下旬。"
  },
  {
   "id": "2-09-2-重逢郁竹",
@@ -1770,7 +2183,21 @@
    "k2"
   ],
   "stages": 2,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 2,
+    "month": 9,
+    "xun": 2
+   },
+   "to": {
+    "year": 2,
+    "month": 9,
+    "xun": 3
+   },
+   "source": "wiki"
+  },
+  "timeNote": "最早第二年九月中旬。 • 最晚第二年九月下旬。"
  },
  {
   "id": "2-09-3-大師兄刺金",
@@ -1798,7 +2225,21 @@
    "t4"
   ],
   "stages": 3,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 2,
+    "month": 9,
+    "xun": 3
+   },
+   "to": {
+    "year": 2,
+    "month": 11,
+    "xun": 2
+   },
+   "source": "wiki"
+  },
+  "timeNote": "最早第二年九月下旬，最晚第二年十一月中旬。"
  },
  {
   "id": "2-09-3-鄒博嘉勉",
@@ -1812,7 +2253,21 @@
    "t4"
   ],
   "stages": 3,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 2,
+    "month": 9,
+    "xun": 3
+   },
+   "to": {
+    "year": 2,
+    "month": 11,
+    "xun": 2
+   },
+   "source": "wiki"
+  },
+  "timeNote": "最早第二年九月下旬，最晚第二年十一月中旬。"
  },
  {
   "id": "2-09-3-鄒博歸來",
@@ -1826,7 +2281,8 @@
    "t4"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年九月下旬。"
  },
  {
   "id": "2-10-1-入住別第",
@@ -1924,7 +2380,8 @@
    "t4"
   ],
   "stages": 4,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年十月上旬。"
  },
  {
   "id": "2-10-1-回歸唐門",
@@ -2002,7 +2459,8 @@
    "k3"
   ],
   "stages": 4,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "觸發於第二年十月上旬，結束於第二年十月下旬。 • 結束時間點，在 「小梅投靠」 事件觸發之前。"
  },
  {
   "id": "2-10-1-失眠對策",
@@ -2220,7 +2678,8 @@
    "k3"
   ],
   "stages": 0,
-  "hasGraph": false
+  "hasGraph": false,
+  "timeNote": "觸發並主要發生於第二年十月上旬。 • 結束於第二年十月下旬返抵唐門。"
  },
  {
   "id": "2-10-1-詢問孟仙謠",
@@ -2248,7 +2707,8 @@
    "k2"
   ],
   "stages": 0,
-  "hasGraph": false
+  "hasGraph": false,
+  "timeNote": "開始於第二年十月上旬，結束於第二年十月中旬。"
  },
  {
   "id": "2-10-1-郁竹找你",
@@ -2290,7 +2750,8 @@
    "t6"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年十月中旬。"
  },
  {
   "id": "2-10-2-投餵雲裳",
@@ -2304,7 +2765,8 @@
    "t4"
   ],
   "stages": 3,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年十月中旬。"
  },
  {
   "id": "2-10-2-抵達唐門",
@@ -2332,7 +2794,8 @@
    "t4"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年十月中旬剩一次行動、十一月中旬、十一月下旬。"
  },
  {
   "id": "2-10-2-遭遇段智秀",
@@ -2346,7 +2809,8 @@
    "t4"
   ],
   "stages": 7,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年十月中旬。"
  },
  {
   "id": "2-10-2-郁竹學武",
@@ -2360,7 +2824,21 @@
    "k2"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 2,
+    "month": 10,
+    "xun": 2
+   },
+   "to": {
+    "year": 3,
+    "month": 1,
+    "xun": 1
+   },
+   "source": "wiki"
+  },
+  "timeNote": "最早第二年十月中旬。 • 最晚第三年一月上旬。"
  },
  {
   "id": "2-10-2-郁竹拜師",
@@ -2388,7 +2866,8 @@
    "k2"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "最早第二年十月中旬。"
  },
  {
   "id": "2-10-2-陪伴小師妹",
@@ -2416,7 +2895,8 @@
    "t4"
   ],
   "stages": 8,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年十月中旬。"
  },
  {
   "id": "2-10-2-雲裳重逢",
@@ -2430,7 +2910,8 @@
    "k2"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年十月中旬剩餘兩次行動點時。"
  },
  {
   "id": "2-10-3-小梅下藥",
@@ -2444,7 +2925,20 @@
    "k2"
   ],
   "stages": 2,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 2,
+    "month": 10,
+    "xun": 3
+   },
+   "to": {
+    "year": 2,
+    "month": 12,
+    "xun": 3
+   },
+   "source": "game"
+  }
  },
  {
   "id": "2-10-3-小梅亂入",
@@ -2472,7 +2966,8 @@
    "k2"
   ],
   "stages": 7,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年十月下旬。"
  },
  {
   "id": "2-10-3-小梅挑戰",
@@ -2514,7 +3009,20 @@
    "k2"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 2,
+    "month": 10,
+    "xun": 3
+   },
+   "to": {
+    "year": 2,
+    "month": 12,
+    "xun": 3
+   },
+   "source": "game"
+  }
  },
  {
   "id": "2-10-3-梅竹重逢",
@@ -2528,7 +3036,8 @@
    "k2"
   ],
   "stages": 4,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年十月下旬。"
  },
  {
   "id": "2-11-1-竹之心",
@@ -2542,7 +3051,21 @@
    "m1"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 2,
+    "month": 11,
+    "xun": 1
+   },
+   "to": {
+    "year": 2,
+    "month": 12,
+    "xun": 1
+   },
+   "source": "game"
+  },
+  "timeNote": "最早第二年十一月上旬。 • 最晚第二年十二月上旬。"
  },
  {
   "id": "2-11-1-郁竹受歡迎",
@@ -2556,7 +3079,8 @@
    "m1"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年十一月上旬。"
  },
  {
   "id": "2-11-1-雲裳倒地",
@@ -2571,7 +3095,8 @@
    "m1"
   ],
   "stages": 8,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年十一月上旬。"
  },
  {
   "id": "2-11-3-趙逵上山",
@@ -2586,7 +3111,8 @@
    "m1"
   ],
   "stages": 8,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年十一月下旬。"
  },
  {
   "id": "2-11-3-逃離青城",
@@ -2600,7 +3126,8 @@
    "t4"
   ],
   "stages": 15,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年十一月下旬。"
  },
  {
   "id": "2-11-3-青城段考",
@@ -2614,7 +3141,8 @@
    "t4"
   ],
   "stages": 10,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年十一月下旬。"
  },
  {
   "id": "2-12-1-大師兄刺金行",
@@ -2628,7 +3156,8 @@
    "m1"
   ],
   "stages": 1,
-  "hasGraph": false
+  "hasGraph": false,
+  "timeNote": "第二年十二月上旬。"
  },
  {
   "id": "2-12-1-葉雲舟歸來",
@@ -2642,7 +3171,8 @@
    "m1"
   ],
   "stages": 5,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年十二月上旬。"
  },
  {
   "id": "2-12-1-葉雲舟還錢",
@@ -2656,7 +3186,8 @@
    "m1"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年十二月上旬剩餘兩次行動時。"
  },
  {
   "id": "2-12-2-門派宣戰",
@@ -2684,7 +3215,8 @@
    "m1"
   ],
   "stages": 3,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第二年十二月下旬。"
  },
  {
   "id": "2-12-3-唐門內戰",
@@ -2768,7 +3300,8 @@
    "m1"
   ],
   "stages": 8,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年一月上旬。"
  },
  {
   "id": "3-01-2-兵器裝檢",
@@ -2782,7 +3315,8 @@
    "m1"
   ],
   "stages": 2,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年一月中旬。"
  },
  {
   "id": "3-01-2-前往臥雲崗",
@@ -2810,7 +3344,8 @@
    "m1"
   ],
   "stages": 4,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年一月中旬行動次數≤1。"
  },
  {
   "id": "3-01-2-幫助同門",
@@ -2824,7 +3359,8 @@
    "m1"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年一月中旬。"
  },
  {
   "id": "3-01-2-臥雲崗下山線",
@@ -2978,7 +3514,8 @@
    "m2"
   ],
   "stages": 13,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年二月上旬行動次數≤2。 • 上列「行動次數2」由旗標控制，但目前版本中僅「2」一種可能。"
  },
  {
   "id": "3-02-1-郁竹的家書",
@@ -2990,7 +3527,8 @@
   },
   "segments": [],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年二月上旬。"
  },
  {
   "id": "3-02-1-雲裳關心",
@@ -3004,7 +3542,8 @@
    "m2"
   ],
   "stages": 3,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年二月上旬行動次數≤2。 • 上列「行動次數2」由旗標控制，但目前版本中僅「2」一種可能。"
  },
  {
   "id": "3-02-2-正心修身",
@@ -3018,7 +3557,8 @@
    "m2"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年二月中旬。"
  },
  {
   "id": "3-03-1-猴兒酒",
@@ -3088,7 +3628,8 @@
    "m2"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年四月中旬。"
  },
  {
   "id": "3-05-1-九轉療傷",
@@ -3102,7 +3643,8 @@
    "m2"
   ],
   "stages": 6,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年五月上旬。"
  },
  {
   "id": "3-05-1-前往崆峒",
@@ -3186,7 +3728,8 @@
    "m2"
   ],
   "stages": 4,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年五月上旬。"
  },
  {
   "id": "3-05-1-崆峒爭奪戰",
@@ -3200,7 +3743,8 @@
    "m2"
   ],
   "stages": 0,
-  "hasGraph": false
+  "hasGraph": false,
+  "timeNote": "開始且主要發生於第三年五月上旬。 • 在最後的子事件 「辭別崆峒」 中，設定時間為第三年七月中旬。"
  },
  {
   "id": "3-05-1-崆峒神威-梅線",
@@ -3396,7 +3940,8 @@
    "m2"
   ],
   "stages": 6,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年五月上旬。"
  },
  {
   "id": "3-05-1-辭別崆峒",
@@ -3410,7 +3955,8 @@
    "m2k"
   ],
   "stages": 6,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "開始於第三年五月上旬。 • 結束於第三年七月中旬。"
  },
  {
   "id": "3-05-1-金烏鬧事",
@@ -3452,7 +3998,8 @@
    "m2"
   ],
   "stages": 3,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年五月上旬。"
  },
  {
   "id": "3-05-1-雲裳結緣",
@@ -3466,7 +4013,8 @@
    "m2"
   ],
   "stages": 0,
-  "hasGraph": false
+  "hasGraph": false,
+  "timeNote": "第三年五月上旬。"
  },
  {
   "id": "3-05-1-雲裳訣別",
@@ -3480,7 +4028,8 @@
    "m2"
   ],
   "stages": 3,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年五月上旬。"
  },
  {
   "id": "3-05-3-建造樹屋",
@@ -3508,7 +4057,8 @@
    "m3"
   ],
   "stages": 9,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年五月下旬。"
  },
  {
   "id": "3-06-1-實力評論",
@@ -3536,7 +4086,20 @@
    "m3"
   ],
   "stages": 0,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 3,
+    "month": 6,
+    "xun": 1
+   },
+   "to": {
+    "year": 3,
+    "month": 6,
+    "xun": 3
+   },
+   "source": "game"
+  }
  },
  {
   "id": "3-06-2-夏侯蘭離去",
@@ -3592,7 +4155,8 @@
    "m3"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年七月上旬。"
  },
  {
   "id": "3-07-2-雪山之約",
@@ -3620,7 +4184,8 @@
    "m3"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年七月下旬。"
  },
  {
   "id": "3-08-2-大會請帖",
@@ -3634,7 +4199,8 @@
    "m3"
   ],
   "stages": 7,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年八月中旬。"
  },
  {
   "id": "3-08-2-邀請葉雲舟",
@@ -3648,7 +4214,21 @@
    "m3"
   ],
   "stages": 3,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 3,
+    "month": 8,
+    "xun": 2
+   },
+   "to": {
+    "year": 3,
+    "month": 8,
+    "xun": 3
+   },
+   "source": "wiki"
+  },
+  "timeNote": "最早第三年八月中旬，最晚第三年八月下旬。"
  },
  {
   "id": "3-08-2-邀請虞小梅",
@@ -3662,7 +4242,21 @@
    "m3"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 3,
+    "month": 8,
+    "xun": 2
+   },
+   "to": {
+    "year": 3,
+    "month": 8,
+    "xun": 3
+   },
+   "source": "wiki"
+  },
+  "timeNote": "最早第三年八月中旬，最晚第三年八月下旬。"
  },
  {
   "id": "3-08-2-邀請郁竹",
@@ -3676,7 +4270,21 @@
    "m3"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 3,
+    "month": 8,
+    "xun": 2
+   },
+   "to": {
+    "year": 3,
+    "month": 8,
+    "xun": 3
+   },
+   "source": "wiki"
+  },
+  "timeNote": "最早第三年八月中旬，最晚第三年八月下旬。"
  },
  {
   "id": "3-08-3-邀請夏侯蘭",
@@ -3690,7 +4298,8 @@
    "m3"
   ],
   "stages": 2,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年八月下旬。"
  },
  {
   "id": "3-09-1-前往武林大會",
@@ -3704,7 +4313,8 @@
    "m3"
   ],
   "stages": 8,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年九月上旬觸發，進行至第三年九月下旬。"
  },
  {
   "id": "3-09-1-地獄道攔路",
@@ -3718,7 +4328,8 @@
    "m3"
   ],
   "stages": 2,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年九月上旬。"
  },
  {
   "id": "3-09-1-畜生道攔路",
@@ -3732,7 +4343,8 @@
    "m3"
   ],
   "stages": 2,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年九月上旬。"
  },
  {
   "id": "3-09-1-遭遇全真教",
@@ -3746,7 +4358,8 @@
    "m3"
   ],
   "stages": 3,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年九月上旬。"
  },
  {
   "id": "3-09-1-遭遇官兵",
@@ -3760,7 +4373,8 @@
    "m3"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年九月上旬。"
  },
  {
   "id": "3-09-1-遭遇峨嵋派",
@@ -3774,7 +4388,8 @@
    "m3"
   ],
   "stages": 4,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年九月上旬。"
  },
  {
   "id": "3-09-1-遭遇崆峒派",
@@ -3788,7 +4403,8 @@
    "m3"
   ],
   "stages": 4,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年九月上旬。"
  },
  {
   "id": "3-09-1-遭遇嵩山派",
@@ -3802,7 +4418,8 @@
    "m3"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年九月上旬。"
  },
  {
   "id": "3-09-1-遭遇青城派",
@@ -3816,7 +4433,8 @@
    "m3"
   ],
   "stages": 7,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年九月上旬。"
  },
  {
   "id": "3-09-1-遭遇點蒼派",
@@ -3830,7 +4448,8 @@
    "m3"
   ],
   "stages": 4,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年九月上旬。"
  },
  {
   "id": "3-09-1-餓鬼道攔路",
@@ -3844,7 +4463,8 @@
    "m3"
   ],
   "stages": 2,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年九月上旬。"
  },
  {
   "id": "3-09-1-龍湘遠迎",
@@ -3858,7 +4478,8 @@
    "m3"
   ],
   "stages": 2,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年九月上旬。"
  },
  {
   "id": "3-09-3-前往錦香宮",
@@ -3872,7 +4493,8 @@
    "m3"
   ],
   "stages": 8,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年九月下旬。"
  },
  {
   "id": "3-09-3-參觀錦香宮",
@@ -3886,7 +4508,21 @@
    "m3"
   ],
   "stages": 4,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 3,
+    "month": 9,
+    "xun": 3
+   },
+   "to": {
+    "year": 3,
+    "month": 10,
+    "xun": 1
+   },
+   "source": "wiki"
+  },
+  "timeNote": "最早第三年九月下旬，最晚第三年十月上旬。"
  },
  {
   "id": "3-09-3-挑戰畫中仙",
@@ -3900,7 +4536,21 @@
    "m3"
   ],
   "stages": 3,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 3,
+    "month": 9,
+    "xun": 3
+   },
+   "to": {
+    "year": 3,
+    "month": 10,
+    "xun": 1
+   },
+   "source": "wiki"
+  },
+  "timeNote": "最早第三年九月下旬，最晚第三年十月上旬。"
  },
  {
   "id": "3-09-3-武英殿修練",
@@ -3914,7 +4564,21 @@
    "m3"
   ],
   "stages": 3,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 3,
+    "month": 9,
+    "xun": 3
+   },
+   "to": {
+    "year": 3,
+    "month": 10,
+    "xun": 1
+   },
+   "source": "wiki"
+  },
+  "timeNote": "最早第三年九月下旬，最晚第三年十月上旬。"
  },
  {
   "id": "3-09-3-虞小梅妒忌",
@@ -3928,7 +4592,21 @@
    "m3"
   ],
   "stages": 3,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 3,
+    "month": 9,
+    "xun": 3
+   },
+   "to": {
+    "year": 3,
+    "month": 10,
+    "xun": 1
+   },
+   "source": "wiki"
+  },
+  "timeNote": "最早第三年九月下旬，最晚第三年十月上旬。"
  },
  {
   "id": "3-09-3-郁竹妒忌",
@@ -3942,7 +4620,21 @@
    "m3"
   ],
   "stages": 2,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 3,
+    "month": 9,
+    "xun": 3
+   },
+   "to": {
+    "year": 3,
+    "month": 10,
+    "xun": 1
+   },
+   "source": "wiki"
+  },
+  "timeNote": "最早第三年九月下旬，最晚第三年十月上旬。"
  },
  {
   "id": "3-09-3-錦香宮事件集",
@@ -3970,7 +4662,21 @@
    "m3"
   ],
   "stages": 3,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 3,
+    "month": 9,
+    "xun": 3
+   },
+   "to": {
+    "year": 3,
+    "month": 10,
+    "xun": 1
+   },
+   "source": "game"
+  },
+  "timeNote": "最早第三年九月下旬，最晚第三年十月上旬。"
  },
  {
   "id": "3-10-2-上官對策",
@@ -3984,7 +4690,8 @@
    "m3"
   ],
   "stages": 8,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-10-2-人間落幕",
@@ -3998,7 +4705,8 @@
    "m3"
   ],
   "stages": 4,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-10-2-入住客棧",
@@ -4012,7 +4720,8 @@
    "m3"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-10-2-公審唐門",
@@ -4026,7 +4735,8 @@
    "m3"
   ],
   "stages": 12,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-10-2-南溪夜訪",
@@ -4040,7 +4750,8 @@
    "m3"
   ],
   "stages": 2,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-10-2-友人問候",
@@ -4054,7 +4765,8 @@
    "m3"
   ],
   "stages": 6,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-10-2-各派支持",
@@ -4068,7 +4780,8 @@
    "m3"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-10-2-各派角逐",
@@ -4082,7 +4795,8 @@
    "m3"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-10-2-同門憂思",
@@ -4096,7 +4810,8 @@
    "m3"
   ],
   "stages": 4,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-10-2-唐門抉擇",
@@ -4110,7 +4825,8 @@
    "m3"
   ],
   "stages": 6,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-10-2-啟程返家",
@@ -4124,7 +4840,8 @@
    "m3"
   ],
   "stages": 5,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-10-2-圍攻錦香",
@@ -4138,7 +4855,8 @@
    "m3"
   ],
   "stages": 5,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-10-2-大會開始",
@@ -4152,7 +4870,8 @@
    "m3"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-10-2-孟仙謠醉酒",
@@ -4166,7 +4885,8 @@
    "m3"
   ],
   "stages": 5,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-10-2-客棧休憩",
@@ -4180,7 +4900,8 @@
    "m3"
   ],
   "stages": 4,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-10-2-戰後閒聊",
@@ -4194,7 +4915,8 @@
    "m3"
   ],
   "stages": 11,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-10-2-打發時間",
@@ -4208,7 +4930,8 @@
    "m3"
   ],
   "stages": 5,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-10-2-抵達會場",
@@ -4222,7 +4945,8 @@
    "m3"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-10-2-會前事項",
@@ -4236,7 +4960,8 @@
    "m3"
   ],
   "stages": 4,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-10-2-武林交際",
@@ -4250,7 +4975,8 @@
    "m3"
   ],
   "stages": 18,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-10-2-武林公敵",
@@ -4264,7 +4990,8 @@
    "m3"
   ],
   "stages": 4,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-10-2-武林大會",
@@ -4278,7 +5005,8 @@
    "m3"
   ],
   "stages": 0,
-  "hasGraph": false
+  "hasGraph": false,
+  "timeNote": "事件開始並主要發生於第三年十月中旬。 • 「返抵唐門」時，設定時間為第三年十月下旬或第三年十一月上旬。"
  },
  {
   "id": "3-10-2-泥教來襲",
@@ -4292,7 +5020,8 @@
    "m3"
   ],
   "stages": 3,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-10-2-溫夫人託付",
@@ -4306,7 +5035,8 @@
    "m3"
   ],
   "stages": 8,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-10-2-盟主誕生",
@@ -4320,7 +5050,8 @@
    "m3"
   ],
   "stages": 5,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-10-2-破廟避雨",
@@ -4334,7 +5065,8 @@
    "m3"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-10-2-翌日早晨",
@@ -4348,7 +5080,8 @@
    "m3"
   ],
   "stages": 2,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-10-2-追南宮淺",
@@ -4362,7 +5095,8 @@
    "m3"
   ],
   "stages": 4,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-10-2-釋明造謠",
@@ -4376,7 +5110,8 @@
    "m3"
   ],
   "stages": 5,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-10-2-錦香真相",
@@ -4390,7 +5125,8 @@
    "m3"
   ],
   "stages": 5,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-10-2-魏菊侍酒",
@@ -4404,7 +5140,8 @@
    "m3"
   ],
   "stages": 3,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-10-2-點蒼逆徒",
@@ -4418,7 +5155,8 @@
    "m3"
   ],
   "stages": 2,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十月中旬。"
  },
  {
   "id": "3-11-1-Demo四師兄閒聊",
@@ -4446,7 +5184,8 @@
    "m4"
   ],
   "stages": 5,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十一月上旬。"
  },
  {
   "id": "3-11-1-接風四師兄",
@@ -4460,7 +5199,8 @@
    "m4"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十一月上旬。 • 因需在 「門人辭別」 事件之後，實際上只有一個行動點的時間可以觸發。"
  },
  {
   "id": "3-11-1-返抵唐門",
@@ -4474,7 +5214,8 @@
    "m4"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "始於第三年十月中旬。 • 實際主要時間為第三年十月下旬或第三年十一月上旬。"
  },
  {
   "id": "3-11-1-門人辭別",
@@ -4488,7 +5229,8 @@
    "m4"
   ],
   "stages": 4,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十一月上旬，行動次數剩餘一次時。"
  },
  {
   "id": "3-11-2-龍湘心事",
@@ -4502,7 +5244,21 @@
    "m4"
   ],
   "stages": 7,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 3,
+    "month": 11,
+    "xun": 2
+   },
+   "to": {
+    "year": 4,
+    "month": 1,
+    "xun": 2
+   },
+   "source": "game"
+  },
+  "timeNote": "最早第三年十一月中旬，最晚第四年一月中旬。"
  },
  {
   "id": "3-12-1-告別唐門",
@@ -4517,7 +5273,8 @@
    "e3"
   ],
   "stages": 24,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十二月上旬，至第四年一月下旬。"
  },
  {
   "id": "3-12-1-武林檄文",
@@ -4531,7 +5288,8 @@
    "m4"
   ],
   "stages": 4,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十二月上旬。"
  },
  {
   "id": "3-12-1-武林盟對策",
@@ -4545,7 +5303,8 @@
    "m4"
   ],
   "stages": 9,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十二月上旬。"
  },
  {
   "id": "3-12-1-特訓段考",
@@ -4559,7 +5318,8 @@
    "m4"
   ],
   "stages": 11,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "最早第三年十二月上旬。"
  },
  {
   "id": "3-12-1-集思廣益",
@@ -4573,7 +5333,8 @@
    "m4"
   ],
   "stages": 12,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十二月上旬，行動剩餘一次時。"
  },
  {
   "id": "3-12-2-出使崆峒人選",
@@ -4587,7 +5348,8 @@
    "e1"
   ],
   "stages": 5,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "請見各階段觸發條件。"
  },
  {
   "id": "3-12-2-四師兄出使",
@@ -4601,7 +5363,21 @@
    "e1"
   ],
   "stages": 3,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 3,
+    "month": 12,
+    "xun": 2
+   },
+   "to": {
+    "year": 3,
+    "month": 12,
+    "xun": 3
+   },
+   "source": "wiki"
+  },
+  "timeNote": "最早第三年十二月中旬，最晚第三年十二月下旬。"
  },
  {
   "id": "3-12-2-李富貴紮營",
@@ -4615,7 +5391,21 @@
    "e1"
   ],
   "stages": 4,
-  "hasGraph": true
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 3,
+    "month": 12,
+    "xun": 2
+   },
+   "to": {
+    "year": 3,
+    "month": 12,
+    "xun": 3
+   },
+   "source": "game"
+  },
+  "timeNote": "最早第三年十二月中旬，最晚第三年十二月下旬。"
  },
  {
   "id": "3-12-2-西武林成立",
@@ -4629,7 +5419,8 @@
    "e1"
   ],
   "stages": 13,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十二月中旬。"
  },
  {
   "id": "3-12-3-出使青城人選",
@@ -4644,7 +5435,8 @@
    "e1"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十二月下旬。"
  },
  {
   "id": "3-12-3-福韞出使峨嵋",
@@ -4659,7 +5451,8 @@
    "e1"
   ],
   "stages": 1,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第三年十二月下旬。"
  },
  {
   "id": "3-12-3-飛石來訪",
@@ -4674,7 +5467,8 @@
    "e1"
   ],
   "stages": 2,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "無🚩 決議成立西武林盟 ，且🚩 滅門線 : 第三年十二月下旬。 • 有🚩決議成立西武林盟: 第四年一月下旬。"
  },
  {
   "id": "3-12-3-龍湘結緣",
@@ -4689,7 +5483,8 @@
    "e1"
   ],
   "stages": 9,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "無🚩 決議成立西武林盟 ，且🚩 滅門線 : 第三年十二月下旬。 • 有🚩決議成立西武林盟: 第四年一月下旬。"
  },
  {
   "id": "4-01-1-出使峨嵋人選",
@@ -4704,7 +5499,8 @@
    "e1"
   ],
   "stages": 3,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第四年一月上旬。"
  },
  {
   "id": "4-01-1-小師妹回訪",
@@ -4719,7 +5515,8 @@
    "e1"
   ],
   "stages": 4,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "無🚩 決議成立西武林盟 ，且🚩 滅門線 : 第四年一月上旬。 • 有🚩決議成立西武林盟: 第四年二月上旬。"
  },
  {
   "id": "4-01-1-迎戰準備",
@@ -4734,7 +5531,8 @@
    "e1"
   ],
   "stages": 4,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第四年一月上旬，行動次數≤1時。"
  },
  {
   "id": "4-01-2-丐幫回音",
@@ -4749,7 +5547,8 @@
    "e1"
   ],
   "stages": 3,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第四年一月中旬。"
  },
  {
   "id": "4-01-2-伴侶之約",
@@ -4764,7 +5563,8 @@
    "e1"
   ],
   "stages": 5,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "無🚩 決議成立西武林盟 ，且🚩 滅門線 : 第四年一月中旬。 • 有🚩決議成立西武林盟: 第四年二月中旬。"
  },
  {
   "id": "4-01-2-修羅場",
@@ -4778,7 +5578,8 @@
    "e2"
   ],
   "stages": 7,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "無🚩 決議成立西武林盟 ，且🚩 滅門線 : 第四年一月中旬，行動次數＞2時。 • 有🚩決議成立西武林盟: 第四年二月中旬，行動次數＞2時。"
  },
  {
   "id": "4-01-2-大戰前夕",
@@ -4792,7 +5593,8 @@
    "e2"
   ],
   "stages": 4,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "無🚩 決議成立西武林盟 ，且🚩 滅門線 : 第四年一月中旬。 • 有🚩決議成立西武林盟: 第四年二月中旬。"
  },
  {
   "id": "4-01-2-峨嵋回音",
@@ -4806,7 +5608,8 @@
    "e1"
   ],
   "stages": 11,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第四年一月中旬。"
  },
  {
   "id": "4-01-3-中小門派回音",
@@ -4821,7 +5624,8 @@
    "e1"
   ],
   "stages": 4,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第四年一月下旬。"
  },
  {
   "id": "4-01-3-崆峒回音",
@@ -4836,7 +5640,8 @@
    "e1"
   ],
   "stages": 7,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第四年一月下旬。"
  },
  {
   "id": "4-01-3-青城回音",
@@ -4851,7 +5656,8 @@
    "e1"
   ],
   "stages": 4,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第四年一月下旬。"
  },
  {
   "id": "4-02-1-瑞笙來訪",
@@ -4866,7 +5672,8 @@
    "e1"
   ],
   "stages": 13,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "1. 🚩 滅門線 ：第四年一月上旬 2. 🚩 決議成立西武林盟 ：第四年二月上旬"
  },
  {
   "id": "4-02-3-劍聖傳承",
@@ -4880,7 +5687,8 @@
    "e1"
   ],
   "stages": 2,
-  "hasGraph": true
+  "hasGraph": true,
+  "timeNote": "第四年二月下旬(西武林線)。"
  },
  {
   "id": "3-08-1-四師兄遠遊經商",

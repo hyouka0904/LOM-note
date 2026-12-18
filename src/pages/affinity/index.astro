@@ -2,11 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import affinityJson from '../../data/affinity.json';
 import { url } from '../../lib/url';
+import { shortTime } from '../../lib/data';
 
 interface Step {
   order: number;
   timeText: string;
-  windows: { from: string; to: string }[];
+  windows: { from: string; to: string; source?: 'game' | 'wiki' }[];
   events: string[];
   eventsHtml: string;
   affinity: { who: string; value: number }[];
@@ -105,6 +106,9 @@ const NUM = ['', '一', '二', '三', '四'];
                     <span class="num">第 {s.order} 步</span>
                     <span class="status" data-status></span>
                     <span class="time">{s.timeText}</span>
+                    {s.windows.some((w) => w.source) && (
+                      <span class="time-fix">依事件可觸發時間：{s.windows.map((w) => `${shortTime(w.from)}～${shortTime(w.to)}`).join('、')}</span>
+                    )}
                   </div>
                   <div class="events" set:html={s.eventsHtml} />
                   {s.affinity.length > 0 && (
@@ -347,6 +351,7 @@ const NUM = ['', '一', '二', '三', '四'];
   .step[data-state='soon'] .status { background: #4a1e16; color: #ffb4a3; }
   .step[data-state='low'] .status, .step[data-state='futureLow'] .status { background: #1c2a3a; color: var(--blue); }
   .time { font-size: 14px; color: var(--muted); }
+  .time-fix { font-size: 13px; color: #f0b9a8; }
   .events { font-size: 17px; font-weight: 500; }
   .events :global(a), .rich :global(a), .src a, .hint a { color: var(--amber); }
   .reqs { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }

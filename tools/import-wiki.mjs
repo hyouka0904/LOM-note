@@ -25,6 +25,7 @@ import { buildScriptGraph, hasScriptStyle } from './lib/script.mjs';
 import { parsePerson, parsePeopleIndex } from './lib/people.mjs';
 import { HUB, collectPaths, importPage, fileOf } from './lib/wikipages.mjs';
 import { collectGates } from './lib/gates.mjs';
+import { parseWindow } from './lib/timewin.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = '/LOM-note/';
@@ -147,7 +148,10 @@ for (const meta of metas) {
       for (const s of parseSections(part.src)) {
         const rich = toRich(s.src, link);
         allLinks.push(...rich.links);
-        if (rich.html || s.heading) sections.push({ heading: s.heading, html: rich.html });
+        // 原 wiki 的「::: warning … :::」提示框
+        const html = rich.html.replace(/:::\s*(?:warning|tip|info|danger|details)?([^<]*)<br>([\s\S]*?)(?:<br>)?:::/g, (_, title, body) =>
+          `<span class="callout">${title.trim() ? `<b>${title.trim()}</b><br>` : ''}${body}</span>`);
+        if (html || s.heading) sections.push({ heading: s.heading, html });
       }
     } else {
       if (!sections.some((x) => x.rows)) sections.push({ heading: null, html: '', rows: true }); // 表格放在原文的位置
@@ -259,13 +263,25 @@ for (const [id, segments] of Object.entries(GAP_GUIDES)) {
   events.push({ event, meta, children: [], stages: 0, hasGraph: false });
 }
 
+const gameWindows = existsSync(join(ROOT, 'src/data/windows.json')) ? JSON.parse(readFileSync(join(ROOT, 'src/data/windows.json'), 'utf8')) : {};
+const plainText = (html) => String(html).replace(/<[^>]+>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').replace(/^\s*•\s*/, '').trim();
 for (const { event, meta, stages, hasGraph } of events) {
   if (meta.time && !event.segments.length) {
     const cols = routeCols.get(meta.id);
     report.unrouted.push(`${meta.id}（${cols ? [...cols.union].join('、') : '簡易表格沒有'}）`);
   }
   writeFileSync(join(outDir, `${meta.id}.json`), JSON.stringify(event) + '\n');
-  index.push({ id: event.id, title: event.title, time: event.time, segments: event.segments, stages, hasGraph });
+  // 可觸發時間：原 wiki「事件時間」段落，與遊戲解包資料（tools/game-windows.mjs 產生）
+  const note = event.sections.find((x) => x.heading === '事件時間');
+  const timeNote = note ? plainText(note.html) : null;
+  const wiki = timeNote ? parseWindow(timeNote) : null;
+  const game = gameWindows[event.id] ? { from: gameWindows[event.id].from, to: gameWindows[event.id].to } : null;
+  const win = game ?? (wiki?.to ? wiki : null);
+  index.push({
+    id: event.id, title: event.title, time: event.time, segments: event.segments, stages, hasGraph,
+    ...(win ? { window: { ...win, source: game ? 'game' : 'wiki' } } : {}),
+    ...(timeNote ? { timeNote } : {}),
+  });
 }
 
 writeFileSync(join(ROOT, 'src/data/events.json'), JSON.stringify(index, null, 1) + '\n');
@@ -280,6 +296,15 @@ const pursuits = readdirSync(pursuitDir)
   .filter((f) => /^girl\d+\.md$/.test(f))
   .sort((a, b) => parseInt(a.slice(4)) - parseInt(b.slice(4)))
   .map((f) => parsePursuit(readFileSync(join(pursuitDir, f), 'utf8'), link, f.replace(/\.md$/, ''), names));
+// 原 wiki 只寫了開始時間（或「到某條件為止」）的步驟：用事件的可觸發時間補上截止時間
+const fmtT = (t) => `${t.year}-${String(t.month).padStart(2, '0')}-${t.xun}`;
+for (const p of pursuits)
+  for (const st of p.steps) {
+    if (st.windows.length !== 1 || st.windows[0].from !== st.windows[0].to) continue;
+    const ids = [...st.eventsHtml.matchAll(/events\/([^/"]+)\//g)].map((m) => decodeURIComponent(m[1]));
+    const ev = ids.map((id) => index.find((e) => e.id === id)).find((e) => e?.window && fmtT(e.window.from) === st.windows[0].from);
+    if (ev) st.windows[0] = { from: fmtT(ev.window.from), to: fmtT(ev.window.to), source: ev.window.source };
+  }
 writeFileSync(join(ROOT, 'src/data/affinity.json'), JSON.stringify(pursuits, null, 1) + '\n');
 // ---------- 人物 ----------
 const peopleIndex = parsePeopleIndex(readFileSync(join(charDir, 'index.md'), 'utf8'));

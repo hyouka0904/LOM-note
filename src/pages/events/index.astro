@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { events, routes, segmentById, eventUrl, byTime } from '../../lib/data';
+import { events, routes, segmentById, eventUrl, byTime, shortTime } from '../../lib/data';
 import { formatTime, parseTime } from '../../lib/time';
 import { url } from '../../lib/url';
 import extraJson from '../../data/events-extra.json';
@@ -68,6 +68,7 @@ const yearList = [...years].map(([y, months]) => ({ y, months: [...months].map((
                     <span class="title">{e.title}</span>
                     <span class="tags">
                       {e.segments.map((s) => <span class="tag">{segmentById.get(s)?.name}</span>)}
+                      {e.window && <span class="tag win">至 {shortTime(e.window.to)}</span>}
                       {e.hasGraph && <span class="tag graph" title="有流程圖">流程圖</span>}
                     </span>
                   </a>
@@ -163,6 +164,7 @@ const yearList = [...years].map(([y, months]) => ({ y, months: [...months].map((
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
   .tag { font-size: 12px; padding: 1px 8px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--paper-2); }
   .tag.graph { border-color: #5b4a2c; color: var(--amber); }
+  .tag.win { border-color: #7a3a2c; color: #f0b9a8; }
   .empty { color: var(--muted); }
   @media (max-width: 600px) {
     .month { grid-template-columns: 1fr; gap: 6px; }

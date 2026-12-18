@@ -1,0 +1,302 @@
+{
+ "2-10-3-小梅下藥": {
+  "from": {
+   "year": 2,
+   "month": 10,
+   "xun": 3
+  },
+  "to": {
+   "year": 2,
+   "month": 12,
+   "xun": 3
+  },
+  "trigger": [
+   "CT_AW901"
+  ]
+ },
+ "2-10-3-小梅果子": {
+  "from": {
+   "year": 2,
+   "month": 10,
+   "xun": 3
+  },
+  "to": {
+   "year": 2,
+   "month": 12,
+   "xun": 3
+  },
+  "trigger": [
+   "CT_KW902"
+  ]
+ },
+ "3-06-1-雪山行": {
+  "from": {
+   "year": 3,
+   "month": 6,
+   "xun": 1
+  },
+  "to": {
+   "year": 3,
+   "month": 6,
+   "xun": 3
+  },
+  "trigger": [
+   "CT_S2501_01"
+  ]
+ },
+ "2-11-1-竹之心": {
+  "from": {
+   "year": 2,
+   "month": 11,
+   "xun": 1
+  },
+  "to": {
+   "year": 2,
+   "month": 12,
+   "xun": 1
+  },
+  "trigger": [
+   "CT_S2920_01"
+  ]
+ },
+ "3-12-2-李富貴紮營": {
+  "from": {
+   "year": 3,
+   "month": 12,
+   "xun": 2
+  },
+  "to": {
+   "year": 3,
+   "month": 12,
+   "xun": 3
+  },
+  "trigger": [
+   "M6003_11_01"
+  ]
+ },
+ "1-04-3-初遇葉氏兄妹": {
+  "from": {
+   "year": 1,
+   "month": 4,
+   "xun": 3
+  },
+  "to": {
+   "year": 1,
+   "month": 9,
+   "xun": 1
+  },
+  "trigger": [
+   "S0003_00"
+  ]
+ },
+ "2-03-1-留學生衝突": {
+  "from": {
+   "year": 2,
+   "month": 2,
+   "xun": 3
+  },
+  "to": {
+   "year": 2,
+   "month": 8,
+   "xun": 3
+  },
+  "trigger": [
+   "S0012_01"
+  ]
+ },
+ "1-08-1-談論武穆王寶藏": {
+  "from": {
+   "year": 1,
+   "month": 8,
+   "xun": 1
+  },
+  "to": {
+   "year": 2,
+   "month": 1,
+   "xun": 3
+  },
+  "trigger": [
+   "S0018_01"
+  ]
+ },
+ "3-09-3-龍湘夜遊": {
+  "from": {
+   "year": 3,
+   "month": 9,
+   "xun": 3
+  },
+  "to": {
+   "year": 3,
+   "month": 10,
+   "xun": 1
+  },
+  "trigger": [
+   "S0019_01"
+  ]
+ },
+ "3-11-2-龍湘心事": {
+  "from": {
+   "year": 3,
+   "month": 11,
+   "xun": 2
+  },
+  "to": {
+   "year": 4,
+   "month": 1,
+   "xun": 2
+  },
+  "trigger": [
+   "S0020_01"
+  ]
+ },
+ "1-05-1-運功療傷": {
+  "from": {
+   "year": 1,
+   "month": 5,
+   "xun": 1
+  },
+  "to": {
+   "year": 2,
+   "month": 11,
+   "xun": 3
+  },
+  "trigger": [
+   "S0030_01"
+  ]
+ },
+ "1-08-2-假字據": {
+  "from": {
+   "year": 1,
+   "month": 8,
+   "xun": 2
+  },
+  "to": {
+   "year": 2,
+   "month": 7,
+   "xun": 1
+  },
+  "trigger": [
+   "S0101_01"
+  ]
+ },
+ "1-09-2-下山郊遊": {
+  "from": {
+   "year": 1,
+   "month": 8,
+   "xun": 3
+  },
+  "to": {
+   "year": 2,
+   "month": 3,
+   "xun": 3
+  },
+  "trigger": [
+   "S0202_02"
+  ]
+ },
+ "1-09-1-唐芳歸來": {
+  "from": {
+   "year": 1,
+   "month": 8,
+   "xun": 3
+  },
+  "to": {
+   "year": 2,
+   "month": 3,
+   "xun": 1
+  },
+  "trigger": [
+   "S0203_01"
+  ]
+ },
+ "2-04-1-崆峒探險隊": {
+  "from": {
+   "year": 2,
+   "month": 4,
+   "xun": 1
+  },
+  "to": {
+   "year": 2,
+   "month": 5,
+   "xun": 2
+  },
+  "trigger": [
+   "S2320_01"
+  ]
+ },
+ "2-06-1-崆峒神雷劍": {
+  "from": {
+   "year": 2,
+   "month": 6,
+   "xun": 1
+  },
+  "to": {
+   "year": 2,
+   "month": 7,
+   "xun": 3
+  },
+  "trigger": [
+   "S2912_01"
+  ]
+ },
+ "2-08-3-青城排擠": {
+  "from": {
+   "year": 2,
+   "month": 8,
+   "xun": 3
+  },
+  "to": {
+   "year": 2,
+   "month": 9,
+   "xun": 3
+  },
+  "trigger": [
+   "S3001_01"
+  ]
+ },
+ "2-09-1-雲裳秘笈": {
+  "from": {
+   "year": 2,
+   "month": 9,
+   "xun": 1
+  },
+  "to": {
+   "year": 2,
+   "month": 10,
+   "xun": 2
+  },
+  "trigger": [
+   "S3002_01"
+  ]
+ },
+ "2-09-1-申屠贈禮": {
+  "from": {
+   "year": 2,
+   "month": 9,
+   "xun": 1
+  },
+  "to": {
+   "year": 2,
+   "month": 11,
+   "xun": 2
+  },
+  "trigger": [
+   "S3003_01"
+  ]
+ },
+ "1-04-1-同門關懷": {
+  "from": {
+   "year": 1,
+   "month": 4,
+   "xun": 1
+  },
+  "to": {
+   "year": 1,
+   "month": 5,
+   "xun": 3
+  },
+  "trigger": [
+   "S9100_01"
+  ]
+ }
+}

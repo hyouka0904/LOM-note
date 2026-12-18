@@ -40,6 +40,10 @@ export interface EventMeta {
   segments: string[];
   stages: number;
   hasGraph: boolean;
+  /** 可觸發時間：遊戲解包資料優先，沒有就用原 wiki「事件時間」 */
+  window?: { from: GameTime; to: GameTime; source: 'game' | 'wiki' };
+  /** 原 wiki「事件時間」段落的文字 */
+  timeNote?: string;
 }
 
 export const routes = routesJson as unknown as {
@@ -76,6 +80,11 @@ export function eventsOfSegment(id: string): EventMeta[] {
 export const t = (s: string) => parseTime(s) as GameTime;
 
 /** 短的時間標籤：`1年4月上`。 */
+/** 「可觸發 1年8月上～2年1月下」；沒有時間範圍就回傳 null */
+export function windowText(e: Pick<EventMeta, 'window'>): string | null {
+  return e.window ? `${shortTime(e.window.from)}～${shortTime(e.window.to)}` : null;
+}
+
 export function shortTime(s: string | GameTime): string {
   const g = typeof s === 'string' ? t(s) : s;
   return `${g.year}年${g.month}月${'上中下'[g.xun - 1]}`;

@@ -636,7 +636,8 @@
     "windows": [
      {
       "from": "3-06-1",
-      "to": "3-06-1"
+      "to": "3-06-3",
+      "source": "game"
      }
     ],
     "events": [
@@ -939,7 +940,8 @@
     "windows": [
      {
       "from": "3-11-2",
-      "to": "3-11-2"
+      "to": "4-01-2",
+      "source": "game"
      }
     ],
     "events": [

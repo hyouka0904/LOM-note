@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { people, shownFactions, summary, gatesById, GATE_KIND, type Person, type Gate } from '../../lib/characters';
-import { eventById, eventUrl, byTime, shortTime } from '../../lib/data';
+import { eventById, eventUrl, byTime, shortTime, windowText } from '../../lib/data';
 import { formatTime } from '../../lib/time';
 import { url } from '../../lib/url';
 
@@ -96,6 +96,7 @@ const gateHref = (g: Gate) => eventUrl(g.event) + (g.anchor ? `#${encodeURICompo
                   <h3>
                     <span class="when">{grp.time ? shortTime(grp.time) : '不限'}</span>
                     <a href={gateHref(grp.items[0])}>{grp.title}</a>
+                    {eventById.get(grp.event)?.window && <span class="gwin">可觸發 {windowText(eventById.get(grp.event)!)}</span>}
                   </h3>
                   {grp.items.map((g) => (
                     <div class:list={['gate', `k-${g.kind}`]}>
@@ -201,7 +202,9 @@ const gateHref = (g: Gate) => eventUrl(g.event) + (g.anchor ? `#${encodeURICompo
   .gates { display: flex; flex-direction: column; gap: 10px; }
   .gate-ev { padding: 12px 16px; background: var(--ink-3); border: 1px solid var(--line); border-radius: 10px; display: flex; flex-direction: column; gap: 10px; }
   .gate-ev h3 { margin: 0; display: flex; gap: 10px; align-items: baseline; font-family: var(--sans); font-size: 16px; }
+  .gate-ev h3 { flex-wrap: wrap; }
   .gate-ev h3 a { color: var(--paper); }
+  .gwin { font-size: 12px; font-weight: 400; padding: 1px 8px; border: 1px solid #7a3a2c; border-radius: 999px; color: #f0b9a8; background: #2a1814; }
   .gate { display: flex; flex-direction: column; gap: 4px; padding-top: 8px; border-top: 1px dashed var(--line); }
   .gate-ev h3 + .gate { border-top: 0; padding-top: 0; }
   .gate-meta { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; }
