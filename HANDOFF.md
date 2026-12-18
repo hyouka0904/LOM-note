@@ -43,12 +43,16 @@
 - 資料庫與標題（`claude/work`，2026-12-17）：
   - 頁面標題拿掉「江湖手札」，改成「頁名｜活俠傳攻略筆記」。
   - 頂部選單在「搜尋」左邊加「資料庫」`wiki/`：分人物、系統、事件三欄，點進各條目。另有一個篩選框，可搜全部 263 頁的標題。
-  - 匯入原 wiki 的參考條目 263 頁（使用者指定的人物四表、系統各表（原聲帶除外）、事件各表）→ `src/data/wiki/`，頁面 `wiki/<原路徑>/`。
+  - 匯入原 wiki 的參考條目 263 頁（之後拿掉對戰介面，現在 262 頁；使用者指定的人物四表、系統各表（原聲帶除外）、事件各表）→ `src/data/wiki/`，頁面 `wiki/<原路徑>/`。
     - 轉換：`tools/lib/md.mjs`（VitePress Markdown + Vue 元件 → 安全 HTML，用 unified／remark／rehype，標籤與屬性白名單）。
     - 條目清單與特殊頁：`tools/lib/wikipages.mjs`（`HUB`、秘笈表由各秘笈頁 frontmatter 組成、開發路線圖由 forge 資料檔組成）。
       forge 資料檔用 acorn 解析字面值，不執行下載的程式碼。
     - 原 wiki 連結：有本站頁面的（事件、人物、參考條目）連到本站，其他連回原 wiki。
     - 頁面有麵包屑、目錄（標題 ≥3 個時）。表格超過 12 列時會加篩選框。
+- 資料庫小修（`claude/work`，2026-12-18，使用者要求）：
+  - 刪掉成就、生死簿列表開頭的「防劇透唐嬌嬌鎮樓」（`md.mjs` preprocess）。
+  - 資料庫不收「對戰介面」（`system/engagement/battle-ui`，HUB 條目的 `exclude`）；「對戰指南」改指向對戰指令，現在共 262 頁。
+  - 標題的 VitePress 自訂錨點 `## 標題 {#錨點}` 原本顯示成文字（四師兄商店、彈珠台），現在拿掉文字並當成 id，`/system/shop#限時秘笈` 這類連結也能跳到正確位置。
 - 秘笈列表篩選（`claude/work`，2026-12-18，使用者回報原 wiki 可篩選、本站沒有）：`src/components/BookList.astro`。
   - 匯入時 `wikipages.mjs` 的 `bookListData` 從各書頁 `book:` 與「## 獲得方式」收集資料，存在頁面 JSON 的 `books`；原文中以 `BOOKLIST_SLOT` 標出位置。
   - 功能同原 wiki：搜尋（空格分隔、每個詞都要符合，含獲得方式）、種類按鈕、篩選面板（素質、天賦）、武學點與價格排序、獲得方式欄開關（記在 localStorage，搜尋只對到獲得方式時自動顯示）。表頭與書名欄固定。
