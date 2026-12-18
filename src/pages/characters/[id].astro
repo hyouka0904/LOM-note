@@ -34,6 +34,25 @@ const markRe = keys.length ? new RegExp(`(${keys.map(esc).join('|')})(好感(?:�
 /** 把這個人的「XX好感」標出來（只動標籤外的文字） */
 const mark = (html: string) =>
   markRe ? html.split(/(<[^>]+>)/).map((part) => (part.startsWith('<') ? part : part.replace(markRe, '<mark>$1$2</mark>'))).join('') : html;
+// 標題列的好感需求：從每一行抓出這個人的「好感 ≧ N」
+const ALIAS: Record<string, string> = { 唐布衣: '大師兄', 唐錚: '二師兄', 唐陞: '三師兄', 唐惟元: '四師兄', 唐默鈴: '小師妹' };
+const who = [...keys, ...keys.map((k) => ALIAS[k]).filter(Boolean)].map(esc).join('|');
+const CMP_NORM: Record<string, string> = { '≥': '≧', '≤': '≦', '＞': '>', '＜': '<' };
+const reqRe = who ? new RegExp(`(?:${who})(?:[+＋、][\\u4e00-\\u9fff]{2,4})*好感(?:度|總和)?\\s*(?:([≧≥>＞<＜≦≤])\\s*(\\d+(?:\\.\\d+)?)\\s*(星)?|(\\d+(?:\\.\\d+)?)\\s*(星)?\\s*(以上|以下))`, 'g') : null;
+function reqsOf(items: Gate[]): string[] {
+  const out: string[] = [];
+  const push = (x: string) => !out.includes(x) && out.push(x);
+  for (const g of items) {
+    let found = false;
+    for (const m of reqRe ? g.text.matchAll(reqRe) : []) {
+      found = true;
+      if (m[1]) push(`${CMP_NORM[m[1]] ?? m[1]}${m[2]}${m[3] ?? ''}`);
+      else push(`${m[6] === '以上' ? '≧' : '≦'}${m[4]}${m[5] ?? ''}`);
+    }
+    if (!found && g.kind === 'dice') push('天命加值');
+  }
+  return out;
+}
 const gateHref = (g: Gate) => eventUrl(g.event) + (g.anchor ? `#${encodeURIComponent(g.anchor)}` : '');
 ---
 <Base title={p.name} description={summary(p, 110) || `${p.name}的人物資料`}>
@@ -89,34 +108,41 @@ const gateHref = (g: Gate) => eventUrl(g.event) + (g.anchor ? `#${encodeURICompo
         {gateGroups.length > 0 && (
           <section class="sec" id="gates">
             <h2>好感相關事件</h2>
-            <p class="hint">事件裡以{keys.join('、')}的好感為條件的地方，連同同一句和上層的其他條件；點標題看事件的那一段。進度之後的會被劇透保護遮住。</p>
+            <p class="hint">事件裡以{keys.join('、')}的好感為條件的地方。點一列展開，看同一句和上層的其他條件；進度之後的會被劇透保護遮住。</p>
+            <button type="button" class="gate-all" data-gate-all aria-pressed="false">全部展開</button>
             <div class="gates">
               {gateGroups.map((grp) => (
-                <article class="gate-ev" data-spoiler-time={grp.time ? formatTime(grp.time) : undefined}>
-                  <h3>
+                <details class="gate-ev" data-spoiler-time={grp.time ? formatTime(grp.time) : undefined}>
+                  <summary>
                     <span class="when">{grp.time ? shortTime(grp.time) : '不限'}</span>
-                    <a href={gateHref(grp.items[0])}>{grp.title}</a>
-                    {eventById.get(grp.event)?.window && <span class="gwin">可觸發 {windowText(eventById.get(grp.event)!)}</span>}
-                  </h3>
-                  {grp.items.map((g) => (
-                    <div class:list={['gate', `k-${g.kind}`]}>
-                      <p class="gate-meta">
-                        <span class="kind">{GATE_KIND[g.kind]}</span>
-                        {g.stage && <a class="stage" href={gateHref(g)}>{g.stage}</a>}
-                      </p>
-                      {g.chain.length > 0 && (
-                        <ol class="chain" aria-label="前置條件">{g.chain.map((c) => <li>{c}</li>)}</ol>
-                      )}
-                      <div class="line rich" set:html={mark(g.html)} />
-                      {g.after && (
-                        <details class="after">
-                          <summary>後續發展</summary>
-                          <div class="rich" set:html={mark(g.after)} />
-                        </details>
-                      )}
-                    </div>
-                  ))}
-                </article>
+                    <span class="gtitle">{grp.title}</span>
+                    <span class="reqs-sum">{reqsOf(grp.items).map((r) => <span class="req">{r === '天命加值' ? r : `好感${r}`}</span>)}</span>
+                  </summary>
+                  <div class="gate-body">
+                    <p class="gate-top">
+                      {eventById.get(grp.event)?.window && <span class="gwin">可觸發 {windowText(eventById.get(grp.event)!)}</span>}
+                      <a href={gateHref(grp.items[0])}>看事件 →</a>
+                    </p>
+                    {grp.items.map((g) => (
+                      <div class:list={['gate', `k-${g.kind}`]}>
+                        <p class="gate-meta">
+                          <span class="kind">{GATE_KIND[g.kind]}</span>
+                          {g.stage && <a class="stage" href={gateHref(g)}>{g.stage}</a>}
+                        </p>
+                        {g.chain.length > 0 && (
+                          <ol class="chain" aria-label="前置條件">{g.chain.map((c) => <li>{c}</li>)}</ol>
+                        )}
+                        <div class="line rich" set:html={mark(g.html)} />
+                        {g.after && (
+                          <details class="after">
+                            <summary>後續發展</summary>
+                            <div class="rich" set:html={mark(g.after)} />
+                          </details>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </details>
               ))}
             </div>
           </section>
@@ -164,6 +190,17 @@ const gateHref = (g: Gate) => eventUrl(g.event) + (g.anchor ? `#${encodeURICompo
   </div>
 </Base>
 
+<script>
+  // 好感相關事件：全部展開／收合
+  const btn = document.querySelector<HTMLButtonElement>('[data-gate-all]');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-pressed') !== 'true';
+    document.querySelectorAll<HTMLDetailsElement>('#gates .gate-ev').forEach((d) => (d.open = open));
+    btn.setAttribute('aria-pressed', String(open));
+    btn.textContent = open ? '全部收合' : '全部展開';
+  });
+</script>
+
 <style>
   .page { padding-block: 28px 64px; display: flex; flex-direction: column; gap: 20px; }
   .crumb { font-size: 14px; color: var(--muted); }
@@ -200,13 +237,27 @@ const gateHref = (g: Gate) => eventUrl(g.event) + (g.anchor ? `#${encodeURICompo
   .toc { display: flex; flex-wrap: wrap; gap: 6px; }
   .toc a { font-size: 13px; padding: 4px 12px; border-radius: 999px; background: var(--ink-3); border: 1px solid var(--line); color: var(--paper-2); }
   .gates { display: flex; flex-direction: column; gap: 10px; }
-  .gate-ev { padding: 12px 16px; background: var(--ink-3); border: 1px solid var(--line); border-radius: 10px; display: flex; flex-direction: column; gap: 10px; }
-  .gate-ev h3 { margin: 0; display: flex; gap: 10px; align-items: baseline; font-family: var(--sans); font-size: 16px; }
-  .gate-ev h3 { flex-wrap: wrap; }
-  .gate-ev h3 a { color: var(--paper); }
+  .gates { gap: 6px !important; }
+  .gate-ev { background: var(--ink-3); border: 1px solid var(--line); border-radius: 10px; }
+  .gate-ev > summary {
+    list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px;
+    padding: 10px 14px 10px 34px; position: relative; min-height: 44px; -webkit-tap-highlight-color: transparent;
+  }
+  .gate-ev > summary::-webkit-details-marker { display: none; }
+  .gate-ev > summary::before { content: '▸'; position: absolute; left: 14px; top: 10px; color: var(--muted); transition: transform .15s; }
+  .gate-ev[open] > summary::before { transform: rotate(90deg); }
+  .gate-ev > summary:hover .gtitle { color: var(--amber); }
+  .gtitle { font-size: 16px; font-weight: 700; color: var(--paper); }
+  .reqs-sum { display: flex; flex-wrap: wrap; gap: 4px; margin-left: auto; }
+  .req { font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid #6b5a3e; color: var(--amber); background: #2a2216; white-space: nowrap; }
+  .gate-body { padding: 0 16px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .gate-top { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 14px; }
+  .gate-top a { color: var(--amber); }
+  .gate-all { align-self: flex-start; margin: 0 0 8px; min-height: 36px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--line-2); background: transparent; color: var(--paper-2); font: inherit; font-size: 14px; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { .gate-ev > summary::before { transition: none; } }
   .gwin { font-size: 12px; font-weight: 400; padding: 1px 8px; border: 1px solid #7a3a2c; border-radius: 999px; color: #f0b9a8; background: #2a1814; }
   .gate { display: flex; flex-direction: column; gap: 4px; padding-top: 8px; border-top: 1px dashed var(--line); }
-  .gate-ev h3 + .gate { border-top: 0; padding-top: 0; }
+  .gate-top + .gate { border-top: 0; padding-top: 0; }
   .gate-meta { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; }
   .kind { padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--paper-2); }
   .k-trigger .kind, .k-story .kind { border-color: #6b5a3e; color: var(--amber); }
