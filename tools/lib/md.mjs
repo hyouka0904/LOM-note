@@ -29,6 +29,8 @@ export function preprocess(src) {
   s = s.replace(/<!--[\s\S]*?-->/g, '');
   s = s.replace(/^#\s+\{\{.*\}\}\s*$/gm, '');
   s = s.replace(/\{\{[^}]*\}\}/g, '');
+  // 原 wiki 列表頁開頭的「防劇透唐嬌嬌鎮樓」（原本下面接一張圖，本站不放圖）
+  s = s.replace(/^(#+\s*)?防劇透.*鎮樓[:：]?\s*$/gm, '');
   s = s.replace(/^#\s+.+$/m, (h) => (/^#\s/.test(h) ? '' : h)); // 頁面標題由本站版面顯示
   // 自閉合的元件 <X ... /> → <X ...></X>（HTML 解析器不認自閉合）
   s = s.replace(/<([A-Z][\w-]*)((?:[^>"'`]|"[^"]*"|'[^']*'|`[^`]*`)*?)\/>/g, '<$1$2></$1>');
@@ -186,8 +188,16 @@ export function renderWiki(src, link) {
         if (/^https?:/.test(to) && !to.includes('/LOM-note/')) Object.assign(next, { target: '_blank', rel: 'noopener' });
       }
       if (/^h[2-4]$/.test(node.tagName)) {
+        // VitePress 自訂錨點：## 標題 {#錨點}
+        let custom = null;
+        const last = node.children?.at(-1);
+        const cm = last?.type === 'text' ? /\s*\{#([^}]+)\}\s*$/.exec(last.value) : null;
+        if (cm) {
+          custom = cm[1];
+          last.value = last.value.slice(0, cm.index);
+        }
         const text = textOf(node).trim();
-        let id = slugify(text) || 'section';
+        let id = custom ?? (slugify(text) || 'section');
         const n = used.get(id) ?? 0;
         used.set(id, n + 1);
         if (n) id = `${id}-${n}`;

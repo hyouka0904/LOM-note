@@ -25,7 +25,7 @@ export const HUB = [
       { title: '秘笈列表', path: 'system/books', children: 'system/books', desc: '每本秘笈的種類、武學點、價格、素質與條件。' },
       { title: '技能效果', path: 'system/skill', desc: '戰鬥技能與天賦的效果。' },
       { title: '隱藏參數列表', path: 'system/hidden-params', desc: '遊戲不會直接顯示的數值與旗標。' },
-      { title: '對戰指南', path: 'system/engagement/battle-ui', children: 'system/engagement', desc: '對戰介面、指令、狀態與小建議。' },
+      { title: '對戰指南', path: 'system/engagement/battle-commands', children: 'system/engagement', exclude: ['system/engagement/battle-ui'], desc: '對戰指令、技能、狀態與小建議。' },
       { title: '開發項目路線圖', path: 'system/forge-roadmap', desc: '鍛冶場、煉丹房的開發樹與數值。' },
       { title: '道具列表', path: 'system/items', children: 'system/items', desc: '道具的效果與取得方式。' },
       { title: '養成指令', path: 'system/training', children: 'system/training', desc: '各設施的養成指令與隨機事件。' },
@@ -72,6 +72,8 @@ export function collectPaths(docs) {
       }
     }
   }
+  // 使用者要求不收的頁面
+  for (const g of HUB) for (const e of g.entries) for (const x of e.exclude ?? []) out.delete(x);
   return [...out].filter((p) => fileOf(docs, p));
 }
 

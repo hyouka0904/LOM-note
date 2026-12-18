@@ -53,9 +53,12 @@
     },
     {
      "title": "對戰指南",
-     "path": "system/engagement/battle-ui",
+     "path": "system/engagement/battle-commands",
      "children": "system/engagement",
-     "desc": "對戰介面、指令、狀態與小建議。"
+     "exclude": [
+      "system/engagement/battle-ui"
+     ],
+     "desc": "對戰指令、技能、狀態與小建議。"
     },
     {
      "title": "開發項目路線圖",
@@ -1394,11 +1397,6 @@
   {
    "path": "system/engagement/battle-tips",
    "title": "小建議",
-   "description": "戰你娘親"
-  },
-  {
-   "path": "system/engagement/battle-ui",
-   "title": "對戰介面",
    "description": "戰你娘親"
   },
   {
