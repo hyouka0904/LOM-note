@@ -36,9 +36,8 @@ export const HUB = [
   {
     name: '事件',
     entries: [
-      { title: '劇情攻略彙總', path: 'event/guide-list', children: ['event/guide', 'event/stories', 'event/detailed_description'], desc: '主線與大型事件的攻略文章。' },
-      { title: '事件列表', path: 'event/story-simple-table', desc: '原 wiki 的主支線簡易表格。本站的事件頁在「事件」。' },
-      { title: '開幕前史年表', path: 'event/pre-game-timeline', desc: '遊戲開始之前的江湖大事。' },
+
+      { title: '開幕前史年表', path: 'event/pre-game-timeline', children: 'event/stories', desc: '遊戲開始之前的江湖大事與往事。' },
       { title: '風雲史（成就）', path: 'event/achievements', desc: '成就與達成條件。' },
       { title: '生死簿（驟死結局）', path: 'event/badends', children: 'event/badends', desc: '每個驟死結局的條件。' },
       { title: '汗青書（結局）', path: 'event/ends', children: 'event/ends', desc: '每個結局的條件與分歧。' },

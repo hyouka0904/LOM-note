@@ -58,7 +58,7 @@ export function makeLinker({ wikiBase, resolveEvent, resolveTitle = () => null, 
       // 本站有的頁面（人物、參考條目）連到本站
       const m = /^([^#?]*?)(?:\.md|\.html)?\/?(#.*)?$/.exec(decodeURI(href));
       const local = m ? resolvePath(m[1].replace(/^\/+/, '').replace(/\/index$/, '')) : null;
-      if (local) return local + (m[2] ? encodeURI(m[2]).replace(/%25/g, '%') : '');
+      if (local) return local.includes('#') ? local : local + (m[2] ? encodeURI(m[2]).replace(/%25/g, '%') : '');
       return wikiBase.replace(/\/$/, '') + href;
     }
     return href;

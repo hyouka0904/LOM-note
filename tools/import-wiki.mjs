@@ -69,6 +69,17 @@ const wikiPaths = new Set(
   ),
 );
 const wikiUrl = (p) => `${BASE}wiki/${p}/`;
+// 原 wiki 的劇情攻略整理到本站頁面：月份攻略在事件列表各月、重點攻略在路線總覽之下
+const GUIDE_MONTH = /^event\/guide\/(\d)-(\d\d)$/;
+const GUIDE_KEY = /^event\/detailed_description\/(.+)$/;
+const localOf = (rel) => {
+  let m = GUIDE_MONTH.exec(rel);
+  if (m) return `${BASE}events/#y${m[1]}m${Number(m[2])}`;
+  m = GUIDE_KEY.exec(rel);
+  if (m && existsSync(join(wikiDir, 'docs', `${rel}.md`))) return `${BASE}routes/guides/${m[1]}/`;
+  if (rel === 'event/story-simple-table' || rel === 'event/guide-list' || rel === 'event/guide') return `${BASE}events/`;
+  return wikiPaths.has(rel) ? wikiUrl(rel) : null;
+};
 const link = makeLinker({
   wikiBase: WIKI_BASE,
   resolveEvent: (id) => (ids.has(id) ? `${BASE}events/${encodeURIComponent(id)}/` : null),
@@ -80,7 +91,9 @@ const link = makeLinker({
     const p = wikiTitles.get(title);
     if (!p) return null;
     const rel = p.replace(/^\/+/, '').replace(/\/$/, '');
-    return (wikiPaths.has(rel) ? wikiUrl(rel) : WIKI_BASE + p) + (hash ? `#${hash}` : '');
+    const local = localOf(rel);
+    if (local) return local.includes('#') ? local : local + (hash ? `#${hash}` : '');
+    return WIKI_BASE + p + (hash ? `#${hash}` : '');
   },
   resolvePath: (p) => {
     const ev = /^event\/simple\/(.+)$/.exec(p);
@@ -88,7 +101,7 @@ const link = makeLinker({
     const ch = /^people\/characters\/([^/]+)$/.exec(p);
     if (ch && personFiles.some((f) => f.id === ch[1])) return `${BASE}characters/${ch[1]}/`;
     if (p === 'people/characters') return `${BASE}characters/`;
-    return wikiPaths.has(p) ? wikiUrl(p) : null;
+    return localOf(p);
   },
 });
 
@@ -270,6 +283,20 @@ for (const p of wikiPaths) {
   writeFileSync(join(wikiOut, 'pages', `${p.replace(/\//g, '__')}.json`), JSON.stringify(page) + '\n');
   wikiMeta.push({ path: p, title: page.title, description: page.description });
 }
+// ---------- 劇情攻略（原 wiki「劇情攻略彙總」，整理到事件列表與路線總覽） ----------
+const guides = { months: {}, pages: [] };
+for (const f of readdirSync(join(docsDir, 'event/guide')).filter((f) => /^\d-\d\d\.md$/.test(f)).sort()) {
+  const key = f.replace(/\.md$/, '');
+  const page = await importPage(docsDir, `event/guide/${key}`, link);
+  guides.months[key] = { title: page.title, html: page.html };
+}
+for (const f of readdirSync(join(docsDir, 'event/detailed_description')).filter((f) => f.endsWith('.md')).sort()) {
+  const slug = f.replace(/\.md$/, '');
+  const page = await importPage(docsDir, `event/detailed_description/${slug}`, link);
+  guides.pages.push({ slug, title: page.title, description: page.description, html: page.html, headings: page.headings });
+}
+writeFileSync(join(ROOT, 'src/data/guides.json'), JSON.stringify(guides) + '\n');
+
 wikiMeta.sort((a, b) => a.path.localeCompare(b.path, 'en', { numeric: true }));
 writeFileSync(join(wikiOut, 'index.json'), JSON.stringify({ hub: HUB, pages: wikiMeta }, null, 1) + '\n');
 
@@ -309,6 +336,7 @@ ${list(noWindow)}
 `,
 );
 
+console.log(`劇情攻略：月份 ${Object.keys(guides.months).length} 篇、重點 ${guides.pages.length} 篇`);
 console.log(`人物 ${people.length} 位，參考條目 ${wikiMeta.length} 頁`);
 console.log(`結緣攻略 ${pursuits.length} 位，${pursuits.reduce((n, p) => n + p.steps.length, 0)} 個步驟`);
 console.log(`事件 ${index.length} 個，有流程圖 ${index.filter((e) => e.hasGraph).length} 個`);

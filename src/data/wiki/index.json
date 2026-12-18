@@ -93,24 +93,10 @@
    "name": "事件",
    "entries": [
     {
-     "title": "劇情攻略彙總",
-     "path": "event/guide-list",
-     "children": [
-      "event/guide",
-      "event/stories",
-      "event/detailed_description"
-     ],
-     "desc": "主線與大型事件的攻略文章。"
-    },
-    {
-     "title": "事件列表",
-     "path": "event/story-simple-table",
-     "desc": "原 wiki 的主支線簡易表格。本站的事件頁在「事件」。"
-    },
-    {
      "title": "開幕前史年表",
      "path": "event/pre-game-timeline",
-     "desc": "遊戲開始之前的江湖大事。"
+     "children": "event/stories",
+     "desc": "遊戲開始之前的江湖大事與往事。"
     },
     {
      "title": "風雲史（成就）",
@@ -248,41 +234,6 @@
    "path": "event/badends/badend-84",
    "title": "生死簿84：被嚇死",
    "description": "生死簿84：被嚇死"
-  },
-  {
-   "path": "event/detailed_description/3-08-1-四師兄遠遊經商",
-   "title": "四師兄遠遊經商",
-   "description": "四師兄遠遊經商"
-  },
-  {
-   "path": "event/detailed_description/3-08-2-武林大會",
-   "title": "武林大會篇",
-   "description": "簡易事件表詳細說明"
-  },
-  {
-   "path": "event/detailed_description/3-10-2-客棧歸途",
-   "title": "客棧歸途篇",
-   "description": "簡易事件表詳細說明"
-  },
-  {
-   "path": "event/detailed_description/3-12-1-眾人的決策",
-   "title": "眾人的決策",
-   "description": "眾人的決策"
-  },
-  {
-   "path": "event/detailed_description/4-01-2-唐門圍攻戰",
-   "title": "唐門圍攻戰",
-   "description": "唐門圍攻戰"
-  },
-  {
-   "path": "event/detailed_description/4-02-2-東西武林盟會戰",
-   "title": "東西武林盟會戰",
-   "description": "東西武林盟會戰"
-  },
-  {
-   "path": "event/detailed_description/4-02-2-飛俠歸來",
-   "title": "飛俠歸來",
-   "description": "飛俠歸來"
   },
   {
    "path": "event/ends",
@@ -580,86 +531,6 @@
    "description": "汗青書66：青山仍在"
   },
   {
-   "path": "event/guide-list",
-   "title": "劇情攻略彙總",
-   "description": "劇情攻略彙總"
-  },
-  {
-   "path": "event/guide/1-04",
-   "title": "第一年四月",
-   "description": "第一年四月"
-  },
-  {
-   "path": "event/guide/1-05",
-   "title": "第一年五月",
-   "description": "第一年五月"
-  },
-  {
-   "path": "event/guide/1-06",
-   "title": "第一年六月",
-   "description": "第一年六月"
-  },
-  {
-   "path": "event/guide/1-07",
-   "title": "第一年七月",
-   "description": "第一年七月"
-  },
-  {
-   "path": "event/guide/1-08",
-   "title": "第一年八月",
-   "description": "第一年八月"
-  },
-  {
-   "path": "event/guide/1-09",
-   "title": "第一年九月",
-   "description": "第一年九月"
-  },
-  {
-   "path": "event/guide/1-10",
-   "title": "第一年十月",
-   "description": "第一年十月"
-  },
-  {
-   "path": "event/guide/1-11",
-   "title": "第一年十一月",
-   "description": "第一年十一月"
-  },
-  {
-   "path": "event/guide/1-12",
-   "title": "第一年十二月",
-   "description": "第一年十二月"
-  },
-  {
-   "path": "event/guide/2-01",
-   "title": "第二年一月",
-   "description": "第二年一月"
-  },
-  {
-   "path": "event/guide/2-02",
-   "title": "第二年二月",
-   "description": "第二年二月"
-  },
-  {
-   "path": "event/guide/2-03",
-   "title": "第二年三月",
-   "description": "第二年三月"
-  },
-  {
-   "path": "event/guide/2-04",
-   "title": "第二年四月",
-   "description": "第二年四月"
-  },
-  {
-   "path": "event/guide/2-05",
-   "title": "第二年五月",
-   "description": "第二年五月"
-  },
-  {
-   "path": "event/guide/2-06",
-   "title": "第二年六月",
-   "description": "第二年六月"
-  },
-  {
    "path": "event/pre-game-timeline",
    "title": "開幕前史年表",
    "description": "本頁彙整故事開始前(序章「你，聽過唐門嗎？」以前)已經發生的江湖大事。這些事件散見於各人物、陣營頁面中「二十年前」之類的回顧敘述，本頁依時間先後重新整理，方便理解各陣營現況的來由。 時間標記維持原文的"
@@ -718,11 +589,6 @@
    "path": "event/stories/青城論道",
    "title": "青城論道",
    "description": "距今二十多年前，崆峒 火龍仙君 、全真 丘處機 、 郝大通 、青城 鄒博 、 趙逵 ，曾經齊聚一堂，談經論道。 辯論會中，鄒掌門與郝道長相談甚歡，一見如故。鄒掌門遂將符籙法術傳授郝真人，而郝道長則報以"
-  },
-  {
-   "path": "event/story-simple-table",
-   "title": "事件列表",
-   "description": "本表內各條目整理遊戲中各事件的詳細流程。 如需參考重要分歧的劇情攻略指引，請見 「劇情攻略彙總」 條目。 任意時間 變心夢 三師兄閒聊 四師兄閒聊 第一年 為節省版面，本表以月/旬方式呈現。 月份 上"
   },
   {
    "path": "people/factions",

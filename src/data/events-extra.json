@@ -1,0 +1,7 @@
+{
+  "note": "手寫。原 wiki「事件列表」裡有、但不是事件頁的項目（連到資料庫的條目）。time 是 年-月-旬。",
+  "items": [
+    { "title": "四師兄兜售", "time": "1-05-1", "wiki": "system/pinball", "hash": "四師兄兜售", "tag": "彈珠台" },
+    { "title": "修理彈珠檯", "time": "2-10-2", "wiki": "system/pinball", "hash": "修理彈珠檯", "tag": "彈珠台" }
+  ]
+}

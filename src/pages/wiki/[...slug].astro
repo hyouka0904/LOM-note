@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { pageByPath, entryOf, childrenOf, entryUrl, wikiUrl, type WikiPage } from '../../lib/wiki';
 import { url } from '../../lib/url';
 import BookList from '../../components/BookList.astro';
+import '../../styles/wiki.css';
 
 export function getStaticPaths() {
   return [...pageByPath.values()].map((p) => ({ params: { slug: p.path }, props: { page: p } }));
@@ -128,47 +129,3 @@ const [htmlBefore, htmlAfter] = page.books ? page.html.split('<p>BOOKLIST_SLOT</
   }
 </style>
 
-<style is:global>
-  /* 原 wiki 內容 */
-  .wiki { line-height: 1.85; overflow-wrap: anywhere; }
-  .wiki h2 { font-family: var(--serif); font-size: 24px; margin: 32px 0 10px; padding-top: 14px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
-  .wiki h3 { font-size: 18px; color: var(--gold); margin: 24px 0 8px; scroll-margin-top: 16px; font-family: var(--sans); font-weight: 500; }
-  .wiki h4 { font-size: 16px; color: var(--paper-2); margin: 18px 0 6px; scroll-margin-top: 16px; }
-  .wiki > :first-child { margin-top: 0; }
-  .wiki p { margin: 0 0 12px; }
-  .wiki a { color: var(--amber); }
-  .wiki ul, .wiki ol { margin: 0 0 12px; padding-left: 1.4em; }
-  .wiki li { margin: 2px 0; }
-  .wiki blockquote { margin: 0 0 14px; padding: 10px 16px; border-left: 3px solid var(--line-2); color: var(--paper-2); background: var(--ink-2); border-radius: 0 8px 8px 0; }
-  .wiki blockquote.ending-text { font-family: var(--serif); font-size: 17px; line-height: 2.1; border-left-color: var(--gold); padding: 16px 22px; }
-  .wiki .table-wrap { overflow-x: auto; margin: 0 0 16px; border: 1px solid var(--line); border-radius: 10px; }
-  .wiki table { border-collapse: collapse; width: 100%; font-size: 15px; }
-  .wiki th, .wiki td { padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; min-width: 4em; }
-  .wiki th { background: var(--ink-3); color: var(--paper-2); font-weight: 500; white-space: nowrap; }
-  .wiki tr:last-child td { border-bottom: 0; }
-  .wiki tr[hidden] { display: none; }
-  .wiki td + td, .wiki th + th { border-left: 1px solid var(--line); }
-  .wiki .table-filter { display: flex; align-items: center; gap: 10px; margin: 4px 0 8px; }
-  .wiki .table-filter input {
-    flex: 1; max-width: 360px; min-height: 40px; padding: 0 12px; font: inherit; font-size: 14px; color: var(--paper);
-    background: var(--ink-2); border: 1px solid var(--line-2); border-radius: 8px;
-  }
-  .wiki .table-filter span { font-size: 13px; color: var(--muted); }
-  .wiki .callout { margin: 0 0 16px; padding: 12px 16px; border-radius: 10px; background: var(--ink-3); border: 1px solid var(--line-2); }
-  .wiki .callout.warning, .wiki .callout.danger { border-color: #6b3a2c; background: #241713; }
-  .wiki .callout-title { font-weight: 700; color: var(--amber); margin-bottom: 4px; }
-  .wiki details { margin: 0 0 14px; padding: 8px 14px; background: var(--ink-3); border: 1px solid var(--line); border-radius: 10px; }
-  .wiki details > summary { cursor: pointer; color: var(--amber); min-height: 32px; }
-  .wiki .tab { margin: 0 0 14px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; }
-  .wiki .tab-title { font-weight: 700; color: var(--gold); margin-bottom: 6px; }
-  .wiki .icon-label { font-size: 13px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--paper-2); white-space: nowrap; }
-  .wiki .footnotes { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 24px; padding-top: 8px; }
-  .wiki .footnotes h2 { font-size: 15px; border: 0; margin: 0 0 6px; padding: 0; font-family: var(--sans); color: var(--muted); }
-  .wiki sup a { text-decoration: none; }
-  .wiki hr { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
-  .wiki code { background: var(--ink-4); padding: 1px 6px; border-radius: 4px; font-size: .9em; }
-  @media (max-width: 640px) {
-    .wiki table { font-size: 14px; }
-    .wiki th, .wiki td { padding: 6px 8px; }
-  }
-</style>
