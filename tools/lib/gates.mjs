@@ -4,7 +4,6 @@
 const CMP = '[≧≥>＞<＜≦≤]';
 const HIT = new RegExp(`好感(?:度|總和)?\\s*(?:${CMP}|[（(]?(?:正向|負向)補正|\\d+(?:\\.\\d+)?\\s*星?\\s*(?:以上|以下))`);
 const BONUS = /加值[：:][^。；;\n]*?好感/;
-const DELIM = /[，,；;：:（()）→「」\s且或若、\]【】•]/;
 
 const decode = (s) =>
   s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
@@ -20,24 +19,20 @@ export const plain = (html) => decode(String(html ?? '').replace(/<[^>]+>/g, '')
  */
 export function gatedNames(text, names) {
   const out = new Set();
-  const take = (chunk) => {
-    let rest = chunk;
-    for (const n of names) {
-      if (rest.includes(n)) {
-        out.add(n);
-        rest = rest.split(n).join('');
-      }
-    }
-  };
   for (const m of text.matchAll(/好感/g)) {
     const after = text.slice(m.index);
-    const before = text.slice(0, m.index);
     const bonus = BONUS.test(text.slice(Math.max(0, m.index - 40), m.index + 4));
     if (!HIT.test(after.slice(0, 12)) && !bonus) continue;
-    // 往前找到斷句的地方；「+」連起來的名字一起算
-    let i = before.length;
-    while (i > 0 && !DELIM.test(before[i - 1])) i--;
-    take(before.slice(i));
+    // 名字要緊接在「好感」前面；「李富貴+樊嘯天好感」用 + 連起來的一起算
+    let rest = text.slice(0, m.index);
+    for (;;) {
+      const n = names.find((x) => rest.endsWith(x));
+      if (!n) break;
+      out.add(n);
+      rest = rest.slice(0, -n.length);
+      if (!/[+＋]$/.test(rest)) break;
+      rest = rest.slice(0, -1);
+    }
   }
   return out;
 }

@@ -36,3 +36,9 @@ test('「XX好感15以上」與稱呼', () => {
   const g = collectGates([ev], [{ id: 'brother4', name: '唐惟元' }]);
   assert.equal(g.brother4[0].kind, 'trigger');
 });
+
+test('名字要緊接在好感前面', () => {
+  const ns = ['虞小梅', '郁竹', '火閃電', '瑞笙'];
+  assert.deepEqual([...gatedNames('🚩虞小梅在唐門🚩郁竹在唐門郁竹好感≥50時間範圍內', ns)], ['郁竹']);
+  assert.deepEqual([...gatedNames('🚩向火閃電討教≥2瑞笙好感≥7點選鶴崖', ns)], ['瑞笙']);
+});
