@@ -55,6 +55,11 @@ const COVERED_GUIDES = {
   '3-10-2-客棧歸途': '3-10-2-啟程返家',
   '3-12-1-眾人的決策': '3-12-1-武林盟對策',
 };
+// 與遊戲資料（解包 1.0.6001.4）比對後確認 wiki 寫錯的觸發條件：依遊戲資料改寫
+const CONDITION_FIXES = {
+  // 遊戲 S0022_01「出公差」：固定一年九月中旬觸發，沒有好感條件；wiki 這格誤抄了「下山買牛」（四師兄好感≥15）的條件
+  '1-09-2-四師兄抓公差': { from: '四師兄好感5以上自動觸發<br>最快第一年四月下旬觸發', to: '第一年九月中旬自動觸發（遊戲資料無好感條件）' },
+};
 // [[標題]] 的對照：人物頁連到本站，其他頁連到原 wiki
 const charDir = join(wikiDir, 'docs/people/characters');
 const personFiles = readdirSync(charDir)
@@ -191,6 +196,12 @@ for (const meta of metas) {
   }
 
   const rows = tables.flat();
+  const fix = CONDITION_FIXES[meta.id];
+  if (fix) {
+    const hit = rows.find((r) => r.condition?.includes(fix.from));
+    if (!hit) throw new Error(`CONDITION_FIXES: ${meta.id} 找不到「${fix.from}」`);
+    hit.condition = hit.condition.replace(fix.from, fix.to);
+  }
   const named = rows.filter((r) => r.name);
   const stageEdges = named.length > 1 ? stageGraph(named.map((r) => ({ name: r.name, anchor: r.anchor, links: r._links, condition: r._cond }))) : [];
   rows.forEach((r) => { delete r._links; delete r._cond; });
