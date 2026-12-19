@@ -106,7 +106,7 @@ export function toRich(raw, link) {
     return `${inner}${P.eff}${effs.length - 1}${P.end}`;
   });
   // 其他標籤一律拿掉，只留文字
-  s = s.replace(/<[^>]+>/g, '');
+  s = s.replace(/<\/?[A-Za-z][^>]*>/g, '');
   s = decode(s);
   // Markdown 粗體、清單符號
   s = s.replace(/\*\*([^*\n]+)\*\*/g, '$1');
