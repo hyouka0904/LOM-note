@@ -48,11 +48,11 @@ const flowOf = (p: Pursuit) => {
 // 流程圖一次露出全部步驟：以最後一步的時間當劇透門檻
 const lastTime = (p: Pursuit) => p.steps.flatMap((s) => s.windows.map((w) => w.from)).sort((a, b) => key(a) - key(b)).at(-1);
 ---
-<Base title="好感觸發表" description="活俠傳六位可結緣角色：每一步要在什麼時間、多少好感、觸發哪個事件。">
+<Base title="結緣攻略" description="活俠傳六位可結緣角色：每一步要在什麼時間、多少好感、觸發哪個事件。">
   <div class="wrap page" data-pagefind-body>
     <header class="head">
-      <h1>好感觸發表</h1>
-      <p>選角色，填上目前的好感與遊戲時間，每一步會標出可觸發、好感不足、快錯過或時間已過。資料整理自原 wiki 的結緣攻略。</p>
+      <h1>結緣攻略</h1>
+      <p>選角色看結緣流程圖；填上目前的好感與遊戲時間，每一步會標出可觸發、好感不足、快錯過或時間已過。資料整理自原 wiki 的結緣攻略。</p>
     </header>
 
     <div class="tabs" role="tablist" aria-label="角色">
@@ -105,7 +105,7 @@ const lastTime = (p: Pursuit) => p.steps.flatMap((s) => s.windows.map((w) => w.f
         </div>
 
         {flowOf(p) && (
-          <details class="flowbox" open>
+          <details class="flowbox" id={`${p.id}-flow`} open>
             <summary>結緣流程圖<span class="flow-hint">點方塊跳到該步驟</span></summary>
             <div data-spoiler-time={lastTime(p)}>
               <Flow nodes={flowOf(p)!.nodes} edges={flowOf(p)!.edges} label={`${p.name}結緣流程圖`} rankdir="TB" />
@@ -269,7 +269,7 @@ const lastTime = (p: Pursuit) => p.steps.flatMap((s) => s.windows.map((w) => w.f
     $('summary').textContent = parts.join('・') || '目前沒有可觸發的步驟';
   }
 
-  function select(id: string) {
+  function select(id: string, keepHash = false) {
     current = id;
     document.querySelectorAll<HTMLElement>('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.char === id)));
     document.querySelectorAll<HTMLElement>('.panel').forEach((p) => (p.hidden = p.id !== `panel-${id}`));
@@ -277,7 +277,7 @@ const lastTime = (p: Pursuit) => p.steps.flatMap((s) => s.windows.map((w) => w.f
     aff.value = range.value = String(v);
     saved.char = id;
     save();
-    history.replaceState(null, '', `#${encodeURIComponent(document.getElementById(`panel-${id}`)!.dataset.name!)}`);
+    if (!keepHash) history.replaceState(null, '', `#${encodeURIComponent(document.getElementById(`panel-${id}`)!.dataset.name!)}`);
     evaluate();
   }
 
@@ -308,9 +308,23 @@ const lastTime = (p: Pursuit) => p.steps.flatMap((s) => s.windows.map((w) => w.f
 
   // 初始：網址指定的角色 > 上次選的 > 第一位；時間：上次填的 > 劇透進度
   setNow(saved.now ?? loadSettings().progress);
-  const byHash = decodeURIComponent(location.hash.slice(1));
-  const fromHash = [...document.querySelectorAll<HTMLElement>('.panel')].find((p) => p.dataset.name === byHash)?.id.replace('panel-', '');
-  select(fromHash ?? saved.char ?? document.querySelector<HTMLElement>('.tab')!.dataset.char!);
+  // 網址可以是 #角色名、#girl3、#girl3-flow（流程圖）或 #girl3-step-4（步驟）
+  const panelOf = (hash: string) =>
+    [...document.querySelectorAll<HTMLElement>('.panel')].find((p) => {
+      const id = p.id.replace('panel-', '');
+      return p.dataset.name === hash || id === hash || hash.startsWith(`${id}-`);
+    })?.id.replace('panel-', '');
+  const openHash = () => {
+    const hash = decodeURIComponent(location.hash.slice(1));
+    const pid = panelOf(hash);
+    if (!pid) return false;
+    select(pid, true);
+    const target = document.getElementById(hash);
+    if (target) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+    return true;
+  };
+  if (!openHash()) select(saved.char ?? document.querySelector<HTMLElement>('.tab')!.dataset.char!);
+  window.addEventListener('hashchange', openHash);
 </script>
 
 <style>
@@ -348,7 +362,7 @@ const lastTime = (p: Pursuit) => p.steps.flatMap((s) => s.windows.map((w) => w.f
   }
   .flow-hint { font-family: inherit; font-size: 13px; color: var(--muted); }
   .flowbox > div { padding: 0 12px 16px; }
-  .step { scroll-margin-top: 80px; }
+  .step, .flowbox { scroll-margin-top: 80px; }
   .step:target .step-inner { box-shadow: 0 0 0 2px var(--amber); }
   .summary { margin: 0; font-size: 15px; color: var(--paper); padding-bottom: 10px; }
 

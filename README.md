@@ -1,6 +1,6 @@
 # LOM-note
 
-活俠傳（Legend of Mortal）個人攻略筆記站：路線總覽、事件流程圖、好感觸發表。
+活俠傳（Legend of Mortal）個人攻略筆記站：路線總覽、事件流程圖、結緣攻略。
 **網站：[hyouka0904.github.io/LOM-note](https://hyouka0904.github.io/LOM-note/)**（合併到 `main` 後由 GitHub Actions 部署）
 
 - 開發計畫：[docs/PLAN.md](docs/PLAN.md)
