@@ -40,6 +40,14 @@ if (!wikiDir) {
 const simpleDir = join(wikiDir, 'docs/event/simple');
 const files = readdirSync(simpleDir).filter((f) => f.endsWith('.md') && !/old\.md$/.test(f)).sort();
 const metas = files.map(parseFilename).filter(Boolean);
+// 原 wiki 沒有、依遊戲解包資料（1.0.6001.4）補寫的事件：tools/game-events/*.md，格式同 wiki 簡易事件表
+const gameDir = join(ROOT, 'tools/game-events');
+for (const f of readdirSync(gameDir).filter((f) => f.endsWith('.md')).sort()) {
+  const m = parseFilename(f);
+  if (!m) throw new Error(`game-events 檔名不合格式：${f}`);
+  if (files.includes(f)) throw new Error(`game-events 與 wiki 重複：${f}`);
+  metas.push({ ...m, dir: gameDir });
+}
 const ids = new Set(metas.map((m) => m.id));
 // 原 wiki 的劇情攻略只有這幾篇在本站時間線找不到對應事件，收成事件補缺口；其餘劇情攻略的內容本站事件已涵蓋，不重複收
 const GAP_GUIDES = {
@@ -143,7 +151,7 @@ const events = [];
 const report = { noGraph: [], noTable: [], unrouted: [], rowsNoGraph: [], rows: 0 };
 
 for (const meta of metas) {
-  const src = readFileSync(join(simpleDir, `${meta.id}.md`), 'utf8');
+  const src = readFileSync(join(meta.dir ?? simpleDir, `${meta.id}.md`), 'utf8');
   const { data, body } = parseFrontmatter(src);
   const sections = [];
   const tables = [];
@@ -218,7 +226,7 @@ for (const meta of metas) {
   }
 
   const cols = routeCols.get(meta.id);
-  const segments = assignSegments(meta, cols, routes);
+  const segments = meta.dir ? (data.segments ?? []) : assignSegments(meta, cols, routes);
   const prefix = `${BASE}events/`;
   const children = allLinks
     .filter((l) => l.href.startsWith(prefix))
@@ -232,7 +240,7 @@ for (const meta of metas) {
     sections,
     rows,
     stageEdges,
-    source: `docs/event/simple/${meta.id}.md`,
+    source: meta.dir ? `game/${data.game}` : `docs/event/simple/${meta.id}.md`,
   };
   events.push({ event, meta, children, stages: named.length, hasGraph: graphEdges > 0 || stageEdges.length > 0 });
 }

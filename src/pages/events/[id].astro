@@ -45,6 +45,7 @@ const when = ev.time ? formatTime(ev.time) : undefined;
 const stages = ev.rows.filter((r) => r.name);
 const stageNodes = stages.map((r, i) => ({ id: `s${i}`, label: r.name!, kind: 'stage', href: `#${encodeURIComponent(r.anchor ?? r.name!)}` }));
 const stageEdges = ev.stageEdges.map((e) => ({ from: `s${e.from}`, to: `s${e.to}` }));
+const fromGame = ev.source.startsWith('game/');
 const wikiUrl = `https://smilin.net/LoM-wiki/event/simple/${encodeURIComponent(ev.id)}`;
 ---
 <Base title={ev.title} description={`活俠傳事件「${ev.title}」的流程圖與條件。`}>
@@ -58,6 +59,7 @@ const wikiUrl = `https://smilin.net/LoM-wiki/event/simple/${encodeURIComponent(e
       <h1>{ev.title}</h1>
       <p class="meta">
         <span>{ev.time ? timeLabel(ev.time) : '不限時間'}</span>
+        {fromGame && <span class="win" title="原 wiki 沒有，依遊戲解包資料整理">遊戲資料補充</span>}
         {win && <span class="win" title={meta?.window?.source === 'game' ? '遊戲解包資料的觸發時間' : '原 wiki「事件時間」'}>可觸發 {win}</span>}
         {ev.segments.map((s) => {
           const seg = segmentById.get(s);
@@ -121,9 +123,15 @@ const wikiUrl = `https://smilin.net/LoM-wiki/event/simple/${encodeURIComponent(e
       {prev ? <a href={eventUrl(prev.id)}><span>← 上一個</span>{prev.title}</a> : <span></span>}
       {next ? <a href={eventUrl(next.id)} class="next"><span>下一個 →</span>{next.title}</a> : <span></span>}
     </nav>
-    <p class="src">
-      內容轉換自 <a href={wikiUrl} target="_blank" rel="noopener">活俠傳 Wiki「{ev.title}」</a>（CC BY-NC-SA 4.0）。流程圖由程式依原文產生，可能有誤，請以文字版為準。
-    </p>
+    {fromGame ? (
+      <p class="src">
+        原 wiki 沒有這個事件。本頁依遊戲解包資料（1.0.6001.4，劇本 {ev.source.slice(5)}）整理，數值以遊戲資料為準。流程圖由程式依文字產生，可能有誤，請以文字版為準。
+      </p>
+    ) : (
+      <p class="src">
+        內容轉換自 <a href={wikiUrl} target="_blank" rel="noopener">活俠傳 Wiki「{ev.title}」</a>（CC BY-NC-SA 4.0）。流程圖由程式依原文產生，可能有誤，請以文字版為準。
+      </p>
+    )}
   </article>
 </Base>
 

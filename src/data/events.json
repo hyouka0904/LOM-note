@@ -5691,6 +5691,75 @@
   "timeNote": "第四年二月下旬(西武林線)。"
  },
  {
+  "id": "3-11-1-回憶過往",
+  "title": "回憶過往",
+  "time": {
+   "year": 3,
+   "month": 11,
+   "xun": 1
+  },
+  "segments": [
+   "x1"
+  ],
+  "stages": 0,
+  "hasGraph": true,
+  "window": {
+   "from": {
+    "year": 3,
+    "month": 11,
+    "xun": 1
+   },
+   "to": {
+    "year": 4,
+    "month": 1,
+    "xun": 1
+   },
+   "source": "game"
+  }
+ },
+ {
+  "id": "4-02-2-鍛冶場見小竹",
+  "title": "鍛冶場見小竹",
+  "time": {
+   "year": 4,
+   "month": 2,
+   "xun": 2
+  },
+  "segments": [
+   "e1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "4-02-3-決戰前下山",
+  "title": "決戰前下山",
+  "time": {
+   "year": 4,
+   "month": 2,
+   "xun": 3
+  },
+  "segments": [
+   "e1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
+  "id": "4-02-3-決戰前後山",
+  "title": "決戰前後山",
+  "time": {
+   "year": 4,
+   "month": 2,
+   "xun": 3
+  },
+  "segments": [
+   "e1"
+  ],
+  "stages": 0,
+  "hasGraph": true
+ },
+ {
   "id": "3-08-1-四師兄遠遊經商",
   "title": "四師兄遠遊經商",
   "time": {
