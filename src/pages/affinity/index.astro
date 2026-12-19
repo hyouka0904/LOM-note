@@ -3,6 +3,9 @@ import Base from '../../layouts/Base.astro';
 import affinityJson from '../../data/affinity.json';
 import { url } from '../../lib/url';
 import { shortTime } from '../../lib/data';
+import Flow from '../../components/Flow.astro';
+import flowJson from '../../data/affinity-flow.json';
+import type { FlowNode, FlowEdge } from '../../lib/flow';
 
 interface Step {
   order: number;
@@ -34,6 +37,16 @@ const MAX = key('4-05-3');
 const pct = (s: string) => ((key(s) - MIN) / (MAX - MIN)) * 100;
 const years = [1, 2, 3, 4].map((y) => ({ y, left: Math.max(0, pct(`${y}-01-1`)) }));
 const NUM = ['', '一', '二', '三', '四'];
+type FlowDef = { nodes: (FlowNode & { step?: number })[]; edges: FlowEdge[] };
+const flows = flowJson as unknown as Record<string, FlowDef>;
+const flowOf = (p: Pursuit) => {
+  const f = flows[p.id];
+  if (!f) return null;
+  const nodes = f.nodes.map(({ step, ...n }) => (step ? { ...n, kind: n.kind ?? 'stage', href: `#${p.id}-step-${step}` } : n));
+  return { nodes, edges: f.edges };
+};
+// 流程圖一次露出全部步驟：以最後一步的時間當劇透門檻
+const lastTime = (p: Pursuit) => p.steps.flatMap((s) => s.windows.map((w) => w.from)).sort((a, b) => key(a) - key(b)).at(-1);
 ---
 <Base title="好感觸發表" description="活俠傳六位可結緣角色：每一步要在什麼時間、多少好感、觸發哪個事件。">
   <div class="wrap page" data-pagefind-body>
@@ -91,11 +104,21 @@ const NUM = ['', '一', '二', '三', '四'];
           </div>
         </div>
 
+        {flowOf(p) && (
+          <details class="flowbox" open>
+            <summary>結緣流程圖<span class="flow-hint">點方塊跳到該步驟</span></summary>
+            <div data-spoiler-time={lastTime(p)}>
+              <Flow nodes={flowOf(p)!.nodes} edges={flowOf(p)!.edges} label={`${p.name}結緣流程圖`} rankdir="TB" />
+            </div>
+          </details>
+        )}
+
         <ol class="steps">
           {p.steps.map((s) => {
             const req = s.affinity.find((a) => a.who === p.name)?.value ?? null;
             return (
               <li
+                id={`${p.id}-step-${s.order}`}
                 class="step"
                 data-windows={JSON.stringify(s.windows)}
                 data-req={req ?? ''}
@@ -318,6 +341,15 @@ const NUM = ['', '一', '二', '三', '四'];
   }
   input[type='number'] { width: 76px; }
   .link { align-self: flex-start; padding: 4px 0; border: 0; background: none; color: var(--amber); font: inherit; font-size: 13px; cursor: pointer; }
+  .flowbox { margin-top: 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--ink-2); }
+  .flowbox > summary {
+    display: flex; align-items: baseline; gap: 12px; padding: 14px 18px; cursor: pointer;
+    font-family: var(--serif); font-size: 18px; color: var(--gold); -webkit-tap-highlight-color: transparent;
+  }
+  .flow-hint { font-family: inherit; font-size: 13px; color: var(--muted); }
+  .flowbox > div { padding: 0 12px 16px; }
+  .step { scroll-margin-top: 80px; }
+  .step:target .step-inner { box-shadow: 0 0 0 2px var(--amber); }
   .summary { margin: 0; font-size: 15px; color: var(--paper); padding-bottom: 10px; }
 
   .axis { position: relative; padding-top: 22px; }
