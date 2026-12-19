@@ -176,7 +176,8 @@ export function renderWiki(src, link) {
       const cls = (props.className ?? []).filter((c) => /^(callout|tip|info|warning|danger|note|callout-title|spo|icon-label|ending-text|tab|tab-title|ch-name|ch-meet|footnotes|data-footnote-backref)$/.test(c));
       if (cls.length) next.className = cls;
       if (props.dataSpoiler !== undefined) next.dataSpoiler = '';
-      if (props.id && /^(user-content-)?fn/.test(props.id)) next.id = props.id;
+      // 保留原文的錨點（註腳，以及 <td id="思想戰"> 這類給內文連結跳轉用的 id）
+      if (props.id && String(props.id).trim()) next.id = String(props.id).trim();
       if (node.tagName === 'a') {
         const href = String(props.href ?? '');
         const to = href ? link(href) : null;

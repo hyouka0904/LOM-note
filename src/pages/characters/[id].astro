@@ -13,11 +13,15 @@ const { p } = Astro.props as { p: Person };
 const evs = p.events.map((id) => eventById.get(id)).filter((e) => e !== undefined).sort(byTime);
 const factions = shownFactions(p);
 // 目錄只列第二層標題
-const toc = p.sections.map((s, i) => ({
-  ...s,
-  anchor: `s${i}`,
-  plain: s.title.replace(/<span class="spo"[^>]*>[\s\S]*?<\/span>/g, '（劇透）').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&'),
-}));
+// 錨點用標題文字（原 wiki 的內文連結 #標題 才跳得到）；重複或是劇透標題時改用編號
+const usedAnchors = new Set<string>(['notes', 'gates', 'events']);
+const toc = p.sections.map((s, i) => {
+  const plain = s.title.replace(/<span class="spo"[^>]*>[\s\S]*?<\/span>/g, '（劇透）').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
+  const text = s.title.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim();
+  const anchor = !text || /class="spo"/.test(s.title) || usedAnchors.has(text) ? `s${i}` : text;
+  usedAnchors.add(anchor);
+  return { ...s, anchor, plain };
+});
 const hasAside = p.info.length > 0 || p.groups.length > 0;
 // 好感門檻：依事件分組
 const gates = gatesById.get(p.id) ?? [];
@@ -72,7 +76,7 @@ const gateHref = (g: Gate) => eventUrl(g.event) + (g.anchor ? `#${encodeURICompo
           <p class="facs">{factions.map((f) => <span class="fac">{f}</span>)}</p>
         )}
         <p class="links">
-          {p.pursuit && <a href={url(`affinity/#${p.name}`)}>好感觸發表 →</a>}
+          {p.pursuit && <a href={url(`affinity/#${p.pursuit}-flow`)}>結緣攻略 →</a>}
           {gateEvents > 0 && <a href="#gates">好感相關事件（{gateEvents}）</a>}
           {evs.length > 0 && <a href="#events">相關事件（{evs.length}）</a>}
           <a href={`https://smilin.net/LoM-wiki/people/characters/${p.id}`} target="_blank" rel="noopener">原 wiki 人物頁</a>
@@ -173,6 +177,9 @@ const gateHref = (g: Gate) => eventUrl(g.event) + (g.anchor ? `#${encodeURICompo
             <section class="sec" id={s.anchor}>
               <h2 set:html={s.title} />
               {s.html && <div class="rich" set:html={s.html} />}
+              {p.pursuit && s.plain === '結緣過程' && (
+                <p class="flow-link"><a href={url(`affinity/#${p.pursuit}-flow`)}>看{p.name}的結緣流程圖 →</a></p>
+              )}
             </section>
           ) : (
             <section class="sub" id={s.anchor}>
@@ -180,6 +187,20 @@ const gateHref = (g: Gate) => eventUrl(g.event) + (g.anchor ? `#${encodeURICompo
               {s.html && <div class="rich" set:html={s.html} />}
             </section>
           ),
+        )}
+
+        {p.notes.length > 0 && (
+          <section class="sec notes" id="notes">
+            <h2>註腳</h2>
+            <ol class="fn-list">
+              {p.notes.map((n) => (
+                <li id={`fn-${n.id}`} value={Number(n.id) || undefined}>
+                  <span class="rich" set:html={n.html} />
+                  {n.ref && <a class="fn-back" href={`#fnref-${n.id}`} aria-label="回到內文">↩</a>}
+                </li>
+              ))}
+            </ol>
+          </section>
         )}
 
         <p class="src">
@@ -202,6 +223,16 @@ const gateHref = (g: Gate) => eventUrl(g.event) + (g.anchor ? `#${encodeURICompo
 </script>
 
 <style>
+  :global(.fn-ref) { font-size: 0.72em; line-height: 0; margin-left: 1px; }
+  :global(.fn-ref a) { color: var(--amber); text-decoration: none; padding: 0 1px; }
+  :global([id^='fnref-']) { scroll-margin-top: 90px; }
+  .fn-list { margin: 0; padding-left: 2.2em; display: flex; flex-direction: column; gap: 6px; color: var(--paper-2); font-size: 14px; }
+  .fn-list li { scroll-margin-top: 90px; border-radius: 6px; }
+  .fn-list li:target { background: #2a2216; outline: 1px solid var(--gold); }
+  .flow-link { margin: 12px 0 0; }
+  .flow-link a { display: inline-block; padding: 8px 14px; border: 1px solid var(--gold); border-radius: 999px; color: var(--amber); text-decoration: none; }
+  .fn-back { margin-left: 8px; color: var(--amber); text-decoration: none; }
+
   .page { padding-block: 28px 64px; display: flex; flex-direction: column; gap: 20px; }
   .crumb { font-size: 14px; color: var(--muted); }
   .crumb a, .links a, .src a, .rich :global(a), .rel :global(a), dd :global(a) { color: var(--amber); }

@@ -57,9 +57,10 @@ tags:
   assert.deepEqual(p.info, [{ k: '性別', v: '女' }]);
   assert.deepEqual(p.groups, [{ k: '關係', items: ['<a href="/c/master/">唐中翎</a> (掌門)'] }]);
   assert.ok(p.intro.startsWith('「區區一個外姓弟子」'));
-  assert.ok(p.intro.includes('（註1）'));
+  assert.ok(p.intro.includes('<sup class="fn-ref"><a href="#fn-1" id="fnref-1">[1]</a></sup>'));
   assert.deepEqual(p.sections.map((s) => [s.level, s.title]), [[2, '備註'], [3, '小節']]);
-  assert.ok(p.sections[1].html.includes('註1：出自劇情。'));
+  assert.ok(!p.sections[1].html.includes('出自劇情'));
+  assert.deepEqual(p.notes, [{ id: '1', html: '出自劇情。', ref: true }]);
 });
 
 test('parsePeopleIndex：名字、別名、勢力、分組', () => {
@@ -76,4 +77,20 @@ test('parsePeopleIndex：名字、別名、勢力、分組', () => {
     { name: '段智秀', alias: '南宮秀', factions: ['大理', '南宮世家'] },
   ]);
   assert.deepEqual(r.groups, [{ name: '三大世家', tags: ['蜀中唐門', '廣州唐門'] }]);
+});
+
+test('parsePerson：註腳的連結文字可以有跳脫的方括號', () => {
+  const src = `---
+title: 測試
+tags:
+    - 人物
+---
+
+說明。[^2]
+
+[^2]: PTT－[\\[活俠\\] 小知識](https://example.com/a)
+`;
+  const p = parsePerson(src, (h) => h, 'x');
+  assert.equal(p.notes[0].html, 'PTT－<a href="https://example.com/a" target="_blank" rel="noopener">[活俠] 小知識</a>');
+  assert.ok(p.intro.includes('href="#fn-2"'));
 });

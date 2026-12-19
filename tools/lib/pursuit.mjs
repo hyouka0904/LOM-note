@@ -1,4 +1,4 @@
-// 原 wiki 的「結緣攻略」頁（docs/event/pursuit/girlN.md） → 好感觸發表資料。
+// 原 wiki 的「結緣攻略」頁（docs/event/pursuit/girlN.md） → 結緣攻略頁資料。
 import { parseFrontmatter, toRich, eventLinks } from './wiki.mjs';
 
 const ZH = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10, 十一: 11, 十二: 12 };
@@ -57,7 +57,12 @@ export function findAffinity(text, names = []) {
   return [...best].map(([who, value]) => ({ who, value }));
 }
 
-export function parsePursuit(src, link, id, names = []) {
+export function parsePursuit(src, rawLink, id, names = []) {
+  // 原文的「#條件N」指向自己頁面的第 N 列：換成本站步驟卡片的錨點
+  const link = (h) => {
+    const m = /^#條件(\d+)$/.exec(h);
+    return m ? `#${id}-step-${m[1]}` : rawLink(h);
+  };
   const { data, body } = parseFrontmatter(src);
   const name = (data.title ?? '').replace(/結緣攻略$/, '');
   const [reqPart, ...rest] = body.split(/^##\s+結緣後改變的事件\s*$/m);

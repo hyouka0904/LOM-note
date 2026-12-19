@@ -21,6 +21,7 @@ import {
 } from './lib/wiki.mjs';
 import { assignSegments, routeColumns } from './lib/routes.mjs';
 import { parsePursuit } from './lib/pursuit.mjs';
+import { fixAnchors } from './lib/anchors.mjs';
 import { buildScriptGraph, hasScriptStyle } from './lib/script.mjs';
 import { parsePerson, parsePeopleIndex } from './lib/people.mjs';
 import { HUB, collectPaths, importPage, fileOf } from './lib/wikipages.mjs';
@@ -305,7 +306,7 @@ for (const { event, meta, stages, hasGraph } of events) {
 
 writeFileSync(join(ROOT, 'src/data/events.json'), JSON.stringify(index, null, 1) + '\n');
 
-// ---------- 結緣攻略 → 好感觸發表 ----------
+// ---------- 原 wiki 結緣攻略 → 本站結緣攻略頁 ----------
 const pursuitDir = join(wikiDir, 'docs/event/pursuit');
 const names = readdirSync(charDir)
   .filter((f) => f.endsWith('.md'))
@@ -347,6 +348,13 @@ writeFileSync(join(ROOT, 'src/data/characters.json'), JSON.stringify({ groups: p
 // 好感門檻：事件內容裡「某人好感 ≧ N」的地方，依人物整理
 const gates = collectGates(events.map((e) => e.event), people);
 for (const list of Object.values(gates)) list.sort((x, y) => (x.time ? x.time.year * 100 + x.time.month * 3 + x.time.xun : 1e5) - (y.time ? y.time.year * 100 + y.time.month * 3 + y.time.xun : 1e5) || x.event.localeCompare(y.event));
+// 好感列的內容取自事件頁，裡面「#階段」的連結是相對於那個事件頁的：補上事件網址
+for (const list of Object.values(gates))
+  for (const g of list) {
+    const abs = (html) => html.replace(/href="#/g, `href="${BASE}events/${encodeURIComponent(g.event)}/#`);
+    g.html = abs(g.html);
+    if (g.after) g.after = JSON.parse(abs(JSON.stringify(g.after)).replace(/href=\\"#/g, `href=\\"${BASE}events/${encodeURIComponent(g.event)}/#`));
+  }
 writeFileSync(join(ROOT, 'src/data/gates.json'), JSON.stringify(gates) + '\n');
 
 // ---------- 參考條目 ----------
@@ -356,11 +364,40 @@ mkdirSync(join(wikiOut, 'pages'), { recursive: true });
 const wikiMeta = [];
 for (const p of wikiPaths) {
   const page = await importPage(docsDir, p, link);
+  // 結緣攻略的「#條件N」：連到本站結緣攻略頁的對應步驟
+  const pursuitId = /^event\/pursuit\/(girl\d+)$/.exec(p)?.[1];
+  if (pursuitId) page.html = page.html.replace(/href="#(?:%E6%A2%9D%E4%BB%B6|條件)(\d+)"/g, (_, n) => `href="${BASE}affinity/#${pursuitId}-step-${n}"`);
   writeFileSync(join(wikiOut, 'pages', `${p.replace(/\//g, '__')}.json`), JSON.stringify(page) + '\n');
   wikiMeta.push({ path: p, title: page.title, description: page.description });
 }
 wikiMeta.sort((a, b) => a.path.localeCompare(b.path, 'en', { numeric: true }));
 writeFileSync(join(wikiOut, 'index.json'), JSON.stringify({ hub: HUB, pages: wikiMeta }, null, 1) + '\n');
+
+// ---------- 站內錨點檢查（見 tools/lib/anchors.mjs） ----------
+const idSets = new Map();
+const idsIn = (s) => new Set([...s.matchAll(/\bid=\\?"([^"\\]+)\\?"/g)].map((m) => m[1]));
+for (const f of readdirSync(outDir)) {
+  const ev = JSON.parse(readFileSync(join(outDir, f), 'utf8'));
+  const ids = idsIn(JSON.stringify(ev));
+  for (const r of ev.rows) if (r.anchor) ids.add(r.anchor);
+  for (const s of ev.sections) if (s.heading) ids.add(s.heading);
+  idSets.set(`events/${ev.id}`, ids);
+}
+for (const p of wikiPaths) idSets.set(`wiki/${p}`, idsIn(readFileSync(join(wikiOut, 'pages', `${p.replace(/\//g, '__')}.json`), 'utf8')));
+const eventByTitle = new Map(index.map((e) => [e.title, e.id]));
+const anchorStats = { fixed: 0, dropped: 0, retarget: 0, droppedList: [] };
+const anchorFiles = [
+  ...readdirSync(outDir).map((f) => join(outDir, f)),
+  ...readdirSync(join(wikiOut, 'pages')).map((f) => join(wikiOut, 'pages', f)),
+  join(ROOT, 'src/data/characters.json'),
+  join(ROOT, 'src/data/gates.json'),
+  join(ROOT, 'src/data/affinity.json'),
+];
+for (const f of anchorFiles) {
+  const before = readFileSync(f, 'utf8');
+  const after = fixAnchors(before, BASE, (p) => idSets.get(p) ?? null, eventByTitle, anchorStats);
+  if (after !== before) writeFileSync(f, after);
+}
 
 const noWindow = pursuits.flatMap((p) => p.steps.filter((s) => !s.windows.length).map((s) => `${p.name} 第 ${s.order} 步：${s.timeText}`));
 
@@ -395,10 +432,14 @@ ${list(report.unrouted)}
 
 ## 結緣步驟的時間無法換算（頁面上只顯示原文）
 ${list(noWindow)}
+
+## 對不到的站內錨點（已拿掉錨點，連到頁面開頭）
+${list([...new Set(anchorStats.droppedList)].sort())}
 `,
 );
 
 console.log(`好感門檻 ${Object.values(gates).reduce((n, l) => n + l.length, 0)} 筆，${Object.keys(gates).length} 位人物`);
+console.log(`站內錨點：修正 ${anchorStats.fixed}、改連事件 ${anchorStats.retarget}、對不到而拿掉 ${anchorStats.dropped}`);
 console.log(`人物 ${people.length} 位，參考條目 ${wikiMeta.length} 頁`);
 console.log(`結緣攻略 ${pursuits.length} 位，${pursuits.reduce((n, p) => n + p.steps.length, 0)} 個步驟`);
 console.log(`事件 ${index.length} 個，有流程圖 ${index.filter((e) => e.hasGraph).length} 個`);

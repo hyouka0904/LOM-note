@@ -15,6 +15,7 @@ export interface Person {
   info: { k: string; v: string }[];
   groups: { k: string; items: string[] }[];
   sections: { title: string; level: number; html: string }[];
+  notes: { id: string; html: string; ref: boolean }[];
   pursuit: string | null;
   events: string[];
 }

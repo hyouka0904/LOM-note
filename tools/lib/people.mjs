@@ -53,9 +53,25 @@ function cleanText(s) {
     .replace(/^:::.*$/gm, '')
     .replace(/<(Ch\w*|Info\w*|MarkdownWrapper|Girl\d*Icon|Badge)\b[^>]*\/>/g, '')
     .replace(/^>\s?/gm, '')
-    .replace(/~~([^~\n]+)~~/g, '$1')
-    .replace(/\[\^(\w+)\]:\s*/g, '註$1：')
-    .replace(/\[\^(\w+)\]/g, '（註$1）');
+    .replace(/~~([^~\n]+)~~/g, '$1');
+}
+
+// 註腳：原文的 [^n] 先換成私用區字元包住的記號，toRich 處理完再換成連結；
+// 「\[」「\]」（連結文字裡跳脫的方括號）也先藏起來，免得打斷 Markdown 連結
+const FN_L = '\uE010';
+const FN_R = '\uE011';
+const BR_L = '\uE001';
+const BR_R = '\uE002';
+const hideMarks = (s) => s.replace(/\\\[/g, BR_L).replace(/\\\]/g, BR_R).replace(/\[\^(\w+)\]/g, `${FN_L}$1${FN_R}`);
+
+/** 取出註腳定義（[^n]: 內容），回傳去掉定義的正文 */
+function takeNotes(body) {
+  const notes = [];
+  const rest = body.replace(/^\[\^(\w+)\]:[ \t]*(.*)$/gm, (_, id, text) => {
+    notes.push({ id, text });
+    return '';
+  });
+  return { rest, notes };
 }
 
 /**
@@ -64,7 +80,9 @@ function cleanText(s) {
  * @param {string} id 檔名（不含 .md）
  */
 export function parsePerson(src, link, id) {
-  const { data, body } = parseFrontmatter(src);
+  const { data, body: raw } = parseFrontmatter(src);
+  const taken = takeNotes(raw);
+  const body = hideMarks(taken.rest);
   const name = String(data.title ?? '').trim();
   const tags = Array.isArray(data.tags) ? data.tags.map(String) : [];
 
@@ -111,16 +129,36 @@ export function parsePerson(src, link, id) {
   // 沒有內容、也沒有子段落的標題拿掉
   const kept = sections.filter((s, i) => s.html || (s.level === 2 && sections[i + 1]?.level === 3));
 
+  // 記號換回：第一次出現的引用帶 id，註腳的「回到內文」連回這裡
+  const refSeen = new Set();
+  const fix = (html) =>
+    html
+      .replaceAll(BR_L, '[')
+      .replaceAll(BR_R, ']')
+      .replace(new RegExp(`${FN_L}(\\w+)${FN_R}`, 'g'), (_, n) => {
+        const first = !refSeen.has(n);
+        refSeen.add(n);
+        return `<sup class="fn-ref"><a href="#fn-${n}"${first ? ` id="fnref-${n}"` : ''}>[${n}]</a></sup>`;
+      });
+  const infoOut = info.filter((r) => r.k !== '稱號' || r.v.includes('<br>')).map((r) => ({ k: fix(r.k), v: fix(r.v) }));
+  const introOut = intro ? fix(toRich(intro, link).html) : '';
+  const groupsOut = groups.map((g) => ({ k: fix(g.k), items: g.items.map(fix) }));
+  const sectionsOut = kept.map((x) => ({ ...x, title: fix(x.title), html: fix(x.html) }));
+  const notes = taken.notes
+    .sort((a, b) => (Number(a.id) || 0) - (Number(b.id) || 0))
+    .map((n) => ({ id: n.id, html: fix(toRich(hideMarks(n.text), link).html), ref: refSeen.has(n.id) }));
+
   return {
     id,
     name,
     nameEn,
-    title: title.replace(/<[^>]+>/g, ''),
+    title: title.replace(/<[^>]+>/g, '').replace(new RegExp(`${FN_L}\\w+${FN_R}`, 'g'), '').replaceAll(BR_L, '[').replaceAll(BR_R, ']'),
     tags: tags.filter((t) => t !== '人物'),
-    intro: intro ? toRich(intro, link).html : '',
-    info: info.filter((r) => r.k !== '稱號' || r.v.includes('<br>')),
-    groups,
-    sections: kept,
+    intro: introOut,
+    info: infoOut,
+    groups: groupsOut,
+    sections: sectionsOut,
+    notes,
   };
 }
 

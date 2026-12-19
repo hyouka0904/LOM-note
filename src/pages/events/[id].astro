@@ -111,7 +111,7 @@ const wikiUrl = `https://smilin.net/LoM-wiki/event/simple/${encodeURIComponent(e
             <div class="wiki" set:html={s.html} />
           ) : (
             <section class="sec">
-              {s.heading && <h2>{s.heading}</h2>}
+              {s.heading && <h2 id={s.heading}>{s.heading}</h2>}
               {s.html && <div class="rich" set:html={s.html} />}
             </section>
           ),
