@@ -3,6 +3,7 @@
 活俠傳（Legend of Mortal）個人攻略筆記站：路線總覽、事件流程圖、結緣攻略。
 **網站：[hyouka0904.github.io/LOM-note](https://hyouka0904.github.io/LOM-note/)**（合併到 `main` 後由 GitHub Actions 部署）
 
+- 開發文件：[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)（架構、各功能實作、測試與資料更新）
 - 開發計畫：[docs/PLAN.md](docs/PLAN.md)
 - 交接紀錄：[HANDOFF.md](HANDOFF.md)
 
@@ -27,6 +28,11 @@ npm run import -- ../LoM-wiki
 
 匯入後看 `tools/import-report.md`，列出流程圖或路線判斷不出來的事件。
 主線路線圖 `src/data/routes.json` 是手寫的，不會被匯入覆蓋。
+
+## Developer Documentation
+
+For system architecture, module implementation, API specifications,
+and development guidelines, see the [Development Documentation](docs/DEVELOPMENT.md).
 
 ## 授權
 
