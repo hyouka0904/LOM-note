@@ -41,7 +41,7 @@ export const HUB = [
       { title: '風雲史（成就）', path: 'event/achievements', desc: '成就與達成條件。' },
       { title: '生死簿（驟死結局）', path: 'event/badends', children: 'event/badends', desc: '每個驟死結局的條件。' },
       { title: '汗青書（結局）', path: 'event/ends', children: 'event/ends', desc: '每個結局的條件與分歧。' },
-      { title: '夢境心上人', path: 'event/pursuit', children: 'event/pursuit', desc: '心上人機制與結緣攻略原文。' },
+      { title: '變心夢', pageTitle: '變心夢', path: 'event/pursuit', children: 'event/pursuit', desc: '心上人機制與結緣攻略原文。' },
     ],
   },
 ];
@@ -76,7 +76,7 @@ export function collectPaths(docs) {
   return [...out].filter((p) => fileOf(docs, p));
 }
 
-const resolveIncludes = (src, file, docs) =>
+export const resolveIncludes = (src, file, docs) =>
   src.replace(/<!--\s*@include:\s*([^\s]+?)\s*-->/g, (_, p) => {
     const f = p.startsWith('@/') ? join(docs, p.slice(2)) : join(dirname(file), p);
     return existsSync(f) ? readFileSync(f, 'utf8').replace(/^---\n[\s\S]*?\n---\n?/, '') : '';

@@ -24,7 +24,7 @@ import { parsePursuit } from './lib/pursuit.mjs';
 import { fixAnchors } from './lib/anchors.mjs';
 import { buildScriptGraph, hasScriptStyle } from './lib/script.mjs';
 import { parsePerson, parsePeopleIndex } from './lib/people.mjs';
-import { HUB, collectPaths, importPage, fileOf } from './lib/wikipages.mjs';
+import { HUB, collectPaths, importPage, fileOf, resolveIncludes } from './lib/wikipages.mjs';
 import { collectGates } from './lib/gates.mjs';
 import { parseWindow } from './lib/timewin.mjs';
 
@@ -92,10 +92,10 @@ const walk = (dir, rel) => {
 };
 walk(join(wikiDir, 'docs'), '');
 const docsDir = join(wikiDir, 'docs');
-// 沒有內文的頁面（只有標題）不收
+// 沒有內文的頁面（只有標題）不收；內文只有 <!--@include--> 的頁面先展開再判斷
 const wikiPaths = new Set(
   collectPaths(docsDir).filter((p) =>
-    readFileSync(fileOf(docsDir, p), 'utf8').replace(/^---\n[\s\S]*?\n---/, '').replace(/<!--[\s\S]*?-->|^#\s.*$/gm, '').trim(),
+    resolveIncludes(readFileSync(fileOf(docsDir, p), 'utf8'), fileOf(docsDir, p), docsDir).replace(/^---\n[\s\S]*?\n---/, '').replace(/<!--[\s\S]*?-->|^#\s.*$/gm, '').trim(),
   ),
 );
 const wikiUrl = (p) => `${BASE}wiki/${p}/`;
@@ -364,6 +364,9 @@ mkdirSync(join(wikiOut, 'pages'), { recursive: true });
 const wikiMeta = [];
 for (const p of wikiPaths) {
   const page = await importPage(docsDir, p, link);
+  // HUB 指定的頁面標題（例如原 wiki「夢境心上人」本站叫「變心夢」）
+  const rename = HUB.flatMap((g) => g.entries).find((e) => e.path === p && e.pageTitle)?.pageTitle;
+  if (rename) page.title = rename;
   // 結緣攻略的「#條件N」：連到本站結緣攻略頁的對應步驟
   const pursuitId = /^event\/pursuit\/(girl\d+)$/.exec(p)?.[1];
   if (pursuitId) page.html = page.html.replace(/href="#(?:%E6%A2%9D%E4%BB%B6|條件)(\d+)"/g, (_, n) => `href="${BASE}affinity/#${pursuitId}-step-${n}"`);
